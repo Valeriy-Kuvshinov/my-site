@@ -14,7 +14,6 @@ interface ServiceSkill {
 interface ServiceCard {
 	icon: IconName
 	title: string
-	price: string
 	description: string
 	skills: ServiceSkill[]
 }
@@ -28,7 +27,6 @@ const SERVICES: ServiceCard[] = [
 	{
 		icon: "monitor",
 		title: $localize`:@@services.card1.title:Custom Software Development`,
-		price: $localize`:@@services.card1.price:From $1000`,
 		description: $localize`:@@services.card1.desc:From highly optimized static landing pages to secure full-stack applications. By deploying your system on independent cloud infrastructure, I can often eliminate your monthly hosting subscriptions entirely.`,
 		skills: [
 			{ text: $localize`:@@services.card1.skill1:Web, Desktop & Backend Systems` },
@@ -40,7 +38,6 @@ const SERVICES: ServiceCard[] = [
 	{
 		icon: "wheelchair",
 		title: $localize`:@@services.card2.title:A11y Audits & ARIA Fixes`,
-		price: $localize`:@@services.card2.price:$100 per page`,
 		description: $localize`:@@services.card2.desc:Automated accessibility widgets alone do not make a site compliant or protect you from lawsuits. Real accessibility means fixing the underlying code so keyboards and screen readers can actually navigate it.`,
 		skills: [
 			{ text: $localize`:@@services.card2.skill1:Manual Page Elements Rewrites` },
@@ -52,7 +49,6 @@ const SERVICES: ServiceCard[] = [
 	{
 		icon: "fix",
 		title: $localize`:@@services.card3.title:System Rescue & Maintenance`,
-		price: $localize`:@@services.card3.price:$80 per hour`,
 		description: $localize`:@@services.card3.desc:Got a website that is crashing, running slow, or full of bugs? Relying on AI-generated code that suddenly broke? I can jump in, clean up the technical debt, and get your system stable and secure.`,
 		skills: [
 			{ text: $localize`:@@services.card3.skill1:Legacy Code Maintenance & Updating` },
@@ -64,8 +60,7 @@ const SERVICES: ServiceCard[] = [
 	{
 		icon: "support",
 		title: $localize`:@@services.card4.title:Screen Reader Navigation Tutoring`,
-		price: $localize`:@@services.card4.price:$20 per hour`,
-		description: $localize`:@@services.card4.desc:Patient, live one-on-one tutoring for people who rely on screen readers or keyboard navigation. I describe what is on screen, coach you through unlabeled or broken elements, and map the site so you can repeat the steps on your own. Verbal guidance only: you stay in full control. For regular clients: 17$ per hour.`,
+		description: $localize`:@@services.card4.desc:Patient, live one-on-one tutoring for people who rely on screen readers or keyboard navigation. I describe what is on screen, coach you through unlabeled or broken elements, and map the site so you can repeat the steps on your own. Verbal guidance only: you stay in full control. For regular clients: 17$ per hour (instead of 20).`,
 		skills: [
 			{ text: $localize`:@@services.card4.skill1:Live Description of On-Screen Layouts` },
 			{ text: $localize`:@@services.card4.skill2:Screen Reader & Keyboard Coaching` },

@@ -1600,13 +1600,12 @@
         </context-group>
       </trans-unit>
       <trans-unit id="home.meta.title" datatype="html">
-        <source>Kuvshinov Software | Custom Apps, Digital Accessibility Services&quot;</source>
+        <source>Kuvshinov Software | Custom Apps, Digital Accessibility Services</source>
         <target>Kuvshinov Software | Индивидуальные приложения и цифровая доступность</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
           <context context-type="linenumber">71</context>
         </context-group>
-        <note priority="1" from="description">&quot;</note>
       </trans-unit>
       <trans-unit id="home.meta.desc" datatype="html">
         <source>Kuvshinov Software: custom websites and backend systems, accessibility help, and open source projects, built with care.</source>
@@ -2299,15 +2298,7 @@
         <target>Разработка ПО на заказ</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">30</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="services.card1.price" datatype="html">
-        <source>From $1000</source>
-        <target>От $1000</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card1.desc" datatype="html">
@@ -2315,7 +2306,7 @@
         <target>От высокооптимизированных статических лендингов до безопасных full-stack приложений. Развертывая вашу систему на независимой облачной инфраструктуре, я часто могу полностью избавить вас от ежемесячных платежей за хостинг.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card1.skill1" datatype="html">
@@ -2323,7 +2314,7 @@
         <target>Веб-, десктоп- и бэкенд-системы</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card1.skill2" datatype="html">
@@ -2331,7 +2322,7 @@
         <target>Безопасный Backend, Frontend по WCAG AA</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card1.skill3" datatype="html">
@@ -2339,7 +2330,7 @@
         <target>Мультиязычность и поддержка RTL-LTR</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card1.skill4" datatype="html">
@@ -2347,7 +2338,7 @@
         <target>E-Commerce интеграции</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card2.title" datatype="html">
@@ -2355,15 +2346,7 @@
         <target>Аудит доступности и исправление ARIA</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">42</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="services.card2.price" datatype="html">
-        <source>$100 per page</source>
-        <target>$100 за страницу</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card2.desc" datatype="html">
@@ -2371,7 +2354,7 @@
         <target>Одни лишь автоматические виджеты доступности не делают сайт соответствующим стандартам и не защищают от судебных исков. Настоящая доступность требует исправления исходного кода, чтобы пользователи клавиатуры и программ чтения с экрана могли по нему перемещаться.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card2.skill1" datatype="html">
@@ -2379,7 +2362,7 @@
         <target>Ручная переработка элементов страницы</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card2.skill2" datatype="html">
@@ -2387,7 +2370,7 @@
         <target>Отчеты о нарушениях WCAG AA</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card2.skill3" datatype="html">
@@ -2395,7 +2378,7 @@
         <target>Оптимизация цветового контраста</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card2.skill4" datatype="html">
@@ -2403,7 +2386,7 @@
         <target>Поддержка программ чтения с экрана</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card3.title" datatype="html">
@@ -2411,15 +2394,7 @@
         <target>Спасение и обслуживание систем</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">54</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="services.card3.price" datatype="html">
-        <source>$80 per hour</source>
-        <target>$80 в час</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card3.desc" datatype="html">
@@ -2427,7 +2402,7 @@
         <target>У вас есть сайт, который падает, тормозит или полон багов? Полагаетесь на код, сгенерированный ИИ, который внезапно сломался? Я могу вмешаться, устранить технический долг и вернуть системе стабильность и безопасность.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card3.skill1" datatype="html">
@@ -2435,7 +2410,7 @@
         <target>Поддержка и обновление унаследованного кода</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card3.skill2" datatype="html">
@@ -2443,7 +2418,7 @@
         <target>Повышение производительности и скорости</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card3.skill3" datatype="html">
@@ -2451,7 +2426,7 @@
         <target>Усиление безопасности</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card3.skill4" datatype="html">
@@ -2459,7 +2434,7 @@
         <target>Защита от спама и ботов</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card4.title" datatype="html">
@@ -2467,23 +2442,15 @@
         <target>Обучение работе с программой чтения с экрана</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">66</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="services.card4.price" datatype="html">
-        <source>$20 per hour</source>
-        <target>$20 за час</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card4.desc" datatype="html">
-        <source>Patient, live one-on-one tutoring for people who rely on screen readers or keyboard navigation. I describe what is on screen, coach you through unlabeled or broken elements, and map the site so you can repeat the steps on your own. Verbal guidance only: you stay in full control. For regular clients: 17$ per hour.</source>
-        <target>Терпеливое живое индивидуальное обучение для тех, кто пользуется программой чтения с экрана или навигацией с клавиатуры. Я описываю, что находится на экране, помогаю разобраться с неподписанными или неработающими элементами и составляю карту сайта, чтобы вы могли повторить шаги самостоятельно. Только голосовые подсказки: вы полностью контролируете процесс. Для постоянных клиентов: $17 за час.</target>
+        <source>Patient, live one-on-one tutoring for people who rely on screen readers or keyboard navigation. I describe what is on screen, coach you through unlabeled or broken elements, and map the site so you can repeat the steps on your own. Verbal guidance only: you stay in full control. For regular clients: 17$ per hour (instead of 20).</source>
+        <target>Терпеливое живое индивидуальное обучение для тех, кто пользуется программой чтения с экрана или навигацией с клавиатуры. Я описываю, что находится на экране, помогаю разобраться с неподписанными или неработающими элементами и составляю карту сайта, чтобы вы могли повторить шаги самостоятельно. Только голосовые подсказки: вы полностью контролируете процесс. Для постоянных клиентов: $17 за час (вместо 20).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card4.skill1" datatype="html">
@@ -2491,7 +2458,7 @@
         <target>Живое описание элементов на экране</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card4.skill2" datatype="html">
@@ -2499,7 +2466,7 @@
         <target>Обучение работе с программой чтения с экрана и клавиатурой</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card4.skill3" datatype="html">
@@ -2507,7 +2474,7 @@
         <target>Карта сайта и письменные итоги</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.step1.title" datatype="html">
@@ -2515,7 +2482,7 @@
         <target>Инфраструктура и полное владение</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.step1.desc" datatype="html">
@@ -2523,7 +2490,7 @@
         <target>Я помогаю вам настроить собственный независимый облачный хостинг. Вы полностью контролируете пароли и оплату и избегаете привязки к вендору. Я выступаю строго как ваш выделенный инженер.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">80</context>
+          <context context-type="linenumber">75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.step2.title" datatype="html">
@@ -2531,7 +2498,7 @@
         <target>Кастомная системная инженерия</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.step2.desc" datatype="html">
@@ -2539,7 +2506,7 @@
         <target>Ваша система проектируется и создается с нуля. Без громоздких шаблонов и дорогих CMS-платформ я стремлюсь к быстрому, безопасному продукту, созданному по стандарту WCAG 2.1 AA с самого начала.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">84</context>
+          <context context-type="linenumber">79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.step3.title" datatype="html">
@@ -2547,7 +2514,7 @@
         <target>Развертывание и поддержка жизненного цикла</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">87</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.step3.desc" datatype="html">
@@ -2555,7 +2522,7 @@
         <target>После запуска вы владеете независимой системой с низкими накладными расходами. Я бесплатно предоставляю 12 месяцев исправления структурных багов. Затем стандартный ретейнер покрывает только обновления безопасности, а новые функции оплачиваются отдельно.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">83</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.meta.title" datatype="html">
@@ -2563,7 +2530,7 @@
         <target>Услуги | Kuvshinov Software</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.meta.desc" datatype="html">
@@ -2571,7 +2538,7 @@
         <target>Ознакомьтесь с моими прозрачными услугами и ценами, чтобы решить, что подходит для вашего проекта.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.component.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.intro.title" datatype="html">
@@ -2599,8 +2566,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="services.pricing_note" datatype="html">
-        <source> Final prices, no VAT included (Exempt Dealer). </source>
-        <target>Окончательные цены, без НДС (Освобожденный предприниматель).</target>
+        <source> Prices negotiable, no VAT included (Exempt Dealer). </source>
+        <target>Цены обсуждаемы, без НДС (Освобожденный предприниматель).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
           <context context-type="linenumber">30,33</context>
@@ -2611,7 +2578,7 @@
         <target> Как я работаю </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">74,77</context>
+          <context context-type="linenumber">71,74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.title" datatype="html">
@@ -2619,7 +2586,7 @@
         <target> Вы приняли решение? </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">103,106</context>
+          <context context-type="linenumber">100,103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.subtitle" datatype="html">
@@ -2627,7 +2594,7 @@
         <target> Если у вас есть какие-либо вопросы или сомнения, не бойтесь спрашивать. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">108,111</context>
+          <context context-type="linenumber">105,108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.btn" datatype="html">
@@ -2635,7 +2602,7 @@
         <target>Отправить сообщение</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">113,115</context>
+          <context context-type="linenumber">110,112</context>
         </context-group>
       </trans-unit>
       <trans-unit id="terms.meta.title" datatype="html">

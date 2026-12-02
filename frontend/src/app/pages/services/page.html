@@ -27,7 +27,7 @@
 				height="24">
 			</app-svg-icon>
 			<span i18n="@@services.pricing_note">
-				Final prices, no VAT included (Exempt Dealer).
+				Prices negotiable, no VAT included (Exempt Dealer).
 			</span>
 			<app-svg-icon
 				icon="info"
@@ -42,15 +42,12 @@
 				<div class="card-header grid items-center gap-4 w-full">
 					<h2 class="text-family-bold">{{ service.title }}</h2>
 
-					<span class="price flex full-center w-fit"> {{ service.price }} </span>
+					<app-svg-icon
+						[icon]="service.icon"
+						width="48"
+						height="48">
+					</app-svg-icon>
 				</div>
-
-				<app-svg-icon
-					[icon]="service.icon"
-					width="48"
-					height="48"
-					class="absolute">
-				</app-svg-icon>
 
 				<div class="text flex flex-col gap-4">
 					<p>{{ service.description }}</p>

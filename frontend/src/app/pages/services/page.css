@@ -33,14 +33,6 @@
 
 			.card-header {
 				grid-template-columns: 1fr auto;
-
-				.price {
-					padding: 0.25rem 0.5rem;
-					color: var(--mnrclr4);
-					border: 1px solid var(--scdclr5);
-					border-radius: 0.5rem;
-					box-shadow: 0 4px 20px rgba(92, 92, 92, 0.25);
-				}
 			}
 
 			.text ul li {
@@ -63,10 +55,6 @@
 
 			&:last-child app-svg-icon {
 				fill: var(--mnrclr8);
-			}
-
-			app-svg-icon {
-				bottom: 1rem;
 			}
 
 			&:hover {
@@ -120,7 +108,7 @@
 			grid-template-columns: 1fr;
 
 			.card .text ul li {
-				max-width: 65vw;
+				max-width: 75vw;
 			}
 		}
 
@@ -175,10 +163,6 @@
 	@media (min-width: 901px) {
 		.menu .services {
 			grid-template-columns: repeat(2, 1fr);
-
-			.card .text ul li {
-				max-width: 80%;
-			}
 		}
 
 		.process ul {
@@ -199,7 +183,6 @@
 
 :host-context([dir="ltr"]) {
 	.menu .services .card app-svg-icon {
-		right: 1rem;
 		transform: rotateY(180deg);
 	}
 
@@ -212,10 +195,6 @@
 }
 
 :host-context([dir="rtl"]) {
-	.menu .services .card app-svg-icon {
-		left: 1rem;
-	}
-
 	@media (min-width: 901px) {
 		.process ul app-svg-icon {
 			left: -2rem;
