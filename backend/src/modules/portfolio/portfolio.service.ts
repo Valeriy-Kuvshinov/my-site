@@ -45,7 +45,7 @@ export class PortfolioService {
 			.order("created_at", { ascending: false })
 
 		if (searchParam) {
-			const term = `%${searchParam}%`
+			const term = `"%${searchParam.replace(/["\\]/g, "\\$&")}%"`
 
 			query = query.or(
 				`title->>en.ilike.${term},title->>ru.ilike.${term},title->>he.ilike.${term},` +

@@ -4,11 +4,12 @@ import {
 	MaxLength,
 	Matches,
 	IsEmail,
-	IsNotEmpty,
 	IsBoolean,
 	Equals,
 	IsIn,
 } from "class-validator"
+
+const REQUEST_TYPES = ["Q&A", "Suggestion", "Bug Report", "Work", "Accessibility", "Other"]
 
 export class ContactFormDto {
 	@IsString()
@@ -24,12 +25,12 @@ export class ContactFormDto {
 
 	@IsString()
 	@MinLength(3)
-	@MaxLength(50)
+	@MaxLength(64)
 	@Matches(/^[a-zA-Z0-9\s.\-!?']+$/, { message: "Title contains invalid characters" })
 	title: string
 
 	@IsString()
-	@IsNotEmpty()
+	@IsIn(REQUEST_TYPES, { message: "Invalid request type" })
 	requestType: string
 
 	@IsString()

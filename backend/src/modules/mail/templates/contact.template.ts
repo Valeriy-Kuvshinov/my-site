@@ -9,8 +9,20 @@ interface TemplateData {
 
 const SITE_LOGO = "https://res.cloudinary.com/oee6altn/image/upload/v1792666160/small_logo.png"
 
+function escapeHtml(value: string): string {
+	return value
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;")
+		.replace(/'/g, "&#39;")
+}
+
 export function getAdminContactTemplate(data: TemplateData): string {
-	const { name, requestType, message, email } = data
+	const name = escapeHtml(data.name)
+	const email = escapeHtml(data.email)
+	const requestType = escapeHtml(data.requestType)
+	const message = escapeHtml(data.message)
 
 	return getEmailBodyTemplate(
 		`

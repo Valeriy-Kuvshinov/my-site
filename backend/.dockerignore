@@ -1,0 +1,11 @@
+# Secrets
+.env*
+
+# Installed fresh inside the image
+node_modules
+
+# Not needed in the image
+out
+coverage
+*.log
+*.tsbuildinfo

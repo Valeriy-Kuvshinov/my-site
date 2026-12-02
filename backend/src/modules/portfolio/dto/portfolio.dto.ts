@@ -69,6 +69,7 @@ export class PortfolioQueryDto {
 
 	@IsString()
 	@IsOptional()
+	@MaxLength(200, { message: "Technologies filter is too long" })
 	technologies?: string
 }
 

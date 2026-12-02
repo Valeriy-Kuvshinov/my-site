@@ -12,6 +12,8 @@ interface TurnstileResponse {
 
 const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 
+const TURNSTILE_TIMEOUT_MILLIS = 1000 * 5
+
 @Injectable()
 export class TurnstileService {
 	constructor(
@@ -26,10 +28,14 @@ export class TurnstileService {
 
 		const secretKey = this.configService.getOrThrow<string>("TURNSTILE_SECRET_KEY")
 
+		const body = new URLSearchParams({ secret: secretKey, response: token })
+
+		if (ip) body.set("remoteip", ip)
+
 		const response = await fetch(TURNSTILE_URL, {
 			method: "POST",
-			headers: { "Content-Type": "application/x-www-form-urlencoded" },
-			body: `secret=${secretKey}&response=${token}${ip ? `&remoteip=${ip}` : ""}`,
+			body,
+			signal: AbortSignal.timeout(TURNSTILE_TIMEOUT_MILLIS),
 		})
 		const data = (await response.json()) as TurnstileResponse
 
