@@ -62,28 +62,32 @@ export class MailService {
 	}
 
 	private async notifyUser(data: ContactMailPayload): Promise<void> {
-		const { name, email, title, language } = data
+		const { email, language } = data
 
 		const noReplyMail = this.configService.getOrThrow<string>("NOREPLY_MAIL_ADDRESS")
 
-		let subject = `We received your message: "${title}"`
-		let text = `Hi ${name}, we received your message regarding ${title}. We will review it shortly.`
+		const copy = {
+			en: {
+				subject: "We received your message",
+				text: "Thank you for reaching out to Kuvshinov Software. We received your message and will review it shortly.",
+			},
+			ru: {
+				subject: "Мы получили ваше сообщение",
+				text: "Спасибо за обращение в Kuvshinov Software. Мы получили ваше сообщение и рассмотрим его в ближайшее время.",
+			},
+			he: {
+				subject: "קיבלנו את הודעתך",
+				text: "תודה על פנייתך ל-Kuvshinov Software. קיבלנו את הודעתך ונבדוק אותה בהקדם.",
+			},
+		}[language]
 
-		if (language === "ru") {
-			subject = `Мы получили ваше сообщение: "${title}"`
-			text = `Здравствуйте ${name}, мы получили ваше сообщение о ${title}. Мы рассмотрим его в ближайшее время.`
-		} else if (language === "he") {
-			subject = `קיבלנו את הודעתך: "${title}"`
-			text = `שלום ${name}, קיבלנו את הודעתך בנושא ${title}. נבדוק אותה בהקדם.`
-		}
-		const userMailOptions: MailOptions = {
+		return this.sendEmail({
 			from: `Kuvshinov Software <${noReplyMail}>`,
 			to: email,
-			subject,
-			text: text,
-			html: getUserContactTemplate(data),
-		}
-		return this.sendEmail(userMailOptions)
+			subject: copy.subject,
+			text: copy.text,
+			html: getUserContactTemplate(language),
+		})
 	}
 
 	private async sendEmail(mailOptions: MailOptions): Promise<void> {

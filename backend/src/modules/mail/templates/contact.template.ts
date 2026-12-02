@@ -26,18 +26,13 @@ export function getAdminContactTemplate(data: TemplateData): string {
 	)
 }
 
-export function getUserContactTemplate(data: TemplateData): string {
-	const { name, title, message, language } = data
-
+export function getUserContactTemplate(language: "en" | "ru" | "he"): string {
 	if (language === "ru") {
 		return getEmailBodyTemplate(
 			`
-            <p>Здравствуйте, ${name},</p>
+            <p>Здравствуйте,</p>
             <p>Спасибо за обращение в Kuvshinov Software.</p>
-            <p>Мы успешно получили ваше сообщение на тему <b>${title}</b> и рассмотрим его в ближайшее время.</p>
-            <hr>
-            <p><i>Ваше исходное сообщение:</i></p>
-            <p>${message}</p>
+            <p>Мы успешно получили ваше сообщение и рассмотрим его в ближайшее время.</p>
             <hr>
             <p>Это автоматическое подтверждение. Ответы на этот адрес электронной почты не будут прочитаны.</p>
         `,
@@ -47,12 +42,9 @@ export function getUserContactTemplate(data: TemplateData): string {
 	if (language === "he") {
 		return getEmailBodyTemplate(
 			`
-            <p>שלום ${name},</p>
+            <p>שלום,</p>
             <p>תודה על פנייתך ל-Kuvshinov Software.</p>
-            <p>קיבלנו בהצלחה את הודעתך בנושא <b>${title}</b> ונבדוק אותה בהקדם.</p>
-            <hr>
-            <p><i>ההודעה המקורית שלך:</i></p>
-            <p>${message}</p>
+            <p>קיבלנו בהצלחה את הודעתך ונבדוק אותה בהקדם.</p>
             <hr>
             <p>זהו אישור אוטומטי. פניות שיישלחו לכתובת דוא"ל זו לא ייענו.</p>
         `,
@@ -61,12 +53,9 @@ export function getUserContactTemplate(data: TemplateData): string {
 	}
 	return getEmailBodyTemplate(
 		`
-        <p>Hi ${name},</p>
+        <p>Hi,</p>
         <p>Thank you for reaching out to Kuvshinov Software.</p>
-        <p>We have successfully received your message regarding <b>${title}</b> and will review it shortly.</p>
-        <hr>
-        <p><i>Your original message:</i></p>
-        <p>${message}</p>
+        <p>We have successfully received your message and will review it shortly.</p>
         <hr>
         <p>This is an automated confirmation. Replies to this email address will be ignored.</p>
     `,
