@@ -13,7 +13,6 @@ const MAIL_ENDPOINT = "mail"
 })
 export class MailService {
 	private readonly store = inject(SystemStore)
-
 	private readonly http = inject(HttpService)
 
 	async sendContactMail(formData: ContactFormData): Promise<void> {

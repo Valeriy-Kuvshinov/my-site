@@ -36,7 +36,6 @@ import { LoadingComponent } from "@/shared/components/loading/loading.component"
 })
 export class ContactFormComponent implements OnInit {
 	private readonly fb = inject(FormBuilder)
-
 	private readonly mailService = inject(MailService)
 
 	@Input({ required: true }) formValues!: ContactFormData

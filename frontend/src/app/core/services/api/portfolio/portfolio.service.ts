@@ -36,7 +36,6 @@ function mapEntityToDisplayItem(entity: PortfolioEntity, lang: SupportedLanguage
 })
 export class PortfolioService {
 	private readonly http = inject(HttpService)
-
 	private readonly store = inject(SystemStore)
 
 	private readonly _portfolioItems = signal<PortfolioItem[]>([])

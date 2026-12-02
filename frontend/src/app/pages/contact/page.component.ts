@@ -1,13 +1,13 @@
-import { Component, computed, DOCUMENT, inject } from "@angular/core"
+import { Component, computed, DOCUMENT, inject, LOCALE_ID } from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
 
-import { ContactFormData } from "../../shared/interfaces/form"
-import { SITE_URL } from "../../shared/constants/util"
-import { SOCIAL_LINKS } from "../../shared/constants/socials"
+import { ContactFormData } from "@/shared/interfaces/form"
+import { SOCIAL_LINKS } from "@/shared/constants/socials"
+import { localizeUrl } from "@/shared/utilities/locale.utils"
 
-import { SystemStore } from "../../core/stores/system.store"
+import { SystemStore } from "@/core/stores/system.store"
 
-import { SvgIconComponent } from "../../shared/components/icon/icon.component"
+import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { ContactFormComponent } from "./components/form.component"
 
 const PAGE_TITLE = $localize`:@@contact.meta.title:Contact | Kuvshinov Software`
@@ -29,7 +29,7 @@ export default class PageComponent {
 	private readonly title = inject(Title)
 	private readonly meta = inject(Meta)
 	private readonly document = inject(DOCUMENT)
-
+	private readonly locale = inject(LOCALE_ID)
 	private readonly store = inject(SystemStore)
 
 	protected readonly socials = SOCIAL_LINKS.slice(2)
@@ -55,7 +55,7 @@ export default class PageComponent {
 		this.meta.updateTag({ property: "og:title", content: PAGE_TITLE })
 		this.meta.updateTag({ property: "og:description", content: PAGE_DESC })
 
-		const absoluteUrl = `${SITE_URL}${PAGE_URL}`
+        const absoluteUrl = localizeUrl(this.locale, PAGE_URL)
 		this.meta.updateTag({ property: "og:url", content: absoluteUrl })
 
 		this.setCanonicalUrl(absoluteUrl)

@@ -37,7 +37,6 @@ const SCROLL_THRESHOLD_PIXELS = 300
 })
 export class App implements OnInit {
 	private readonly platformId = inject(PLATFORM_ID)
-
 	private readonly destroyRef = inject(DestroyRef)
 
 	readonly showBackToTop = signal(false)

@@ -1,8 +1,8 @@
-import { Component, computed, DOCUMENT, inject, OnInit } from "@angular/core"
+import { Component, computed, DOCUMENT, inject, LOCALE_ID, OnInit } from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
 import { RouterLink } from "@angular/router"
 
-import { SITE_URL } from "@/shared/constants/util"
+import { localizeUrl } from "@/shared/utilities/locale.utils"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -29,7 +29,7 @@ export default class PageComponent implements OnInit {
 	private readonly title = inject(Title)
 	private readonly meta = inject(Meta)
 	private readonly document = inject(DOCUMENT)
-
+	private readonly locale = inject(LOCALE_ID)
 	protected readonly store = inject(SystemStore)
 
 	protected readonly resumeUrl = computed(() =>
@@ -50,7 +50,7 @@ export default class PageComponent implements OnInit {
 		this.meta.updateTag({ property: "og:title", content: PAGE_TITLE })
 		this.meta.updateTag({ property: "og:description", content: PAGE_DESC })
 
-		const absoluteUrl = `${SITE_URL}${PAGE_URL}`
+		const absoluteUrl = localizeUrl(this.locale, PAGE_URL)
 		this.meta.updateTag({ property: "og:url", content: absoluteUrl })
 
 		this.setCanonicalUrl(absoluteUrl)

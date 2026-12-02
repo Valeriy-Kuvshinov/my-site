@@ -7,11 +7,9 @@ import { filter, map, take } from "rxjs"
 import { AuthService } from "../services/auth/auth.service"
 
 export const adminGuard: CanActivateFn = () => {
-	const authService = inject(AuthService)
-
 	const router = inject(Router)
-
 	const platformId = inject(PLATFORM_ID)
+	const authService = inject(AuthService)
 
 	if (!isPlatformBrowser(platformId)) return true
 

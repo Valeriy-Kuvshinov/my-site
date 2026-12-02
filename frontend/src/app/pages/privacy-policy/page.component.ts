@@ -1,8 +1,8 @@
-import { Component, DOCUMENT, inject, OnInit } from "@angular/core"
+import { Component, DOCUMENT, inject, LOCALE_ID, OnInit } from "@angular/core"
 import { Meta, Title } from "@angular/platform-browser"
 import { RouterLink } from "@angular/router"
 
-import { SITE_URL } from "@/shared/constants/util"
+import { localizeUrl } from "@/shared/utilities/locale.utils"
 
 const PAGE_TITLE = $localize`:@@privacy.meta.title:Privacy Policy | Kuvshinov Software`
 const PAGE_URL = "/privacy-policy/"
@@ -23,6 +23,7 @@ export default class PageComponent implements OnInit {
 	private readonly title = inject(Title)
 	private readonly meta = inject(Meta)
 	private readonly document = inject(DOCUMENT)
+	private readonly locale = inject(LOCALE_ID)
 
 	ngOnInit() {
 		this.title.setTitle(PAGE_TITLE)
@@ -30,7 +31,7 @@ export default class PageComponent implements OnInit {
 		this.meta.updateTag({ property: "og:title", content: PAGE_TITLE })
 		this.meta.updateTag({ property: "og:description", content: PAGE_DESC })
 
-		const absoluteUrl = `${SITE_URL}${PAGE_URL}`
+		const absoluteUrl = localizeUrl(this.locale, PAGE_URL)
 		this.meta.updateTag({ property: "og:url", content: absoluteUrl })
 
 		this.setCanonicalUrl(absoluteUrl)

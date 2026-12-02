@@ -43,18 +43,18 @@ const OPTIONS: LanguageOption[] = [
 export class LanguageSelectComponent implements OnInit {
 	@Input() position: "up" | "down" = "down"
 
-	private readonly store = inject(SystemStore)
-
-	private readonly clickOutside = inject(ClickOutsideDirective)
-
 	private readonly destroyRef = inject(DestroyRef)
+	private readonly store = inject(SystemStore)
+	private readonly clickOutside = inject(ClickOutsideDirective)
 
 	protected readonly isOpen = signal(false)
 
 	protected readonly options = OPTIONS
 
 	protected readonly activeOption = computed(
-		() => this.options.find((opt) => opt.value === this.store.currentLanguage()) || this.options[0]
+		() =>
+			this.options.find((opt) => opt.value === this.store.currentLanguage()) ||
+			this.options[0]
 	)
 
 	ngOnInit() {

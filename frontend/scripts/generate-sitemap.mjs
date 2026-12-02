@@ -47,6 +47,10 @@ STATIC_ROUTES.forEach((route) => {
 			xml += `        <xhtml:link rel="alternate" hreflang="${altLocale}" href="${altUrl}" />\n`
 		})
 
+		// Fallback for visitors whose language isn't listed
+		const defaultUrl = `${SITE_URL}${route.url}/`.replace("//", "/").replace(":/", "://")
+		xml += `        <xhtml:link rel="alternate" hreflang="x-default" href="${defaultUrl}" />\n`
+
 		xml += `        <changefreq>${route.freq}</changefreq>\n`
 		xml += `        <priority>${route.priority}</priority>\n`
 		xml += `    </url>\n`

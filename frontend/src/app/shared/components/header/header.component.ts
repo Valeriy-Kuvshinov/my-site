@@ -41,15 +41,11 @@ const SCROLL_THRESHOLD_PIXELS = 10
 	},
 })
 export class HeaderComponent implements OnInit {
-	protected readonly store = inject(SystemStore)
-
-	protected readonly authService = inject(AuthService)
-
 	private readonly router = inject(Router)
-
 	private readonly platformId = inject(PLATFORM_ID)
-
 	private readonly elRef = inject(ElementRef)
+	protected readonly store = inject(SystemStore)
+	protected readonly authService = inject(AuthService)
 
 	readonly isScrolled = signal(false)
 

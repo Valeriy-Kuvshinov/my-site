@@ -37,11 +37,9 @@ import { LanguageSelectComponent } from "../language-select/language-select-comp
 	styleUrl: "./aside-menu.css",
 })
 export class AsideMenuComponent {
-	protected readonly store = inject(SystemStore)
-
-	protected readonly authService = inject(AuthService)
-
 	private readonly router = inject(Router)
+	protected readonly store = inject(SystemStore)
+	protected readonly authService = inject(AuthService)
 
 	protected readonly LOGO_IMG = "/images/logo.avif"
 

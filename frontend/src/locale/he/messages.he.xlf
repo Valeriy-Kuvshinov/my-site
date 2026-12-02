@@ -540,7 +540,7 @@
       </trans-unit>
       <trans-unit id="about.creative.link_aria" datatype="html">
         <source>Visit My Channel on YouTube (opens in a new tab)</source>
-        <target>בקר בערוץ שלי ב-YouTube (נפתח בכרטיסייה חדשה)</target>
+        <target>ובקר בערוץ שלי ב-YouTube (נפתח בכרטיסייה חדשה)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
           <context context-type="linenumber">241,242</context>
@@ -548,7 +548,7 @@
       </trans-unit>
       <trans-unit id="about.creative.link_text" datatype="html">
         <source>Visit My Channel</source>
-        <target>בקר בערוץ שלי</target>
+        <target>ובקר בערוץ שלי</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
           <context context-type="linenumber">242,244</context>
@@ -1889,7 +1889,7 @@
       </trans-unit>
       <trans-unit id="portfolio_page.btn_visit.aria" datatype="html">
         <source>Visit Site (opens in a new tab)</source>
-        <target>בקר באתר (נפתח בכרטיסייה חדשה)</target>
+        <target>ובקר באתר (נפתח בכרטיסייה חדשה)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
           <context context-type="linenumber">98,99</context>
@@ -1897,7 +1897,7 @@
       </trans-unit>
       <trans-unit id="portfolio_page.btn_visit.text" datatype="html">
         <source>Visit Site</source>
-        <target>בקר באתר</target>
+        <target>ובקר באתר</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
           <context context-type="linenumber">99,101</context>

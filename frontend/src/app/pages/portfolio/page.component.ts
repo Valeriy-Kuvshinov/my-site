@@ -1,13 +1,13 @@
-import { Component, computed, DOCUMENT, effect, inject, OnInit } from "@angular/core"
+import { Component, computed, DOCUMENT, effect, inject, LOCALE_ID, OnInit } from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
 import { ActivatedRoute, Router, RouterLink } from "@angular/router"
 import { FormControl, Validators } from "@angular/forms"
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop"
 import { debounceTime, distinctUntilChanged } from "rxjs"
 
-import { SITE_URL } from "@/shared/constants/util"
 import { PortfolioItem } from "@/shared/interfaces/portfolio"
 import { getPortfolioImageRatio, getPortfolioImageSrc } from "@/shared/utilities/portfolio.utils"
+import { localizeUrl } from "@/shared/utilities/locale.utils"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -45,14 +45,11 @@ export default class PageComponent implements OnInit {
 	private readonly title = inject(Title)
 	private readonly meta = inject(Meta)
 	private readonly document = inject(DOCUMENT)
-
-	private readonly store = inject(SystemStore)
-
-	protected readonly portfolioService = inject(PortfolioService)
-
-	private readonly route = inject(ActivatedRoute)
-
 	private readonly router = inject(Router)
+	private readonly route = inject(ActivatedRoute)
+	private readonly locale = inject(LOCALE_ID)
+	private readonly store = inject(SystemStore)
+	protected readonly portfolioService = inject(PortfolioService)
 
 	private readonly routeQueryMap = toSignal(this.route.queryParamMap)
 
@@ -109,7 +106,7 @@ export default class PageComponent implements OnInit {
 		this.meta.updateTag({ property: "og:title", content: PAGE_TITLE })
 		this.meta.updateTag({ property: "og:description", content: PAGE_DESC })
 
-		const absoluteUrl = `${SITE_URL}${PAGE_URL}`
+		const absoluteUrl = localizeUrl(this.locale, PAGE_URL)
 		this.meta.updateTag({ property: "og:url", content: absoluteUrl })
 
 		this.setCanonicalUrl(absoluteUrl)

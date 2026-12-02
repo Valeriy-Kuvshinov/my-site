@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal, ViewChild } from "@angular/core"
 import { FormControl, Validators, FormBuilder, ReactiveFormsModule } from "@angular/forms"
 import { Router } from "@angular/router"
+import { Meta } from "@angular/platform-browser"
 import { NgxTurnstileComponent } from "ngx-turnstile"
 
 import { LoginCredentials } from "@/shared/interfaces/user"
@@ -24,11 +25,10 @@ import { LoadingComponent } from "@/shared/components/loading/loading.component"
 	},
 })
 export default class PageComponent {
-	private readonly authService = inject(AuthService)
-
+	private readonly meta = inject(Meta)
 	private readonly router = inject(Router)
-
 	private readonly fb = inject(FormBuilder)
+	private readonly authService = inject(AuthService)
 
 	@ViewChild(NgxTurnstileComponent) turnstileRef!: NgxTurnstileComponent
 
@@ -43,6 +43,10 @@ export default class PageComponent {
 		email: ["", [Validators.required, Validators.email]],
 		password: ["", [Validators.required, Validators.minLength(6)]],
 	})
+
+	constructor() {
+		this.meta.updateTag({ name: "robots", content: "noindex" })
+	}
 
 	getInputControl(name: keyof typeof this.form.controls): FormControl {
 		return this.form.get(name) as FormControl
