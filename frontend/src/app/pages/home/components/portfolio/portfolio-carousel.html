@@ -8,9 +8,11 @@
 		<!--  -->
 		@let mobileView = isMobile();
 		<!--  -->
-		@let imgSrc = getPortfolioImageSrc(slide, mobileView);
+		@let cover = slide.media[0];
 		<!--  -->
-		@let imgRatio = getPortfolioImageRatio(slide, mobileView);
+		@let imgSrc = getPortfolioImageSrc(cover, mobileView);
+		<!--  -->
+		@let imgRatio = getPortfolioImageRatio(cover, mobileView);
 		<!--  -->
 		@let isActive = currentIdx() === i;
 		<!--  -->
@@ -37,7 +39,7 @@
 
 				<app-image-container
 					[src]="imgSrc"
-					[alt]="slide.imgAlt"
+					[alt]="cover.alt"
 					[style.aspect-ratio]="imgRatio"
 					class="cursor-pointer"
 					role="button"

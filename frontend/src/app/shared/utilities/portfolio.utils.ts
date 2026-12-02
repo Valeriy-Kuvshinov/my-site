@@ -1,13 +1,13 @@
-import { PortfolioItem } from "../interfaces/portfolio"
+import { PortfolioMediaItem } from "../interfaces/portfolio"
 
-export function getPortfolioImageSrc(item: PortfolioItem, isMobile: boolean): string {
-	if (isMobile && item.imgMobileSrc) return item.imgMobileSrc
+export function getPortfolioImageSrc(media: PortfolioMediaItem, isMobile: boolean): string {
+	if (isMobile && media.mobileSrc) return media.mobileSrc
 
-	return item.imgDesktopSrc
+	return media.desktopSrc
 }
 
-export function getPortfolioImageRatio(item: Partial<PortfolioItem>, isMobile: boolean): string {
-	if (isMobile && item.imgMobileSrc) return "9 / 16"
+export function getPortfolioImageRatio(media: PortfolioMediaItem, isMobile: boolean): string {
+	if (isMobile && media.mobileSrc) return "9 / 16"
 
 	return "16 / 9"
 }

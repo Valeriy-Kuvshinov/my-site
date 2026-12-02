@@ -8,11 +8,27 @@ import {
 	IsBoolean,
 	MaxLength,
 	IsArray,
+	ArrayMaxSize,
+	ArrayMinSize,
 } from "class-validator"
 
 import { LocalizedString } from "../../../common/interfaces/locale.js"
-import { PortfolioEntity } from "../../../common/interfaces/portfolio.js"
+import { PortfolioEntity, PortfolioMediaEntity } from "../../../common/interfaces/portfolio.js"
 import { LocalizedStringDto } from "../../../common/dto/locale.dto.js"
+
+export class PortfolioMediaDto implements PortfolioMediaEntity {
+	@IsUrl()
+	desktopSrc: string
+
+	@IsUrl()
+	@IsOptional()
+	mobileSrc?: string
+
+	@ValidateNested()
+	@Type(() => LocalizedStringDto)
+	@IsNotEmpty()
+	alt: LocalizedStringDto
+}
 
 export class PortfolioItemDto {
 	@ValidateNested()
@@ -25,18 +41,12 @@ export class PortfolioItemDto {
 	@IsNotEmpty()
 	description: LocalizedStringDto
 
-	@IsUrl()
-	@IsNotEmpty()
-	imgDesktopSrc: string
-
-	@IsUrl()
-	@IsOptional()
-	imgMobileSrc?: string
-
-	@ValidateNested()
-	@Type(() => LocalizedStringDto)
-	@IsNotEmpty()
-	imgAlt: LocalizedStringDto
+	@IsArray()
+	@ArrayMinSize(1)
+	@ArrayMaxSize(5)
+	@ValidateNested({ each: true })
+	@Type(() => PortfolioMediaDto)
+	media: PortfolioMediaDto[]
 
 	@IsUrl()
 	@IsOptional()
@@ -79,9 +89,7 @@ interface dbRow {
 	id: number
 	title: LocalizedString
 	description: LocalizedString
-	img_desktop_src: string
-	img_mobile_src?: string
-	img_alt: LocalizedString
+	media: PortfolioMediaEntity[]
 	link_url?: string
 	github_url?: string
 	note?: LocalizedString
@@ -95,9 +103,7 @@ export function mapDbToEntity(row: dbRow): PortfolioEntity {
 		id,
 		title,
 		description,
-		img_desktop_src,
-		img_mobile_src,
-		img_alt,
+		media,
 		link_url,
 		github_url,
 		note,
@@ -110,9 +116,7 @@ export function mapDbToEntity(row: dbRow): PortfolioEntity {
 		id: id,
 		title: title,
 		description: description,
-		imgDesktopSrc: img_desktop_src,
-		imgMobileSrc: img_mobile_src,
-		imgAlt: img_alt,
+		media: media,
 		linkUrl: link_url,
 		githubUrl: github_url,
 		note: note,
@@ -126,9 +130,7 @@ export function mapEntityToDb(entity: Partial<PortfolioEntity>): Partial<dbRow> 
 	const {
 		title,
 		description,
-		imgDesktopSrc,
-		imgMobileSrc,
-		imgAlt,
+		media,
 		linkUrl,
 		githubUrl,
 		note,
@@ -140,9 +142,7 @@ export function mapEntityToDb(entity: Partial<PortfolioEntity>): Partial<dbRow> 
 	return {
 		title: title,
 		description: description,
-		img_desktop_src: imgDesktopSrc,
-		img_mobile_src: imgMobileSrc,
-		img_alt: imgAlt,
+		media: media,
 		link_url: linkUrl,
 		github_url: githubUrl,
 		note: note,

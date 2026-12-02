@@ -48,14 +48,16 @@
 			<!--  -->
 			@let mobileView = isMobile();
 			<!--  -->
-			@let imgSrc = getPortfolioImageSrc(item, mobileView);
+			@let cover = item.media[0];
 			<!--  -->
-			@let imgRatio = getPortfolioImageRatio(item, mobileView);
+			@let imgSrc = getPortfolioImageSrc(cover, mobileView);
+			<!--  -->
+			@let imgRatio = getPortfolioImageRatio(cover, mobileView);
 
 			<li class="project flex flex-col h-fit fast-trans">
 				<app-image-container
 					[src]="imgSrc"
-					[alt]="item.imgAlt"
+					[alt]="cover.alt"
 					[style.aspect-ratio]="imgRatio"
 					class="cursor-pointer fast-trans"
 					tabindex="0"

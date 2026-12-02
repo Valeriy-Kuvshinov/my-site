@@ -12,11 +12,15 @@ const PORTFOLIO_SLIDES: PortfolioItem[] = [
 	{
 		title: $localize`:@@home.portfolio.noffty.title:Noffty Productions Gaming Hub`,
 		description: $localize`:@@home.portfolio.noffty.desc:An HTML5 game hosting platform for an indie games company to showcase their portfolio.`,
-		imgDesktopSrc:
-			"https://res.cloudinary.com/oee6altn/image/upload/v1792668926/noffty-desktop.avif",
-		imgMobileSrc:
-			"https://res.cloudinary.com/oee6altn/image/upload/v1792668926/noffty-mobile.avif",
-		imgAlt: $localize`:@@home.portfolio.noffty.alt:Screenshot of the Noffty Productions gaming hub`,
+		media: [
+			{
+				desktopSrc:
+					"https://res.cloudinary.com/oee6altn/image/upload/v1792668926/noffty-desktop.avif",
+				mobileSrc:
+					"https://res.cloudinary.com/oee6altn/image/upload/v1792668926/noffty-mobile.avif",
+				alt: $localize`:@@home.portfolio.noffty.alt:Screenshot of the Noffty Productions gaming hub`,
+			},
+		],
 		isOpenSource: false,
 		technologies: [
 			"Next.js",
@@ -34,22 +38,30 @@ const PORTFOLIO_SLIDES: PortfolioItem[] = [
 	{
 		title: $localize`:@@home.portfolio.micro.title:Micro Mineral Accessibility`,
 		description: $localize`:@@home.portfolio.micro.desc:Retrofitting an entire Wordpress E-commerce platform to natively meet strict AA Israeli accessibility standards while restoring payment gateway stability.`,
-		imgDesktopSrc:
-			"https://res.cloudinary.com/oee6altn/image/upload/v1792668924/micro-mineral-desktop.avif",
-		imgMobileSrc:
-			"https://res.cloudinary.com/oee6altn/image/upload/v1792668925/micro-mineral-mobile.avif",
-		imgAlt: $localize`:@@home.portfolio.micro.alt:Screenshot of the Micro Mineral accessible home page`,
+		media: [
+			{
+				desktopSrc:
+					"https://res.cloudinary.com/oee6altn/image/upload/v1792668924/micro-mineral-desktop.avif",
+				mobileSrc:
+					"https://res.cloudinary.com/oee6altn/image/upload/v1792668925/micro-mineral-mobile.avif",
+				alt: $localize`:@@home.portfolio.micro.alt:Screenshot of the Micro Mineral accessible home page`,
+			},
+		],
 		isOpenSource: false,
 		technologies: ["WordPress", "WooCommerce", "Elementor", "JavaScript", "HTML", "CSS"],
 	},
 	{
 		title: $localize`:@@home.portfolio.ori.title:Ori Carlin Art Site`,
 		description: $localize`:@@home.portfolio.ori.desc:Developed a crafts showcase with local US E-commerce platform for an American artist.`,
-		imgDesktopSrc:
-			"https://res.cloudinary.com/oee6altn/image/upload/v1792668927/oricarlin-desktop.avif",
-		imgMobileSrc:
-			"https://res.cloudinary.com/oee6altn/image/upload/v1792668927/oricarlin-mobile.avif",
-		imgAlt: $localize`:@@home.portfolio.ori.alt:Screenshot of the Ori Carlin pottery home page`,
+		media: [
+			{
+				desktopSrc:
+					"https://res.cloudinary.com/oee6altn/image/upload/v1792668927/oricarlin-desktop.avif",
+				mobileSrc:
+					"https://res.cloudinary.com/oee6altn/image/upload/v1792668927/oricarlin-mobile.avif",
+				alt: $localize`:@@home.portfolio.ori.alt:Screenshot of the Ori Carlin pottery home page`,
+			},
+		],
 		isOpenSource: false,
 		technologies: [
 			"Angular",
