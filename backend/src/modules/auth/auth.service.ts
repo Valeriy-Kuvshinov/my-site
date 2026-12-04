@@ -1,22 +1,29 @@
 import { Injectable, Inject, UnauthorizedException } from "@nestjs/common"
+import { ConfigService } from "@nestjs/config"
 import { SupabaseClient } from "@supabase/supabase-js"
 
 import { LoginDto } from "./dto/auth.dto.js"
 
 import { TurnstileService } from "../../infrastructure/cloudflare/turnstile.service.js"
-import { SUPABASE_CLIENT } from "../../infrastructure/supabase/supabase.provider.js"
+import {
+	createServerClient,
+	SUPABASE_CLIENT,
+} from "../../infrastructure/supabase/supabase.provider.js"
 
 @Injectable()
 export class AuthService {
 	constructor(
 		@Inject(SUPABASE_CLIENT) private readonly supabase: SupabaseClient,
+		private readonly configService: ConfigService,
 		private readonly turnstileService: TurnstileService
 	) {}
 
 	async login(dto: LoginDto, ip?: string) {
 		await this.turnstileService.verify(dto.turnstileToken, ip)
 
-		const { data, error } = await this.supabase.auth.signInWithPassword({
+		const loginClient = createServerClient(this.configService)
+
+		const { data, error } = await loginClient.auth.signInWithPassword({
 			email: dto.email,
 			password: dto.password,
 		})

@@ -1,10 +1,11 @@
 import { Module } from "@nestjs/common"
 
-import { SupabaseProvider } from "../supabase/supabase.provider.js"
+import { SupabaseModule } from "../supabase/supabase.module.js"
 
 import { CronService } from "./cron.service.js"
 
 @Module({
-	providers: [SupabaseProvider, CronService],
+	imports: [SupabaseModule],
+	providers: [CronService],
 })
 export class CronModule {}

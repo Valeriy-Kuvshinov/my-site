@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common"
 import { CacheModule } from "@nestjs/cache-manager"
 
-import { SupabaseProvider } from "../../infrastructure/supabase/supabase.provider.js"
+import { SupabaseModule } from "../../infrastructure/supabase/supabase.module.js"
 
 import { PortfolioService } from "./portfolio.service.js"
 
@@ -11,12 +11,13 @@ const CACHE_TTL_MILLIS = 1000 * 60 * 15
 
 @Module({
 	imports: [
+		SupabaseModule,
 		CacheModule.register({
 			ttl: CACHE_TTL_MILLIS,
 			max: 100,
 		}),
 	],
 	controllers: [PortfolioController],
-	providers: [SupabaseProvider, PortfolioService],
+	providers: [PortfolioService],
 })
 export class PortfolioModule {}
