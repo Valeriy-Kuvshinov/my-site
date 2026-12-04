@@ -15,7 +15,7 @@ const PORTFOLIO_SLIDES: PortfolioItem[] = [
 		media: [
 			{
 				desktopSrc:
-					"https://res.cloudinary.com/oee6altn/image/upload/v1792668926/noffty-desktop.avif",
+					"https://res.cloudinary.com/oee6altn/image/upload/v1796389812/noffty-desktop.avif",
 				mobileSrc:
 					"https://res.cloudinary.com/oee6altn/image/upload/v1792668926/noffty-mobile.avif",
 				alt: $localize`:@@home.portfolio.noffty.alt:Screenshot of the Noffty Productions gaming hub`,

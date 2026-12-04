@@ -66,9 +66,12 @@ export class PortfolioItemDto {
 	isOpenSource: boolean = false
 
 	@IsArray()
+	@ArrayMinSize(1, { message: "Add at least one technology" })
+	@ArrayMaxSize(20)
 	@IsString({ each: true })
-	@IsOptional()
-	technologies?: string[]
+	@IsNotEmpty({ each: true })
+	@MaxLength(40, { each: true })
+	technologies: string[]
 }
 
 export class PortfolioQueryDto {

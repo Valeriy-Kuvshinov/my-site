@@ -16,7 +16,7 @@ export interface PortfolioEntity {
 	githubUrl?: string
 	note?: LocalizedString
 	isOpenSource: boolean
-	technologies?: string[]
+	technologies: string[]
 	createdAt?: string
 }
 
@@ -36,6 +36,6 @@ export interface PortfolioItem {
 	githubUrl?: string
 	note?: string
 	isOpenSource: boolean
-	technologies?: string[]
+	technologies: string[]
 	createdAt?: string
 }
