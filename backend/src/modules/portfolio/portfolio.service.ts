@@ -4,7 +4,7 @@ import { PinoLogger } from "nestjs-pino"
 import type { Cache } from "cache-manager"
 import { CACHE_MANAGER } from "@nestjs/cache-manager"
 
-import { PortfolioEntity } from "../../common/interfaces/portfolio.js"
+import { PortfolioEntity, PortfolioMediaEntity } from "../../common/interfaces/portfolio.js"
 import { mapDbToEntity, mapEntityToDb } from "./dto/portfolio.dto.js"
 
 import { SUPABASE_CLIENT } from "../../infrastructure/supabase/supabase.provider.js"
@@ -97,6 +97,18 @@ export class PortfolioService {
 		return mappedData
 	}
 
+	async getAllMedia(): Promise<PortfolioMediaEntity[]> {
+		const { data, error } = await this.supabase.from(this.TABLE_NAME).select("media")
+
+		if (error) {
+			this.logger.error({ err: error }, "Failed to fetch portfolio media from Supabase")
+			throw new InternalServerErrorException("Database fetch error")
+		}
+		const rows = data as { media: PortfolioMediaEntity[] }[]
+
+		return rows.flatMap((row) => row.media)
+	}
+
 	async save(item: Partial<PortfolioEntity>): Promise<PortfolioEntity> {
 		this.logger.debug({ id: item.id }, "Saving portfolio item")
 
@@ -132,11 +144,9 @@ export class PortfolioService {
 		}
 		const entity = mapDbToEntity(savedData)
 
-		await this.cacheManager.del(this.CACHE_ALL_KEY)
+		await this.cacheManager.clear()
 
-		if (entity.id) await this.cacheManager.del(this.getCacheIdKey(entity.id))
-
-		this.logger.info({ id: entity.id }, "LRU Cache cleared due to game save operation")
+		this.logger.info({ id: entity.id }, "Portfolio cache cleared after save")
 
 		return entity
 	}
@@ -150,10 +160,9 @@ export class PortfolioService {
 			this.logger.error({ err: error, id }, "Failed to delete portfolio item")
 			throw new InternalServerErrorException("Database delete error")
 		}
-		await this.cacheManager.del(this.CACHE_ALL_KEY)
-		await this.cacheManager.del(this.getCacheIdKey(id))
+		await this.cacheManager.clear()
 
-		this.logger.info({ id }, "LRU Cache cleared due to game delete operation")
+		this.logger.info({ id }, "Portfolio cache cleared after delete")
 
 		return true
 	}

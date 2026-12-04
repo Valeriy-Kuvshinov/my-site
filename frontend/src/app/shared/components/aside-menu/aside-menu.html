@@ -121,10 +121,21 @@
 				</app-svg-icon>
 				<span i18n="@@nav.link.admin">Admin</span>
 			</a>
-
+			<a
+				routerLink="/admin/edit/"
+				routerLinkActive="active"
+				ariaCurrentWhenActive="page"
+				class="flex flex-row items-center gap-4">
+				<app-svg-icon
+					icon="plus"
+					width="24"
+					height="24">
+				</app-svg-icon>
+				<span i18n="@@nav.link.admin.create">Create Item</span>
+			</a>
 			<button
 				class="flex flex-row items-center gap-4"
-				[disabled]="authService.isLoggingIn()"
+				[disabled]="authService.isLoggingOut()"
 				(click)="$event.stopPropagation(); handleLogout()">
 				<app-svg-icon
 					icon="person"

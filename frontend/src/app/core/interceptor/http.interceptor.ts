@@ -2,7 +2,6 @@ import { HttpInterceptorFn, HttpErrorResponse } from "@angular/common/http"
 import { timeout, catchError, throwError } from "rxjs"
 
 interface HttpHeaders {
-	"Content-Type": string
 	"Cache-Control": string
 	Pragma: string
 	Expires: string
@@ -12,11 +11,27 @@ interface HttpHeaders {
 const HTTP_ABORT_TIMEOUT_MILLIS = 1000 * 60 * 3
 
 const BASE_HEADERS: HttpHeaders = {
-	"Content-Type": "application/json",
 	Accept: "application/json",
 	"Cache-Control": "no-cache, no-store, must-revalidate",
 	Pragma: "no-cache",
 	Expires: "0",
+}
+
+function getErrorMessage(error: HttpErrorResponse): string {
+	const body: unknown = error.error
+
+	if (body && typeof body === "object" && "message" in body) {
+		const { message } = body
+
+		if (Array.isArray(message)) return message.join(", ")
+
+		if (typeof message === "string") return message
+	}
+	if (error.status === 413) return "File is too large"
+
+	if (error.status === 0) return "Server is unreachable"
+
+	return `HTTP ${error.status}: ${error.message}`
 }
 
 export const httpInterceptor: HttpInterceptorFn = (req, next) => {
@@ -31,13 +46,8 @@ export const httpInterceptor: HttpInterceptorFn = (req, next) => {
 			console.error("HTTP Pipeline Error: ", error)
 
 			if (error instanceof HttpErrorResponse) {
-				const { error: httpError, message, status } = error
-
-				const backendMessage = httpError || `HTTP ${status}: ${message}`
-
-				return throwError(() => new Error(backendMessage))
+				return throwError(() => new Error(getErrorMessage(error)))
 			}
-
 			if (error instanceof Error) return throwError(() => error)
 
 			return throwError(

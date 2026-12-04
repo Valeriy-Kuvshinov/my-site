@@ -7,7 +7,6 @@
 		var(--scdclr9),
 		var(--prmclr3)
 	);
-	direction: ltr;
 
 	form {
 		margin: 2rem 0;

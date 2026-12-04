@@ -5,10 +5,13 @@ import { PinoLogger } from "nestjs-pino"
 
 import { SUPABASE_CLIENT } from "../supabase/supabase.provider.js"
 
+import { PortfolioMediaService } from "../../modules/portfolio/portfolio-media.service.js"
+
 @Injectable()
 export class CronService {
 	constructor(
 		@Inject(SUPABASE_CLIENT) private readonly supabase: SupabaseClient,
+		private readonly portfolioMediaService: PortfolioMediaService,
 		private readonly logger: PinoLogger
 	) {
 		this.logger.setContext(CronService.name)
@@ -29,15 +32,12 @@ export class CronService {
 		}
 	}
 
-	/**
-	 * placeholder for future asset cleanup
-	 */
 	@Cron("0 3 * * *", { timeZone: "Asia/Jerusalem" }) // 03:00 every day
 	async cleanupOrphanedAssets() {
 		this.logger.debug("Scheduled Asset Cleanup Task starting")
+
 		try {
-			// await this.storageService.cleanup();
-			this.logger.info("Asset cleanup completed successfully")
+			await this.portfolioMediaService.cleanupOrphanedMedia()
 		} catch (err) {
 			this.logger.error({ err }, "Scheduled Cleanup Task failed")
 		}

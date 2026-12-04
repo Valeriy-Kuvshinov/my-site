@@ -45,6 +45,11 @@ export const routes: Routes = [
 		canActivate: [adminGuard],
 	},
 	{
+		path: "admin/edit",
+		loadComponent: () => import("./pages/admin/edit/page.component"),
+		canActivate: [adminGuard],
+	},
+	{
 		path: "**",
 		loadComponent: () => import("./pages/not-found/page.component"),
 	},

@@ -11,19 +11,34 @@ import {
 	Delete,
 	Query,
 	UseGuards,
+	UseInterceptors,
+	UploadedFile,
+	BadRequestException,
 } from "@nestjs/common"
 import { PinoLogger } from "nestjs-pino"
+import { FileInterceptor } from "@nestjs/platform-express"
 
-import { PortfolioItemDto, PortfolioQueryDto } from "./dto/portfolio.dto.js"
+import { PortfolioItemDto, PortfolioQueryDto, UploadImageDto } from "./dto/portfolio.dto.js"
 
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js"
 
 import { PortfolioService } from "./portfolio.service.js"
+import { PortfolioMediaService } from "./portfolio-media.service.js"
+
+interface UploadedImage {
+	buffer: Buffer
+	originalname: string
+}
+
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024
+
+const ALLOWED_IMAGE_TYPES = ["image/avif", "image/png", "image/jpeg", "image/webp", "image/gif"]
 
 @Controller("api/portfolio")
 export class PortfolioController {
 	constructor(
 		private readonly portfolioService: PortfolioService,
+		private readonly portfolioMediaService: PortfolioMediaService,
 		private readonly logger: PinoLogger
 	) {
 		this.logger.setContext(PortfolioController.name)
@@ -111,6 +126,55 @@ export class PortfolioController {
 
 			this.logger.error({ err, id }, "Failed to remove portfolio item")
 			throw new InternalServerErrorException("Failed to remove portfolio item")
+		}
+	}
+
+	@UseGuards(JwtAuthGuard)
+	@Post("upload-image")
+	@UseInterceptors(
+		FileInterceptor("file", {
+			limits: { fileSize: MAX_IMAGE_SIZE_BYTES, files: 1 },
+			fileFilter: (_req, file, callback) => {
+				if (ALLOWED_IMAGE_TYPES.includes(file.mimetype)) callback(null, true)
+				else {
+					const message = "Invalid format. Only AVIF, PNG, JPEG, WEBP and GIF are allowed"
+					callback(new BadRequestException(message), false)
+				}
+			},
+		})
+	)
+	async uploadImage(
+		@UploadedFile() file: UploadedImage | undefined,
+		@Body() dto: UploadImageDto
+	) {
+		if (!file) throw new BadRequestException("No file uploaded")
+
+		try {
+			const url = await this.portfolioMediaService.uploadImage(
+				file.buffer,
+				file.originalname,
+				dto.variant
+			)
+			return { data: { url }, message: "Image uploaded successfully" }
+		} catch (err) {
+			this.logger.error({ err, variant: dto.variant }, "Failed to upload image")
+			throw new InternalServerErrorException("Failed to upload image")
+		}
+	}
+
+	/** Dry run unless called with ?dryRun=false */
+	@UseGuards(JwtAuthGuard)
+	@Post("cleanup-media")
+	async cleanupMedia(@Query("dryRun") dryRun?: string) {
+		try {
+			const result = await this.portfolioMediaService.cleanupOrphanedMedia(dryRun !== "false")
+
+			const message = result.dryRun ? "Dry run, nothing was deleted" : "Cleanup finished"
+
+			return { data: result, message }
+		} catch (err) {
+			this.logger.error({ err }, "Manual media cleanup failed")
+			throw new InternalServerErrorException("Media cleanup failed")
 		}
 	}
 }

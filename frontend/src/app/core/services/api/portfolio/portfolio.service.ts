@@ -15,7 +15,6 @@ function mapEntityToDisplayItem(entity: PortfolioEntity, lang: SupportedLanguage
 
 		return val[lang] || val.en || ""
 	}
-
 	return {
 		id: entity.id,
 		title: extractString(entity.title),

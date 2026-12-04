@@ -1,7 +1,7 @@
-@let user = authService.currentUser();
-
-@if (user) {
-<div class="admin-bar flex flex-row full-center gap-8 w-full">
+@let user = authService.currentUser(); @if (user) {
+<div
+	dir="ltr"
+	class="admin-bar flex flex-row full-center gap-8 w-full">
 	<div class="user-info flex flex-row items-center gap-2">
 		<app-svg-icon
 			icon="person"
@@ -14,15 +14,19 @@
 	<div class="actions flex flex-row items-center gap-8">
 		<a
 			routerLink="/admin/"
-			class="flex flex-row"
-			i18n="@@nav.link.admin">
+			class="flex flex-row">
 			Admin
+		</a>
+		<a
+			routerLink="/admin/edit/"
+			class="flex flex-row">
+			Create Item
 		</a>
 		<button
 			class="flex flex-row"
-			[disabled]="authService.isLoggingIn()"
+			[disabled]="authService.isLoggingOut()"
 			(click)="handleLogout()">
-			<span i18n="@@nav.link.logout">Logout</span>
+			<span>Logout</span>
 		</button>
 	</div>
 </div>

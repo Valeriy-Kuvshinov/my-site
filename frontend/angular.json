@@ -37,7 +37,6 @@
 						"i18nMissingTranslation": "warning",
 						"browser": "src/main.ts",
 						"tsConfig": "tsconfig.app.json",
-						"prerender": true,
 						"assets": [
 							{
 								"glob": "**/*",
@@ -54,9 +53,7 @@
 						"security": {
 							"allowedHosts": []
 						},
-						"ssr": {
-							"entry": "src/server.ts"
-						}
+						"outputMode": "static"
 					},
 					"configurations": {
 						"production": {

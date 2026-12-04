@@ -10,11 +10,21 @@ import {
 	IsArray,
 	ArrayMaxSize,
 	ArrayMinSize,
+	IsIn,
 } from "class-validator"
 
 import { LocalizedString } from "../../../common/interfaces/locale.js"
 import { PortfolioEntity, PortfolioMediaEntity } from "../../../common/interfaces/portfolio.js"
 import { LocalizedStringDto } from "../../../common/dto/locale.dto.js"
+
+export const IMAGE_VARIANTS = ["desktop", "mobile"] as const
+
+export type ImageVariant = (typeof IMAGE_VARIANTS)[number]
+
+export class UploadImageDto {
+	@IsIn(IMAGE_VARIANTS, { message: "variant must be desktop or mobile" })
+	variant: ImageVariant
+}
 
 export class PortfolioMediaDto implements PortfolioMediaEntity {
 	@IsUrl()

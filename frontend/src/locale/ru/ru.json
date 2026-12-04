@@ -368,6 +368,7 @@
 	"nav.link.accessibility": "Доступность",
 	"nav.link.terms": "Условия",
 	"nav.link.admin": "Админ",
+	"nav.link.admin.create": "Создать элемент",
 	"nav.link.logout": "Выйти",
 	"nav.social.aria": "Профили в социальных сетях",
 	"nav.footer.aria": "Навигация в подвале сайта",

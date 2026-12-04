@@ -7,7 +7,6 @@
 		var(--scdclr9),
 		var(--prmclr3)
 	);
-	direction: ltr;
 
 	.intro {
 		.content .text {
