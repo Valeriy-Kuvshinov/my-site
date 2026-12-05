@@ -1,0 +1,51 @@
+@if (isOpen()) {
+<article class="modal-wrapper flex full-center fixed full z-20">
+	<div
+		class="confirmation-modal flex flex-col items-center gap-6 w-h-fit"
+		role="alertdialog"
+		aria-modal="true"
+		aria-labelledby="confirmation-title"
+		aria-describedby="confirmation-message"
+		[appFocusTrap]="true"
+		(appClickOutside)="close()">
+		<h2
+			id="confirmation-title"
+			class="flex full-center gap-2 text-family-bold">
+			<app-svg-icon
+				icon="info"
+				width="32"
+				height="32">
+			</app-svg-icon>
+			<span class="text-center">Wait a moment!</span>
+			<app-svg-icon
+				icon="info"
+				width="32"
+				height="32">
+			</app-svg-icon>
+		</h2>
+
+		<p
+			id="confirmation-message"
+			class="text-center">
+			{{ message() }}
+			<br />
+			Are you sure?
+		</p>
+
+		<div class="options flex flex-row full-center gap-6 w-full">
+			<button
+				#cancelBtn
+				type="button"
+				(click)="close()">
+				Cancel
+			</button>
+			<button
+				type="button"
+				class="delete"
+				(click)="confirm()">
+				Delete
+			</button>
+		</div>
+	</div>
+</article>
+}

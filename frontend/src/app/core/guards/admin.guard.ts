@@ -19,7 +19,7 @@ export const adminGuard: CanActivateFn = () => {
 		map(() => {
 			if (authService.currentUser()) return true
 
-			return router.parseUrl("/login")
+			return router.parseUrl("/login/")
 		})
 	)
 }

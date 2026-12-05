@@ -33,8 +33,8 @@ import { ToggleOptionComponent } from "./subcomponents/toggle-option/toggle-opti
 		FocusTrapDirective,
 		ClickOutsideDirective,
 	],
-	templateUrl: "./a11y-menu.html",
-	styleUrl: "./a11y-menu.css",
+	templateUrl: "./menu.html",
+	styleUrl: "./menu.css",
 })
 export class A11yMenuComponent {
 	protected readonly store = inject(SystemStore)

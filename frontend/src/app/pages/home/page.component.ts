@@ -7,8 +7,8 @@ import { localizeUrl } from "@/shared/utilities/locale.utils"
 
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
-import { TechCarouselComponent } from "./components/tech/tech-carousel.component"
-import { PortfolioCarouselComponent } from "./components/portfolio/portfolio-carousel.component"
+import { TechCarouselComponent } from "./components/tech-carousel/carousel.component"
+import { PortfolioCarouselComponent } from "./components/portfolio-carousel/carousel.component"
 import { ExtensionComponent } from "./components/extension/extension.component"
 import { HeroComponent } from "./components/hero/hero.component"
 import { ReviewsComponent } from "./components/reviews/reviews.component"
@@ -36,11 +36,6 @@ const HIGHLIGHTS: Highlight[] = [
 		label: $localize`:@@home.highlight.production:Live Production Systems`,
 	},
 	{ icon: "source", value: "4+", label: $localize`:@@home.highlight.oss:Open Source Projects` },
-	{
-		icon: "magGlass",
-		value: "3+",
-		label: $localize`:@@home.highlight.a11y:Accessibility Audits`,
-	},
 	{ icon: "github", value: "20+", label: $localize`:@@home.highlight.repos:GitHub Repositories` },
 	{
 		icon: "commits",

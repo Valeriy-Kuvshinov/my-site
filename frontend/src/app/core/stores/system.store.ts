@@ -3,6 +3,8 @@ import { DestroyRef, DOCUMENT, inject, Injectable, PLATFORM_ID, signal } from "@
 
 import { SupportedLanguage } from "@/shared/interfaces/locale"
 
+import { getLanguageDir } from "@/shared/utilities/locale.utils"
+
 type DeviceType = "mobile" | "tablet" | "desktop"
 
 interface FlashMessage {
@@ -107,7 +109,7 @@ export class SystemStore {
 	private applyDocumentLanguageAttributes(lang: SupportedLanguage) {
 		const htmlTag = this.document.documentElement
 		htmlTag.lang = lang
-		htmlTag.dir = lang === "he" ? "rtl" : "ltr"
+		htmlTag.dir = getLanguageDir(lang)
 	}
 
 	switchLanguage(targetLang: SupportedLanguage) {

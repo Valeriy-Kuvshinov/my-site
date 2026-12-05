@@ -17,7 +17,7 @@ import { AuthService } from "@/core/services/auth/auth.service"
 
 import { ImageContainerComponent } from "../general/image-container.component"
 import { SvgIconComponent } from "../icon/icon.component"
-import { LanguageSelectComponent } from "../language-select/language-select-component"
+import { LanguageSelectComponent } from "../language-select/lang-select-component"
 import { filter } from "rxjs"
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop"
 

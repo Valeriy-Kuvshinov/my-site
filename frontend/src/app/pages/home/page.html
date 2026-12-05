@@ -1,7 +1,7 @@
-<section class="page-contents flex flex-col items-center relative w-h-full">
+<div class="page-contents flex flex-col items-center relative w-h-full">
 	<app-hero></app-hero>
 
-	<div class="highlights w-full">
+	<section class="highlights w-full">
 		<ul class="grid layout-row gap-8">
 			@for (item of highlights; track item.label) {
 			<li class="flex flex-col items-center gap-2">
@@ -16,11 +16,11 @@
 			</li>
 			}
 		</ul>
-	</div>
+	</section>
 
 	<app-tech-carousel></app-tech-carousel>
 
-	<article class="specialties flex flex-col items-center w-full">
+	<section class="specialties flex flex-col items-center w-full">
 		<h2
 			i18n="@@home.specialties.title"
 			class="text-family-bold">
@@ -36,13 +36,13 @@
 			</li>
 			}
 		</ul>
-	</article>
+	</section>
 
 	<app-extension></app-extension>
 
 	<app-reviews></app-reviews>
 
-	<article class="accomplishments flex flex-col items-center w-full min-h-screen gap-8">
+	<section class="accomplishments flex flex-col items-center w-full min-h-screen gap-8">
 		<h2
 			i18n="@@home.portfolio.title"
 			class="text-center text-family-bold">
@@ -61,7 +61,7 @@
 				height="24">
 			</app-svg-icon>
 		</a>
-	</article>
+	</section>
 
 	<article class="a11y flex flex-col items-center gap-8 min-h-screen w-full">
 		<h2
@@ -154,4 +154,4 @@
 			</li>
 		</ul>
 	</article>
-</section>
+</div>

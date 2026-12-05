@@ -30,8 +30,8 @@ const GOOGLE_TAG_MANAGER_ID = "G-JM33WQ5Q8X"
 	selector: "app-cookie-consent",
 	standalone: true,
 	imports: [RouterLink, SvgIconComponent],
-	templateUrl: "./cookie-consent.html",
-	styleUrl: "./cookie-consent.css",
+	templateUrl: "./cookie.html",
+	styleUrl: "./cookie.css",
 	host: {
 		style: "display: contents",
 	},

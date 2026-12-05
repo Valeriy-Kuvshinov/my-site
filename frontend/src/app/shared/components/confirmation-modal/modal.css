@@ -1,0 +1,50 @@
+.modal-wrapper .confirmation-modal {
+	padding: 1rem;
+	margin: 0 auto;
+	gap: 1rem;
+	background: var(--mnrclr10);
+	color: var(--scdclr1);
+	border: 1px solid var(--scdclr6);
+	border-radius: 0.5rem;
+	box-shadow: 0 0 1.25rem rgb(from var(--mnrclr7) r g b / 0.5);
+
+	h2 {
+		gap: 1rem;
+		font-size: 2rem;
+		fill: var(--scdclr1);
+	}
+
+	h3 {
+		font-size: 1.5rem;
+	}
+
+	.options {
+		margin-block-start: 1rem;
+		gap: 3rem;
+
+		button {
+			padding: 0.5rem 1rem;
+			background: var(--scdclr1);
+			color: var(--scdclr9);
+			border-radius: 0.5rem;
+			font-size: 1.25rem;
+
+			&:hover,
+			&:focus-visible {
+				background: var(--mnrclr9);
+				color: var(--scdclr1);
+			}
+
+			&:nth-child(2) {
+				background: var(--mnrclr7);
+				color: var(--scdclr1);
+
+				&:hover,
+				&:focus-visible {
+					background: var(--scdclr9);
+					color: var(--mnrclr7);
+				}
+			}
+		}
+	}
+}

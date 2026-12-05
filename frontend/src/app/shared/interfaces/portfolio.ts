@@ -1,5 +1,7 @@
 import { LocalizedString } from "./locale"
 
+export type ImageVariant = "desktop" | "mobile"
+
 // API
 export interface PortfolioMediaEntity {
 	desktopSrc: string
@@ -12,9 +14,9 @@ export interface PortfolioEntity {
 	title: LocalizedString
 	description: LocalizedString
 	media: PortfolioMediaEntity[]
-	linkUrl?: string
-	githubUrl?: string
-	note?: LocalizedString
+	linkUrl?: string | null
+	githubUrl?: string | null
+	note?: LocalizedString | null
 	isOpenSource: boolean
 	technologies: string[]
 	createdAt?: string

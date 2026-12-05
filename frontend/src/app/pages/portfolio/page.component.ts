@@ -1,9 +1,15 @@
-import { Component, computed, DOCUMENT, effect, inject, LOCALE_ID, OnInit } from "@angular/core"
+import {
+	Component,
+	computed,
+	DOCUMENT,
+	effect,
+	inject,
+	LOCALE_ID,
+	OnInit,
+	untracked,
+} from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
-import { ActivatedRoute, Router, RouterLink } from "@angular/router"
-import { FormControl, Validators } from "@angular/forms"
-import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop"
-import { debounceTime, distinctUntilChanged } from "rxjs"
+import { RouterLink } from "@angular/router"
 
 import { PortfolioItem } from "@/shared/interfaces/portfolio"
 import { getPortfolioImageRatio, getPortfolioImageSrc } from "@/shared/utilities/portfolio.utils"
@@ -16,8 +22,11 @@ import { PortfolioService } from "@/core/services/api/portfolio/portfolio.servic
 import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
-import { ErrorBannerComponent } from "@/shared/components/error-banner/error-banner.component"
-import { PortfolioFiltersComponent } from "./components/portfolio-filters.component"
+import { ErrorBannerComponent } from "@/shared/components/error-banner/banner.component"
+import {
+	injectPortfolioFilters,
+	PortfolioFiltersComponent,
+} from "@/shared/components/portfolio/filters.component"
 
 const PAGE_TITLE = $localize`:@@portfolio_page.meta.title:Portfolio | Kuvshinov Software`
 const PAGE_URL = "/portfolio/"
@@ -45,58 +54,25 @@ export default class PageComponent implements OnInit {
 	private readonly title = inject(Title)
 	private readonly meta = inject(Meta)
 	private readonly document = inject(DOCUMENT)
-	private readonly router = inject(Router)
-	private readonly route = inject(ActivatedRoute)
 	private readonly locale = inject(LOCALE_ID)
 	private readonly store = inject(SystemStore)
 	protected readonly portfolioService = inject(PortfolioService)
 
-	private readonly routeQueryMap = toSignal(this.route.queryParamMap)
+	protected readonly filters = injectPortfolioFilters()
 
 	protected readonly isMobile = computed(() => this.store.deviceType() === "mobile")
-
-	protected readonly searchTerm = computed(() => this.routeQueryMap()?.get("title") || "")
-
-	protected readonly selectedTechs = computed(() => {
-		const techStr = this.routeQueryMap()?.get("tech")
-		return techStr ? techStr.split(",") : []
-	})
 
 	protected readonly projectCount = computed(() => this.portfolioService.portfolioItems().length)
 
 	protected readonly getPortfolioImageSrc = getPortfolioImageSrc
 	protected readonly getPortfolioImageRatio = getPortfolioImageRatio
 
-	protected readonly searchControl = new FormControl(this.searchTerm(), {
-		nonNullable: true,
-		validators: [Validators.maxLength(80)],
-	})
-
 	constructor() {
-		this.searchControl.valueChanges
-			.pipe(debounceTime(500), distinctUntilChanged(), takeUntilDestroyed())
-			.subscribe((term) => {
-				if (this.searchControl.valid) {
-					this.router.navigate([], {
-						relativeTo: this.route,
-						queryParams: { title: term || null },
-						queryParamsHandling: "merge",
-						replaceUrl: true,
-					})
-				}
-			})
 		effect(() => {
-			const urlTerm = this.searchTerm()
+			const search = this.filters.searchTerm()
+			const techs = this.filters.selectedTechs()
 
-			if (this.searchControl.value !== urlTerm) {
-				this.searchControl.setValue(urlTerm, { emitEvent: false })
-			}
-		})
-		effect(() => {
-			const search = this.searchTerm()
-			const techs = this.selectedTechs()
-
-			this.portfolioService.fetchPortfolioItems(search, techs)
+			untracked(() => this.portfolioService.fetchPortfolioItems(search, techs))
 		})
 	}
 
@@ -121,23 +97,6 @@ export default class PageComponent implements OnInit {
 			this.document.head.appendChild(link)
 		}
 		link.setAttribute("href", url)
-	}
-
-	toggleTech(tech: string | null) {
-		let newTechs: string[] = []
-
-		if (tech !== null) {
-			const current = this.selectedTechs()
-
-			if (current.includes(tech)) newTechs = current.filter((t) => t !== tech)
-			else newTechs = [...current, tech]
-		}
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: { tech: newTechs.length > 0 ? newTechs.join(",") : null },
-			queryParamsHandling: "merge",
-			replaceUrl: true,
-		})
 	}
 
 	getImageAriaLabel(item: PortfolioItem): string {

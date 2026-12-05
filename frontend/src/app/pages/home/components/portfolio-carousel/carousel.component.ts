@@ -82,8 +82,8 @@ const PORTFOLIO_SLIDES: PortfolioItem[] = [
 	selector: "app-portfolio-carousel",
 	standalone: true,
 	imports: [SvgIconComponent, ImageContainerComponent],
-	templateUrl: "./portfolio-carousel.html",
-	styleUrl: "./portfolio-carousel.css",
+	templateUrl: "./carousel.html",
+	styleUrl: "./carousel.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: "flex w-full relative",

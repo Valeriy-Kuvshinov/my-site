@@ -9,7 +9,8 @@ import {
 	OnInit,
 } from "@angular/core"
 
-import { IconName } from "../icon/icon.map"
+import { SupportedLanguage } from "@/shared/interfaces/locale"
+import { LANGUAGES } from "@/shared/constants/languages"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -17,25 +18,13 @@ import { ClickOutsideDirective } from "@/shared/directives/click-outside.directi
 
 import { SvgIconComponent } from "../icon/icon.component"
 
-interface LanguageOption {
-	value: "en" | "ru" | "he"
-	label: string
-	icon: IconName
-}
-
-const OPTIONS: LanguageOption[] = [
-	{ value: "en", label: "English", icon: "usa" },
-	{ value: "ru", label: "Русский", icon: "rus" },
-	{ value: "he", label: "עברית", icon: "isr" },
-]
-
 @Component({
 	selector: "app-language-select",
 	standalone: true,
 	imports: [SvgIconComponent],
 	hostDirectives: [ClickOutsideDirective],
-	templateUrl: "./language-select.html",
-	styleUrl: "./language-select.css",
+	templateUrl: "./lang-select.html",
+	styleUrl: "./lang-select.css",
 	host: {
 		class: "flex column relative",
 	},
@@ -49,12 +38,11 @@ export class LanguageSelectComponent implements OnInit {
 
 	protected readonly isOpen = signal(false)
 
-	protected readonly options = OPTIONS
+	protected readonly options = LANGUAGES
 
 	protected readonly activeOption = computed(
 		() =>
-			this.options.find((opt) => opt.value === this.store.currentLanguage()) ||
-			this.options[0]
+			this.options.find((opt) => opt.code === this.store.currentLanguage()) || this.options[0]
 	)
 
 	ngOnInit() {
@@ -63,15 +51,15 @@ export class LanguageSelectComponent implements OnInit {
 	}
 
 	toggleOpen() {
-		this.isOpen.update((v) => !v)
+		this.isOpen.update((value) => !value)
 	}
 
 	close() {
 		this.isOpen.set(false)
 	}
 
-	selectLanguage(value: "en" | "ru" | "he") {
-		this.store.switchLanguage(value)
+	selectLanguage(code: SupportedLanguage) {
+		this.store.switchLanguage(code)
 		this.close()
 	}
 

@@ -53,7 +53,6 @@ const CustomImageLoaderProvider: Provider = {
 				[width]="width!"
 				[height]="height!"
 				[priority]="priority"
-				[sizes]="sizes"
 				class="w-h-full"
 				[style.object-fit]="objectFit"
 				[class.fast-trans]="!disableFade"

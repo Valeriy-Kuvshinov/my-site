@@ -10,8 +10,8 @@ type ErrorBannerType = "general" | "search"
 	selector: "app-error-banner",
 	standalone: true,
 	imports: [ImageContainerComponent, RouterLink, SvgIconComponent],
-	templateUrl: "./error-banner.html",
-	styleUrl: "./error-banner.css",
+	templateUrl: "./banner.html",
+	styleUrl: "./banner.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: "flex flex-col items-center gap-8 w-full",

@@ -19,7 +19,9 @@ import { FocusTrapDirective } from "@/shared/directives/focus-trap.directive"
 
 import { SvgIconComponent } from "../icon/icon.component"
 import { ImageContainerComponent } from "../general/image-container.component"
-import { LanguageSelectComponent } from "../language-select/language-select-component"
+import { LanguageSelectComponent } from "../language-select/lang-select-component"
+
+const MODAL_ID = "aside-menu"
 
 @Component({
 	selector: "app-aside-menu",
@@ -33,8 +35,8 @@ import { LanguageSelectComponent } from "../language-select/language-select-comp
 		ImageContainerComponent,
 		LanguageSelectComponent,
 	],
-	templateUrl: "./aside-menu.html",
-	styleUrl: "./aside-menu.css",
+	templateUrl: "./menu.html",
+	styleUrl: "./menu.css",
 })
 export class AsideMenuComponent {
 	private readonly router = inject(Router)
@@ -45,7 +47,7 @@ export class AsideMenuComponent {
 
 	@ViewChild("asideRef") asideRef?: ElementRef<HTMLElement>
 
-	readonly isOpen = computed(() => this.store.activeModals().includes("aside-menu"))
+	readonly isOpen = computed(() => this.store.activeModals().includes(MODAL_ID))
 
 	readonly showMenu = signal(false)
 
@@ -69,7 +71,7 @@ export class AsideMenuComponent {
 
 	closeAsideMenu() {
 		this.showMenu.set(false)
-		setTimeout(() => this.store.closeModal("aside-menu"), 300)
+		setTimeout(() => this.store.closeModal(MODAL_ID), 300)
 	}
 
 	handleNavClick(event: MouseEvent) {

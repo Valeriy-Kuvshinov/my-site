@@ -10,8 +10,8 @@ import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 	selector: "app-tech-carousel",
 	standalone: true,
 	imports: [SvgIconComponent],
-	templateUrl: "./tech-carousel.html",
-	styleUrl: "./tech-carousel.css",
+	templateUrl: "./carousel.html",
+	styleUrl: "./carousel.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: "flex flex-col w-full",

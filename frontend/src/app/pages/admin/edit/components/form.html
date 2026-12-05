@@ -1,0 +1,209 @@
+<nav class="steps flex flex-row flex-wrap gap-4">
+	@for (formStep of STEPS; track formStep.id; let i = $index) {
+	<button
+		type="button"
+		[class.active]="step() === formStep.id"
+		[class.invalid]="isStepInvalid(formStep.id)"
+		(click)="step.set(formStep.id)">
+		{{ i + 1 }}. {{ formStep.label }}
+	</button>
+	}
+</nav>
+
+@switch (step()) {
+<!--  -->
+@case ("content") {
+<!--  -->
+@for (field of TEXT_FIELDS; track field.key) {
+<fieldset class="grid gap-4">
+	<legend class="text-family-bold">{{ field.label }}</legend>
+
+	@for (lang of LANGUAGES; track lang.code) {
+	<app-input-area
+		[attr.dir]="lang.dir"
+		[control]="getTextControl(field.key, lang.code)"
+		[error]="getTextError(field.key, lang.code)"
+		[name]="field.key + '-' + lang.code"
+		[label]="field.label + ' (' + lang.label + ')'"
+		[type]="field.type"
+		[icon]="field.icon"
+		[maxLength]="field.maxLength"
+		[required]="field.isRequired">
+	</app-input-area>
+	}
+</fieldset>
+} }
+<!--  -->
+@case ("details") {
+<app-input-area
+	[control]="form.controls.linkUrl"
+	[error]="getError(form.controls.linkUrl)"
+	name="linkUrl"
+	label="Live Site URL"
+	icon="link"
+	[maxLength]="200"
+	placeholder="https://...">
+</app-input-area>
+
+<app-input-area
+	[control]="form.controls.githubUrl"
+	[error]="getError(form.controls.githubUrl)"
+	name="githubUrl"
+	label="GitHub URL"
+	icon="github"
+	[maxLength]="200"
+	placeholder="https://github.com/...">
+</app-input-area>
+
+<label class="flex flex-row items-center gap-2 w-fit">
+	<input
+		type="checkbox"
+		[formControl]="form.controls.isOpenSource" />
+	<span>Open source</span>
+</label>
+
+<fieldset class="technologies grid gap-4">
+	<legend class="text-family-bold">Technologies*</legend>
+
+	@if (getError(form.controls.technologies)) {
+	<span
+		class="error-text"
+		role="alert">
+		Pick at least one technology
+	</span>
+	}
+
+	<ul class="flex flex-row flex-wrap gap-2">
+		@for (tech of getTechOptions(); track tech) {
+		<li>
+			<button
+				type="button"
+				[class.active]="hasTech(tech)"
+				(click)="toggleTech(tech)">
+				{{ tech }}
+			</button>
+		</li>
+		}
+	</ul>
+</fieldset>
+}
+<!--  -->
+@case ("media") {
+<p>The first image is the cover shown on the portfolio page.</p>
+
+@for (media of form.controls.media.controls; track media; let i = $index, isFirst = $first, isLast =
+$last) {
+<fieldset class="media-item grid gap-4">
+	<legend class="text-family-bold">Image {{ i + 1 }}{{ isFirst ? " (cover)" : "" }}</legend>
+
+	<app-image-uploader
+		[inputId]="'media-' + i + '-desktop'"
+		label="Desktop Image"
+		variant="desktop"
+		[url]="media.controls.desktopSrc.value"
+		(uploaded)="setImage(media.controls.desktopSrc, $event)">
+	</app-image-uploader>
+
+	<app-image-uploader
+		[inputId]="'media-' + i + '-mobile'"
+		label="Mobile Image"
+		variant="mobile"
+		[url]="media.controls.mobileSrc.value"
+		(uploaded)="setImage(media.controls.mobileSrc, $event)">
+	</app-image-uploader>
+
+	@if (getError(media.controls.desktopSrc)) {
+	<span
+		class="error-text"
+		role="alert">
+		A desktop image is required
+	</span>
+	}
+	<!--  -->
+	@for (lang of LANGUAGES; track lang.code) {
+	<app-input-area
+		[attr.dir]="lang.dir"
+		[control]="media.controls.alt.controls[lang.code]"
+		[error]="getError(media.controls.alt.controls[lang.code])"
+		[name]="'media-' + i + '-alt-' + lang.code"
+		[label]="'Alt Text (' + lang.label + ')'"
+		icon="eye"
+		[maxLength]="200"
+		[required]="true">
+	</app-input-area>
+	}
+
+	<div class="media-actions flex flex-row flex-wrap gap-4">
+		<button
+			type="button"
+			[disabled]="isFirst"
+			(click)="moveMedia(i, -1)">
+			Move Up
+		</button>
+		<button
+			type="button"
+			[disabled]="isLast"
+			(click)="moveMedia(i, 1)">
+			Move Down
+		</button>
+		@if (media.controls.mobileSrc.value) {
+		<button
+			type="button"
+			(click)="setImage(media.controls.mobileSrc, '')">
+			Remove Mobile Image
+		</button>
+		}
+		<button
+			type="button"
+			class="delete"
+			[disabled]="form.controls.media.length === 1"
+			(click)="removeMedia(i)">
+			Remove Image
+		</button>
+	</div>
+</fieldset>
+}
+
+<button
+	type="button"
+	class="flex flex-row items-center gap-2 w-fit"
+	[disabled]="form.controls.media.length >= MAX_MEDIA_ITEMS"
+	(click)="addMedia()">
+	<app-svg-icon
+		icon="plus"
+		width="24"
+		height="24">
+	</app-svg-icon>
+	<span>Add Image ({{ form.controls.media.length }}/{{ MAX_MEDIA_ITEMS }})</span>
+</button>
+} }
+
+<section class="form-actions flex flex-row flex-wrap items-center justify-between gap-4">
+	<button
+		type="button"
+		[disabled]="stepIndex() === 0"
+		(click)="goToStep(-1)">
+		Back
+	</button>
+	<button
+		type="button"
+		[disabled]="stepIndex() === STEPS.length - 1"
+		(click)="goToStep(1)">
+		Next
+	</button>
+
+	@if (item()?.id) {
+	<button
+		type="button"
+		class="delete"
+		[disabled]="isSaving()"
+		(click)="deleteRequested.emit()">
+		Delete
+	</button>
+	}
+	<button
+		type="submit"
+		[disabled]="isSaving()">
+		{{ isSaving() ? "Saving..." : "Save" }}
+	</button>
+</section>

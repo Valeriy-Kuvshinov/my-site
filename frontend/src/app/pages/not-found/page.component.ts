@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
 
-import { ErrorBannerComponent } from "@/shared/components/error-banner/error-banner.component"
+import { ErrorBannerComponent } from "@/shared/components/error-banner/banner.component"
 
 const PAGE_TITLE = $localize`:@@not_found.meta.title:Page Not Found | Kuvshinov Software`
 

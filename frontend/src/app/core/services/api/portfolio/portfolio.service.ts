@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from "@angular/core"
 
 import { LocalizedString, SupportedLanguage } from "@/shared/interfaces/locale"
-import { PortfolioItem, PortfolioEntity } from "@/shared/interfaces/portfolio"
+import { PortfolioItem, PortfolioEntity, ImageVariant } from "@/shared/interfaces/portfolio"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -10,7 +10,7 @@ import { HttpService } from "../http.service"
 const PORTFOLIO_ENDPOINT = "portfolio"
 
 function mapEntityToDisplayItem(entity: PortfolioEntity, lang: SupportedLanguage): PortfolioItem {
-	const extractString = (val?: LocalizedString): string => {
+	const extractString = (val?: LocalizedString | null): string => {
 		if (!val) return ""
 
 		return val[lang] || val.en || ""
@@ -72,19 +72,40 @@ export class PortfolioService {
 		}
 	}
 
+	async getEntity(id: number): Promise<PortfolioEntity> {
+		const response = await this.http.get<PortfolioEntity>(`${PORTFOLIO_ENDPOINT}/${id}`)
+
+		if (!response.data) throw new Error(`Portfolio item ${id} returned no data`)
+
+		return response.data
+	}
+
+	async uploadImage(file: File, variant: ImageVariant): Promise<string> {
+		const formData = new FormData()
+
+		formData.append("variant", variant)
+		formData.append("file", file)
+
+		const response = await this.http.post<{ url: string }>(
+			`${PORTFOLIO_ENDPOINT}/upload-image`,
+			formData
+		)
+		if (!response.data?.url) throw new Error("Server returned no image URL")
+
+		return response.data.url
+	}
+
 	async saveItem(item: PortfolioEntity): Promise<PortfolioEntity | null> {
-		const endpoint = item.id
-			? `${PORTFOLIO_ENDPOINT}/update/${item.id}`
-			: `${PORTFOLIO_ENDPOINT}/add`
+		const { id, createdAt, ...payload } = item
+
+		const endpoint = id ? `${PORTFOLIO_ENDPOINT}/update/${id}` : `${PORTFOLIO_ENDPOINT}/add`
 
 		try {
-			const response = item.id
-				? await this.http.put<PortfolioEntity>(endpoint, item)
-				: await this.http.post<PortfolioEntity>(endpoint, item)
+			const response = id
+				? await this.http.put<PortfolioEntity>(endpoint, payload)
+				: await this.http.post<PortfolioEntity>(endpoint, payload)
 
 			if (!response.data) throw new Error("Server returned empty data on save")
-
-			await this.fetchPortfolioItems()
 
 			this.store.showSuccess("Saved!", "Portfolio item saved successfully.")
 
@@ -95,15 +116,18 @@ export class PortfolioService {
 		}
 	}
 
-	async deleteItem(id: number): Promise<void> {
+	async deleteItem(id: number): Promise<boolean> {
 		try {
 			await this.http.delete(`${PORTFOLIO_ENDPOINT}/delete/${id}`)
 
 			this._portfolioItems.update((items) => items.filter((item) => item.id !== id))
 
 			this.store.showSuccess("Deleted", "Portfolio item removed.")
+
+			return true
 		} catch (error: any) {
 			this.store.showError("Delete Failed", error.message)
+			return false
 		}
 	}
 }

@@ -19,12 +19,14 @@ import { FocusTrapDirective } from "@/shared/directives/focus-trap.directive"
 import { ImageContainerComponent } from "../general/image-container.component"
 import { SvgIconComponent } from "../icon/icon.component"
 
+const MODAL_ID = "image-modal"
+
 @Component({
 	selector: "app-image-modal",
 	standalone: true,
 	imports: [SvgIconComponent, ImageContainerComponent, ClickOutsideDirective, FocusTrapDirective],
-	templateUrl: "./image-modal.html",
-	styleUrl: "./image-modal.css",
+	templateUrl: "./modal.html",
+	styleUrl: "./modal.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		"[style.display]": 'isOpen() ? "contents" : "none"',
@@ -36,10 +38,10 @@ export class ImageModalComponent implements OnDestroy {
 	@ViewChild("modalRef") modalRef?: ElementRef<HTMLDivElement>
 	@ViewChild("closeBtn") closeBtnRef?: ElementRef<HTMLButtonElement>
 
-	private readonly isOpen = computed(() => this.store.activeModals().includes("image-modal"))
+	private readonly isOpen = computed(() => this.store.activeModals().includes(MODAL_ID))
 
 	private readonly payload = computed<{ src: string; isMobile: boolean } | null>(
-		() => this.store.modalValues()["image-modal"] || null
+		() => this.store.modalValues()[MODAL_ID] || null
 	)
 
 	protected readonly imageSrc = computed(() => this.payload()?.src || null)
@@ -86,7 +88,7 @@ export class ImageModalComponent implements OnDestroy {
 	}
 
 	closeImageModal() {
-		this.store.closeModal("image-modal")
+		this.store.closeModal(MODAL_ID)
 	}
 
 	@HostListener("window:keydown.escape")
