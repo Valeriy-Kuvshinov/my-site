@@ -72,28 +72,28 @@
 			label="Pause Motion"
 			icon="noMotion"
 			[isActive]="store.a11yPreferences().pauseMotion"
-			(onToggle)="updateToggle('pauseMotion', store.a11yPreferences().pauseMotion)"></button>
+			(toggled)="updateToggle('pauseMotion', store.a11yPreferences().pauseMotion)"></button>
 		<button
 			app-toggle-option
 			i18n-label="@@a11y.option.hide_media"
 			label="Hide Media"
 			icon="noMedia"
 			[isActive]="store.a11yPreferences().hideMedia"
-			(onToggle)="updateToggle('hideMedia', store.a11yPreferences().hideMedia)"></button>
+			(toggled)="updateToggle('hideMedia', store.a11yPreferences().hideMedia)"></button>
 		<button
 			app-toggle-option
 			i18n-label="@@a11y.option.high_contrast"
 			label="High Contrast"
 			icon="highContrast"
 			[isActive]="store.a11yPreferences().highContrast"
-			(onToggle)="toggleColorMode('highContrast')"></button>
+			(toggled)="toggleColorMode('highContrast')"></button>
 		<button
 			app-toggle-option
 			i18n-label="@@a11y.option.gray_mode"
 			label="Gray Mode"
 			icon="grayMode"
 			[isActive]="store.a11yPreferences().grayscaleView"
-			(onToggle)="toggleColorMode('grayscaleView')"></button>
+			(toggled)="toggleColorMode('grayscaleView')"></button>
 
 		<h3 i18n="@@a11y.category.orientation">Orientation</h3>
 		<button
@@ -102,14 +102,14 @@
 			label="Reading Mask"
 			icon="readingMask"
 			[isActive]="store.a11yPreferences().readingMask"
-			(onToggle)="updateToggle('readingMask', store.a11yPreferences().readingMask)"></button>
+			(toggled)="updateToggle('readingMask', store.a11yPreferences().readingMask)"></button>
 		<button
 			app-toggle-option
 			i18n-label="@@a11y.option.highlight_links"
 			label="Highlight Links"
 			icon="linkHighlight"
 			[isActive]="store.a11yPreferences().highlightLinks"
-			(onToggle)="updateToggle('highlightLinks', store.a11yPreferences().highlightLinks)"></button>
+			(toggled)="updateToggle('highlightLinks', store.a11yPreferences().highlightLinks)"></button>
 
 		<h3 i18n="@@a11y.category.text">Text</h3>
 		<div
@@ -118,35 +118,35 @@
 			label="Word Spacing"
 			icon="wordSpace"
 			[currentLevel]="store.a11yPreferences().wordSpacing"
-			(onScaleChange)="updateScale('wordSpacing', $event)"></div>
+			(scaleChange)="updateScale('wordSpacing', $event)"></div>
 		<div
 			app-scale-option
 			i18n-label="@@a11y.option.line_height"
 			label="Line Height"
 			icon="lineHeight"
 			[currentLevel]="store.a11yPreferences().lineHeight"
-			(onScaleChange)="updateScale('lineHeight', $event)"></div>
+			(scaleChange)="updateScale('lineHeight', $event)"></div>
 		<div
 			app-scale-option
 			i18n-label="@@a11y.option.letter_spacing"
 			label="Letter Spacing"
 			icon="letterSpace"
 			[currentLevel]="store.a11yPreferences().letterSpacing"
-			(onScaleChange)="updateScale('letterSpacing', $event)"></div>
+			(scaleChange)="updateScale('letterSpacing', $event)"></div>
 		<div
 			app-scale-option
 			i18n-label="@@a11y.option.text_size"
 			label="Text Size"
 			icon="textSize"
 			[currentLevel]="store.a11yPreferences().textScale"
-			(onScaleChange)="updateScale('textScale', $event)"></div>
+			(scaleChange)="updateScale('textScale', $event)"></div>
 		<button
 			app-toggle-option
 			i18n-label="@@a11y.option.friendly_font"
 			label="Friendly Font"
 			icon="dyslexicFont"
 			[isActive]="store.a11yPreferences().dyslexiaFont"
-			(onToggle)="updateToggle('dyslexiaFont', store.a11yPreferences().dyslexiaFont)"></button>
+			(toggled)="updateToggle('dyslexiaFont', store.a11yPreferences().dyslexiaFont)"></button>
 	</section>
 
 	<section class="menu-footer flex flex-col">

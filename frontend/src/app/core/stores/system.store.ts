@@ -1,7 +1,16 @@
 import { isPlatformBrowser } from "@angular/common"
-import { DestroyRef, DOCUMENT, inject, Injectable, PLATFORM_ID, signal } from "@angular/core"
+import {
+	DestroyRef,
+	DOCUMENT,
+	inject,
+	Injectable,
+	LOCALE_ID,
+	PLATFORM_ID,
+	signal,
+} from "@angular/core"
 
 import { SupportedLanguage } from "@/shared/interfaces/locale"
+import { A11yPreferences } from "@/shared/interfaces/system"
 
 import { getLanguageDir } from "@/shared/utilities/locale.utils"
 
@@ -13,21 +22,8 @@ interface FlashMessage {
 	type: "success" | "error"
 }
 
-interface A11yPreferences {
-	pauseMotion: boolean
-	dyslexiaFont: boolean
-	readingMask: boolean
-	hideMedia: boolean
-	highlightLinks: boolean
-	highContrast: boolean
-	grayscaleView: boolean
-	textScale: 0 | 1 | 2 | 3 | 4
-	lineHeight: 0 | 1 | 2 | 3 | 4
-	letterSpacing: 0 | 1 | 2 | 3 | 4
-	wordSpacing: 0 | 1 | 2 | 3 | 4
-}
-
 const DISPLAY_TIMEOUT_MILLIS = 8 * 1000
+const ANNOUNCE_DELAY_MILLIS = 100
 
 @Injectable({
 	providedIn: "root",
@@ -41,7 +37,7 @@ export class SystemStore {
 	readonly deviceType = signal<DeviceType>("desktop")
 
 	// LOCALE STATE
-	readonly currentLanguage = signal<SupportedLanguage>("en")
+	readonly currentLanguage = signal<SupportedLanguage>(inject(LOCALE_ID) as SupportedLanguage)
 
 	// FLASH MESSAGE STATE
 	readonly message = signal<FlashMessage | null>(null)
@@ -49,11 +45,14 @@ export class SystemStore {
 	readonly a11yUrgency = signal<"polite" | "assertive">("polite")
 
 	private timeoutId: ReturnType<typeof setTimeout> | null = null
+	private announceTimeoutId: ReturnType<typeof setTimeout> | null = null
 
 	// MODAL STATE
 	readonly activeModals = signal<string[]>([])
-	readonly modalValues = signal<Record<string, any>>({})
+	readonly modalValues = signal<Record<string, unknown>>({})
 	readonly modalFunctions = signal<Record<string, () => void>>({})
+
+	private readonly modalTriggers = new Map<string, HTMLElement>()
 
 	// ACCESSIBILITY STATE
 	readonly a11yPreferences = signal<A11yPreferences>({
@@ -95,14 +94,6 @@ export class SystemStore {
 	}
 
 	private initLanguageSync() {
-		if (!isPlatformBrowser(this.platformId)) return
-
-		const path = window.location.pathname
-
-		if (path.startsWith("/ru/") || path === "/ru") this.currentLanguage.set("ru")
-		else if (path.startsWith("/he/") || path === "/he") this.currentLanguage.set("he")
-		else this.currentLanguage.set("en")
-
 		this.applyDocumentLanguageAttributes(this.currentLanguage())
 	}
 
@@ -110,30 +101,6 @@ export class SystemStore {
 		const htmlTag = this.document.documentElement
 		htmlTag.lang = lang
 		htmlTag.dir = getLanguageDir(lang)
-	}
-
-	switchLanguage(targetLang: SupportedLanguage) {
-		if (!isPlatformBrowser(this.platformId) || this.currentLanguage() === targetLang) return
-
-		let path = window.location.pathname
-
-		const current = this.currentLanguage()
-
-		if (current !== "en") {
-			const prefix = `/${current}`
-
-			if (path.startsWith(`${prefix}/`)) path = path.substring(prefix.length)
-			else if (path === prefix) path = "/"
-		}
-		let newPath = path
-
-		if (targetLang !== "en") newPath = `/${targetLang}${path === "/" ? "" : path}`
-
-		if (!newPath.startsWith("/")) newPath = "/" + newPath
-
-		if (newPath !== "/" && !newPath.endsWith("/")) newPath = newPath + "/"
-
-		window.location.href = newPath
 	}
 
 	// FLASH MESSAGES
@@ -151,6 +118,11 @@ export class SystemStore {
 
 		this.message.set(msgObj)
 
+		this.setA11yAnnouncement(
+			`${msgObj.title}: ${msgObj.msg}`,
+			msgObj.type === "error" ? "assertive" : "polite"
+		)
+
 		if (isPlatformBrowser(this.platformId)) {
 			this.timeoutId = setTimeout(() => this.closeFlashMessage(), DISPLAY_TIMEOUT_MILLIS)
 		}
@@ -164,15 +136,17 @@ export class SystemStore {
 
 	// MODALS
 	// =====================================
-	openModal(modalId: string, value?: any, action?: () => void) {
+	openModal(modalId: string, value?: unknown, action?: () => void) {
+		const trigger = this.document.activeElement as HTMLElement | null
+
+		if (trigger && trigger !== this.document.body) this.modalTriggers.set(modalId, trigger)
+
 		this.activeModals.update((modals) => [...modals, modalId])
 
 		if (value !== undefined) {
 			this.modalValues.update((values) => ({ ...values, [modalId]: value }))
 		}
-		if (action) {
-			this.modalFunctions.update((funcs) => ({ ...funcs, [modalId]: action }))
-		}
+		if (action) this.modalFunctions.update((funcs) => ({ ...funcs, [modalId]: action }))
 	}
 
 	closeModal(modalId: string) {
@@ -188,19 +162,44 @@ export class SystemStore {
 			delete newFuncs[modalId]
 			return newFuncs
 		})
+
+		const trigger = this.modalTriggers.get(modalId)
+		this.modalTriggers.delete(modalId)
+
+		if (!trigger?.isConnected) return
+
+		setTimeout(() => {
+			const active = this.document.activeElement
+
+			if (!active || active === this.document.body) trigger.focus()
+		})
 	}
 
 	closeAllModals() {
 		this.activeModals.set([])
 		this.modalValues.set({})
 		this.modalFunctions.set({})
+		this.modalTriggers.clear()
+	}
+
+	getModalValue<T>(modalId: string): T | undefined {
+		return this.modalValues()[modalId] as T | undefined
 	}
 
 	// ACCESSIBILITY
 	// =====================================
 	setA11yAnnouncement(msg: string, urgency: "polite" | "assertive" = "polite") {
-		this.a11yAnnouncement.set(msg)
+		if (this.announceTimeoutId) clearTimeout(this.announceTimeoutId)
+
+		this.a11yAnnouncement.set("")
 		this.a11yUrgency.set(urgency)
+
+		if (!isPlatformBrowser(this.platformId)) return
+
+		this.announceTimeoutId = setTimeout(
+			() => this.a11yAnnouncement.set(msg),
+			ANNOUNCE_DELAY_MILLIS
+		)
 	}
 
 	updateA11yPreference<K extends keyof A11yPreferences>(key: K, value: A11yPreferences[K]) {

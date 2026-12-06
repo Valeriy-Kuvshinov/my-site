@@ -1,37 +1,35 @@
-<span
-	id="lang-select-label"
-	class="sr-only"
-	i18n="@@lang_select.label">
-	Select Language
-</span>
-
 <!--  -->
 @let open = isOpen();
 <!--  -->
-@let active = activeOption();
+@let active = activeOption;
 
 <div
 	class="select-wrapper relative w-full h-fit"
 	[class.show-up]="position === 'up'"
 	[class.show-down]="position === 'down'">
 	<button
+		#toggleBtn
 		type="button"
-		id="lang-select-btn"
-		aria-labelledby="lang-select-label lang-select-btn"
-		aria-haspopup="listbox"
 		[attr.aria-expanded]="open"
 		class="flex flex-row items-center justify-between w-full text-family-regular"
 		[class.open]="open"
 		(click)="toggleOpen()">
-		<div class="flex flex-row items-center gap-2">
+		<span class="flex flex-row items-center gap-2">
 			<app-svg-icon
 				icon="language"
 				width="24"
 				height="24">
 			</app-svg-icon>
 
-			<span>{{ active.label }}</span>
-		</div>
+			<span>
+				<span
+					class="sr-only w-h-0"
+					i18n="@@lang_select.label">
+					Select Language
+				</span>
+				<span [attr.lang]="active.code">{{ active.label }}</span>
+			</span>
+		</span>
 
 		<app-svg-icon
 			icon="arrow"
@@ -41,29 +39,25 @@
 	</button>
 
 	@if (open) {
-	<div
-		id="lang-listbox"
-		role="listbox"
-		aria-labelledby="lang-select-label"
-		class="absolute w-full z-15 cursor-pointer">
+	<ul class="options-list absolute w-full z-15">
 		@for (option of options; track option.code) {
-		<div
-			role="option"
-			[attr.aria-selected]="option.code === active.code"
-			tabindex="0"
-			class="option flex flex-row items-center justify-between fast-trans cursor-pointer"
-			(click)="selectLanguage(option.code)"
-			(keydown.enter)="selectLanguage(option.code)"
-			(keydown.space)="$event.preventDefault(); selectLanguage(option.code)">
-			<span>{{ option.label }}</span>
+		<li class="option">
+			<a
+				[href]="hrefs()[option.code]"
+				[attr.lang]="option.code"
+				[attr.hreflang]="option.code"
+				[attr.aria-current]="option.code === active.code ? 'true' : null"
+				class="flex flex-row items-center justify-between fast-trans">
+				<span>{{ option.label }}</span>
 
-			<app-svg-icon
-				[icon]="option.icon"
-				width="24"
-				height="24">
-			</app-svg-icon>
-		</div>
+				<app-svg-icon
+					[icon]="option.icon"
+					width="24"
+					height="24">
+				</app-svg-icon>
+			</a>
+		</li>
 		}
-	</div>
+	</ul>
 	}
 </div>

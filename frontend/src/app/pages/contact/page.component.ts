@@ -1,4 +1,15 @@
-import { Component, computed, DOCUMENT, inject, LOCALE_ID } from "@angular/core"
+import {
+	afterRenderEffect,
+	Component,
+	computed,
+	DOCUMENT,
+	ElementRef,
+	inject,
+	LOCALE_ID,
+	OnInit,
+	signal,
+	viewChild,
+} from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
 
 import { ContactFormData } from "@/shared/interfaces/form"
@@ -25,14 +36,18 @@ const PAGE_DESC = $localize`:@@contact.meta.desc:Get in Touch with Kuvshinov Sof
 		class: "w-h-full block",
 	},
 })
-export default class PageComponent {
+export default class PageComponent implements OnInit {
 	private readonly title = inject(Title)
 	private readonly meta = inject(Meta)
 	private readonly document = inject(DOCUMENT)
 	private readonly locale = inject(LOCALE_ID)
 	private readonly store = inject(SystemStore)
 
+	private readonly sentHeadingRef = viewChild<ElementRef<HTMLElement>>("sentHeading")
+
 	protected readonly socials = SOCIAL_LINKS.slice(2)
+
+	protected readonly isSent = signal(false)
 
 	protected readonly defaultValues: ContactFormData = {
 		name: "",
@@ -49,13 +64,17 @@ export default class PageComponent {
 		this.store.deviceType() === "desktop" ? 48 : 32
 	)
 
+	constructor() {
+		afterRenderEffect(() => this.sentHeadingRef()?.nativeElement.focus())
+	}
+
 	ngOnInit() {
 		this.title.setTitle(PAGE_TITLE)
 		this.meta.updateTag({ name: "description", content: PAGE_DESC })
 		this.meta.updateTag({ property: "og:title", content: PAGE_TITLE })
 		this.meta.updateTag({ property: "og:description", content: PAGE_DESC })
 
-        const absoluteUrl = localizeUrl(this.locale, PAGE_URL)
+		const absoluteUrl = localizeUrl(this.locale, PAGE_URL)
 		this.meta.updateTag({ property: "og:url", content: absoluteUrl })
 
 		this.setCanonicalUrl(absoluteUrl)

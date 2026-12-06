@@ -10,8 +10,10 @@ import {
 
 import { ImageVariant } from "@/shared/interfaces/portfolio"
 import { FileRules, validateFile } from "@/shared/utilities/file.utils"
+import { toErrorMessage } from "@/shared/utilities/error.utils"
 
 import { SystemStore } from "@/core/stores/system.store"
+
 import { PortfolioService } from "@/core/services/api/portfolio/portfolio.service"
 
 import { FileDropDirective } from "@/shared/directives/file-drop.directive"
@@ -124,8 +126,8 @@ export class ImageUploaderComponent {
 			this.uploaded.emit(url)
 
 			this.store.showSuccess("Image Uploaded!", "Remember to save the item.")
-		} catch (err: any) {
-			this.store.showError("Upload Failed!", err.message)
+		} catch (error) {
+			this.store.showError("Upload Failed!", toErrorMessage(error))
 		} finally {
 			this.isUploading.set(false)
 		}

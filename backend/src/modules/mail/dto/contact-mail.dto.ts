@@ -13,9 +13,9 @@ const REQUEST_TYPES = ["Q&A", "Suggestion", "Bug Report", "Work", "Accessibility
 
 export class ContactFormDto {
 	@IsString()
-	@MinLength(3)
-	@MaxLength(30)
-	@Matches(/^[a-zA-Z\s'.-]+$/, { message: "Name contains invalid characters" })
+	@MinLength(2)
+	@MaxLength(32)
+	@Matches(/^[\p{L}\p{M}\s'.-]+$/u, { message: "Name contains invalid characters" })
 	name: string
 
 	@IsEmail()
@@ -26,7 +26,7 @@ export class ContactFormDto {
 	@IsString()
 	@MinLength(3)
 	@MaxLength(64)
-	@Matches(/^[a-zA-Z0-9\s.\-!?']+$/, { message: "Title contains invalid characters" })
+	@Matches(/^[\p{L}\p{M}\p{N}\s.\-!?']+$/u, { message: "Title contains invalid characters" })
 	title: string
 
 	@IsString()
@@ -36,7 +36,9 @@ export class ContactFormDto {
 	@IsString()
 	@MinLength(15)
 	@MaxLength(600)
-	@Matches(/^[a-zA-Z0-9\s.\-!?@#$',*;:]+$/, { message: "Message contains invalid characters" })
+	@Matches(/^[\p{L}\p{M}\p{N}\s.\-!?@#$',*;:]+$/u, {
+		message: "Message contains invalid characters",
+	})
 	message: string
 
 	@IsBoolean()

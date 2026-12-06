@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, Input, output, computed } from "@angular/core"
+import { Component, ChangeDetectionStrategy, Input, computed } from "@angular/core"
 import { RouterLink } from "@angular/router"
 
 import { SvgIconComponent } from "../icon/icon.component"
@@ -21,8 +21,6 @@ export class ErrorBannerComponent {
 	@Input({ required: true }) message!: string
 	@Input() type: ErrorBannerType = "general"
 	@Input() showReturn = true
-
-	onRetry = output<void>()
 
 	protected readonly imgSrc = computed(() => {
 		return this.type === "search" ? "/images/missing.avif" : "/images/error.avif"

@@ -3,7 +3,8 @@
 	max-width: 50rem;
 	grid-template-columns: 1fr 1fr;
 
-	app-loading {
+	app-loading,
+	.send-error {
 		grid-column: 1 / -1;
 	}
 
@@ -52,11 +53,33 @@
 			border-radius: 0.5rem;
 			font-size: 1.5rem;
 
+			app-svg-icon {
+				grid-row: 1;
+				grid-column: 2;
+			}
+
+			.icon-run {
+				opacity: 0;
+				filter: blur(4px);
+			}
+
 			&:hover,
 			&:focus-visible {
 				background: var(--mnrclr5);
 				color: var(--scdclr9);
 				fill: var(--scdclr9);
+			}
+
+			&:not(:disabled):is(:hover, :focus-visible) {
+				app-svg-icon {
+					opacity: 0;
+					filter: blur(4px);
+				}
+
+				.icon-run {
+					opacity: 1;
+					filter: blur(0);
+				}
 			}
 		}
 	}

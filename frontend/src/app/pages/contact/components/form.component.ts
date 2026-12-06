@@ -1,10 +1,21 @@
-import { Component, inject, ViewChild, signal, OnInit, Input, computed } from "@angular/core"
+import {
+	Component,
+	inject,
+	ViewChild,
+	signal,
+	OnInit,
+	Input,
+	computed,
+	ElementRef,
+	afterRenderEffect,
+	output,
+	viewChild,
+} from "@angular/core"
 import { FormBuilder, Validators, ReactiveFormsModule, FormControl } from "@angular/forms"
 import { NgxTurnstileModule, NgxTurnstileComponent } from "ngx-turnstile"
 import { RouterLink } from "@angular/router"
 
 import { ContactFormData } from "@/shared/interfaces/form"
-import { IconName } from "@/shared/components/icon/icon.map"
 
 import { environment } from "@environments/environment"
 
@@ -42,11 +53,16 @@ export class ContactFormComponent implements OnInit {
 
 	@ViewChild(NgxTurnstileComponent) turnstileRef!: NgxTurnstileComponent
 
+	private readonly sendErrorRef = viewChild<ElementRef<HTMLElement>>("sendErrorRef")
+
+	readonly sent = output<void>()
+
 	protected readonly TURNSTILE_KEY = environment.turnstilePublicKey
 
-	readonly isActiveInteract = signal(false)
 	readonly isProcessing = signal(false)
 	readonly turnstileToken = signal<string | null>(null)
+
+	protected readonly sendFailed = signal(false)
 
 	readonly isFormBusy = computed(() => this.isProcessing())
 
@@ -55,9 +71,9 @@ export class ContactFormComponent implements OnInit {
 			"",
 			[
 				Validators.required,
-				Validators.minLength(3),
+				Validators.minLength(2),
 				Validators.maxLength(32),
-				Validators.pattern(/^[a-zA-Z\s'.-]+$/),
+				Validators.pattern(/^[\p{L}\p{M}\s'.-]+$/u),
 			],
 		],
 		email: [
@@ -75,7 +91,7 @@ export class ContactFormComponent implements OnInit {
 				Validators.required,
 				Validators.minLength(3),
 				Validators.maxLength(64),
-				Validators.pattern(/^[a-zA-Z0-9\s.\-!?']+$/),
+				Validators.pattern(/^[\p{L}\p{M}\p{N}\s.\-!?']+$/u),
 			],
 		],
 		requestType: ["", [Validators.required, Validators.minLength(1), Validators.maxLength(32)]],
@@ -85,12 +101,16 @@ export class ContactFormComponent implements OnInit {
 				Validators.required,
 				Validators.minLength(15),
 				Validators.maxLength(600),
-				Validators.pattern(/^[a-zA-Z0-9\s.\-!?@#$',*;:]+$/),
+				Validators.pattern(/^[\p{L}\p{M}\p{N}\s.\-!?@#$',*;:]+$/u),
 			],
 		],
 		consent: [false, Validators.requiredTrue],
 		language: ["en", Validators.required],
 	})
+
+	constructor() {
+		afterRenderEffect(() => this.sendErrorRef()?.nativeElement.focus())
+	}
 
 	ngOnInit() {
 		this.form.patchValue(this.formValues)
@@ -121,11 +141,7 @@ export class ContactFormComponent implements OnInit {
 	}
 
 	get isSendDisabled(): boolean {
-		return this.form.invalid || this.isFormBusy() || !this.turnstileToken
-	}
-
-	get buttonIcon(): IconName {
-		return this.isActiveInteract() && !this.isSendDisabled ? "run" : "stand"
+		return this.form.invalid || this.isFormBusy() || !this.turnstileToken()
 	}
 
 	onTurnstileResolved(token: string | null) {
@@ -140,27 +156,26 @@ export class ContactFormComponent implements OnInit {
 	async onSubmit(event?: Event) {
 		event?.preventDefault()
 
-		if (this.isSendDisabled) {
+		const token = this.turnstileToken()
+
+		if (this.isSendDisabled || !token) {
 			this.form.markAllAsTouched()
 			return
 		}
 		this.isProcessing.set(true)
+		this.sendFailed.set(false)
 
-		if (!this.turnstileToken()) {
-			this.isProcessing.set(false)
-			return
-		}
 		const formData: ContactFormData = {
 			...this.form.getRawValue(),
-			turnstileToken: this.turnstileToken()!,
+			turnstileToken: token,
 			language: this.formValues.language as ContactFormData["language"],
 		}
 		try {
 			await this.mailService.sendContactMail(formData)
 
-			this.form.reset(this.formValues)
-		} catch (err) {
-			console.error("Failed process in ContactForm:", err)
+			this.sent.emit()
+		} catch {
+			this.sendFailed.set(true)
 		} finally {
 			this.isProcessing.set(false)
 			this.turnstileToken.set(null)

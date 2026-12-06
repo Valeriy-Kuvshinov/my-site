@@ -23,7 +23,7 @@ import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 	host: {
 		"[attr.aria-pressed]": "isActive",
 		"[class.active]": "isActive",
-		"(click)": "onToggle.emit()",
+		"(click)": "toggled.emit()",
 		class: "flex flex-row full-center w-full fast-trans",
 	},
 })
@@ -32,5 +32,5 @@ export class ToggleOptionComponent {
 	@Input({ required: true }) icon!: IconName
 	@Input({ required: true }) isActive!: boolean
 
-	onToggle = output<void>()
+	toggled = output<void>()
 }

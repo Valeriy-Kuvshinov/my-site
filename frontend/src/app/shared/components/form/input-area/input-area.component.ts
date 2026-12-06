@@ -47,7 +47,7 @@ type InputAreaType = "text" | "email" | "textarea" | "password" | "tel"
 				[id]="name"
 				[name]="name"
 				[required]="required"
-				[attr.aria-required]="required"
+				[attr.aria-invalid]="error ? 'true' : null"
 				[attr.maxlength]="maxLength"
 				[placeholder]="placeholder"></textarea>
 		}
@@ -59,7 +59,8 @@ type InputAreaType = "text" | "email" | "textarea" | "password" | "tel"
 				[id]="name"
 				[name]="name"
 				[required]="required"
-				[attr.aria-required]="required"
+				[attr.aria-invalid]="error ? 'true' : null"
+				[attr.autocomplete]="autocomplete"
 				[attr.maxlength]="maxLength"
 				[placeholder]="placeholder" />
 		}
@@ -78,9 +79,10 @@ export class InputAreaComponent {
 	@Input() icon?: IconName
 	@Input() type: InputAreaType = "text"
 	@Input() error?: string | null
-	@Input() maxLength: number = 100
+	@Input() maxLength = 100
 	@Input() required = false
 	@Input() placeholder = ""
+	@Input() autocomplete: string | null = null
 
 	private readonly store = inject(SystemStore)
 

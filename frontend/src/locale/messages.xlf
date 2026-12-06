@@ -23,41 +23,6 @@
           <context context-type="linenumber">30,33</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="contact.mail.success.title" datatype="html">
-        <source>Message Sent!</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/services/api/mail/mail.service.ts</context>
-          <context context-type="linenumber">23</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="contact.mail.success.msg" datatype="html">
-        <source>We have received your message and will reply shortly.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/services/api/mail/mail.service.ts</context>
-          <context context-type="linenumber">24</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="contact.mail.success.a11y" datatype="html">
-        <source>Message sent successfully. We will reply shortly.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/services/api/mail/mail.service.ts</context>
-          <context context-type="linenumber">27</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="contact.mail.error.title" datatype="html">
-        <source>Mail Send Failed!</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/services/api/mail/mail.service.ts</context>
-          <context context-type="linenumber">32</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="contact.mail.error.a11y" datatype="html">
-        <source>Failed to send message: <x id="PH" equiv-text="error.message"/></source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/services/api/mail/mail.service.ts</context>
-          <context context-type="linenumber">36</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="a11y.trigger.aria" datatype="html">
         <source>Open accessibility menu</source>
         <context-group purpose="location">
@@ -783,42 +748,42 @@
         <source>Required field</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">109</context>
+          <context context-type="linenumber">129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.minlength" datatype="html">
         <source>Too short</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">111</context>
+          <context context-type="linenumber">131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.maxlength" datatype="html">
         <source>Too long</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">113</context>
+          <context context-type="linenumber">133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.email" datatype="html">
         <source>Invalid format</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">115</context>
+          <context context-type="linenumber">135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.pattern" datatype="html">
         <source>Invalid characters</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">118</context>
+          <context context-type="linenumber">138</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.invalid" datatype="html">
         <source>Invalid input</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">120</context>
+          <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.name.label" datatype="html">
@@ -832,98 +797,98 @@
         <source>Your name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">17,19</context>
+          <context context-type="linenumber">18,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.email.label" datatype="html">
         <source>Email</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">25,27</context>
+          <context context-type="linenumber">26,27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.email.placeholder" datatype="html">
         <source>Your email</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">31,33</context>
+          <context context-type="linenumber">33,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.title.label" datatype="html">
         <source>Title</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">39,41</context>
+          <context context-type="linenumber">41,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.title.placeholder" datatype="html">
         <source>Asking about...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">45,47</context>
+          <context context-type="linenumber">47,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.label" datatype="html">
         <source>Subject</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">53,55</context>
+          <context context-type="linenumber">55,57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_qa" datatype="html">
         <source> Q&amp;A </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">61,63</context>
+          <context context-type="linenumber">63,65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_suggestion" datatype="html">
         <source> Suggestion </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">65,69</context>
+          <context context-type="linenumber">67,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_bug" datatype="html">
         <source> Bug Report </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">70,74</context>
+          <context context-type="linenumber">72,76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_work" datatype="html">
         <source> Work </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">76,78</context>
+          <context context-type="linenumber">78,80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_a11y" datatype="html">
         <source> Accessibility </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">80,84</context>
+          <context context-type="linenumber">82,86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_other" datatype="html">
         <source> Other </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">85,89</context>
+          <context context-type="linenumber">87,91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.message.label" datatype="html">
         <source>Message</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">92,94</context>
+          <context context-type="linenumber">94,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.message.placeholder" datatype="html">
         <source>Let&apos;s build a system...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">98,100</context>
+          <context context-type="linenumber">100,102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.consent.text" datatype="html">
@@ -944,49 +909,70 @@
 				&gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">111,132</context>
+          <context context-type="linenumber">115,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.consent.terms_aria" datatype="html">
         <source>Terms of Service (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">115,117</context>
+          <context context-type="linenumber">119,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.consent.privacy_aria" datatype="html">
         <source>Privacy Policy (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">125,127</context>
+          <context context-type="linenumber">129,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.consent.error" datatype="html">
         <source> You must accept the Terms of Service and Privacy Policy to submit form. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">137,142</context>
+          <context context-type="linenumber">142,147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.title" datatype="html">
+        <source>Mail Submission Failed!</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
+          <context context-type="linenumber">152,154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.hint" datatype="html">
+        <source> Please try again, or reach me through the links on this page. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
+          <context context-type="linenumber">155,160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.btn.send" datatype="html">
         <source>Send</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">151,154</context>
+          <context context-type="linenumber">166,169</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.form.send.hint" datatype="html">
+        <source> Fill in all the required fields to send... </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
+          <context context-type="linenumber">186,192</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.meta.title" datatype="html">
         <source>Contact | Kuvshinov Software</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/page.component.ts</context>
-          <context context-type="linenumber">13</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.meta.desc" datatype="html">
         <source>Get in Touch with Kuvshinov Software.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/page.component.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.intro.title" datatype="html">
@@ -1008,6 +994,20 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/page.html</context>
           <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.success.title" datatype="html">
+        <source> Thank You! </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact/page.html</context>
+          <context context-type="linenumber">45,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.success.msg" datatype="html">
+        <source> We have received your message and will reply shortly. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact/page.html</context>
+          <context context-type="linenumber">48,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.desc" datatype="html">
@@ -2533,7 +2533,7 @@
         <source>Home</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">57,60</context>
+          <context context-type="linenumber">56,59</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2559,7 +2559,7 @@
         <source>Services</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">81,84</context>
+          <context context-type="linenumber">82,85</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2574,7 +2574,7 @@
         <source>About</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">93,96</context>
+          <context context-type="linenumber">95,98</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2589,7 +2589,7 @@
         <source>Contact</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">105,108</context>
+          <context context-type="linenumber">108,111</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2604,21 +2604,21 @@
         <source>Admin</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">122,125</context>
+          <context context-type="linenumber">126,129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.admin.create" datatype="html">
         <source>Create Item</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">134,137</context>
+          <context context-type="linenumber">139,142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.logout" datatype="html">
         <source>Logout</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">145,148</context>
+          <context context-type="linenumber">150,153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.dialog.aria" datatype="html">
@@ -2768,11 +2768,10 @@
         </context-group>
       </trans-unit>
       <trans-unit id="lang_select.label" datatype="html">
-        <source> Select Language
-</source>
+        <source> Select Language </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/language-select/lang-select.html</context>
-          <context context-type="linenumber">5,9</context>
+          <context context-type="linenumber">28,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loading.phrase1" datatype="html">

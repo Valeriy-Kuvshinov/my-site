@@ -2,8 +2,8 @@ import { Injectable, ErrorHandler } from "@angular/core"
 
 @Injectable()
 export class GlobalErrorHandler implements ErrorHandler {
-	handleError(error: any): void {
-		const errorString = error?.message || error?.toString() || ""
+	handleError(error: unknown): void {
+		const errorString = error instanceof Error ? error.message : String(error)
 
 		// Webpack, Esbuild, and Vite dynamic import failures
 		const isChunkLoadFailed =

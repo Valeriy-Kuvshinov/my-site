@@ -1,4 +1,13 @@
-import { Component, computed, inject, signal, ViewChild } from "@angular/core"
+import {
+	afterRenderEffect,
+	Component,
+	computed,
+	ElementRef,
+	inject,
+	signal,
+	viewChild,
+	ViewChild,
+} from "@angular/core"
 import { FormControl, Validators, FormBuilder, ReactiveFormsModule } from "@angular/forms"
 import { Router } from "@angular/router"
 import { Meta } from "@angular/platform-browser"
@@ -32,10 +41,14 @@ export default class PageComponent {
 
 	@ViewChild(NgxTurnstileComponent) turnstileRef!: NgxTurnstileComponent
 
+	private readonly loginErrorRef = viewChild<ElementRef<HTMLElement>>("loginErrorRef")
+
 	protected readonly TURNSTILE_KEY = environment.turnstilePublicKey
 
 	readonly isProcessing = signal(false)
 	readonly turnstileToken = signal<string | null>(null)
+
+	protected readonly loginError = signal<string | null>(null)
 
 	readonly isFormBusy = computed(() => this.isProcessing() || this.authService.isLoggingIn())
 
@@ -46,6 +59,8 @@ export default class PageComponent {
 
 	constructor() {
 		this.meta.updateTag({ name: "robots", content: "noindex" })
+
+		afterRenderEffect(() => this.loginErrorRef()?.nativeElement.focus())
 	}
 
 	getInputControl(name: keyof typeof this.form.controls): FormControl {
@@ -74,6 +89,7 @@ export default class PageComponent {
 		this.turnstileToken.set(token)
 	}
 
+	// error or expire
 	onTurnstileInvalid() {
 		this.turnstileToken.set(null)
 	}
@@ -81,27 +97,25 @@ export default class PageComponent {
 	async onSubmit(event?: Event) {
 		event?.preventDefault()
 
-		if (this.isSendDisabled) {
+		const token = this.turnstileToken()
+
+		if (this.isSendDisabled || !token) {
 			this.form.markAllAsTouched()
 			return
 		}
 		this.isProcessing.set(true)
+		this.loginError.set(null)
 
-		if (!this.turnstileToken()) {
-			this.isProcessing.set(false)
-			return
-		}
 		const formData: LoginCredentials = {
 			...this.form.getRawValue(),
-			turnstileToken: this.turnstileToken()!,
+			turnstileToken: token,
 		}
 		try {
 			await this.authService.login(formData)
 
-			this.form.reset()
 			this.router.navigate(["/admin/"])
 		} catch (err) {
-			console.error("Login submission failed", err)
+			this.loginError.set(err instanceof Error ? err.message : "")
 		} finally {
 			this.isProcessing.set(false)
 			this.turnstileToken.set(null)

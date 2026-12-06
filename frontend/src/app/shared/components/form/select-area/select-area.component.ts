@@ -36,7 +36,8 @@ import { SvgIconComponent } from "../../icon/icon.component"
 		<select
 			[formControl]="control"
 			[id]="name"
-			[name]="name">
+			[name]="name"
+			[attr.aria-invalid]="error ? 'true' : null">
 			<ng-content></ng-content>
 		</select>
 	`,

@@ -2,6 +2,9 @@ import { Injectable, inject, signal } from "@angular/core"
 
 import { LocalizedString, SupportedLanguage } from "@/shared/interfaces/locale"
 import { PortfolioItem, PortfolioEntity, ImageVariant } from "@/shared/interfaces/portfolio"
+import { QueryParams } from "@/shared/interfaces/network"
+
+import { toErrorMessage } from "@/shared/utilities/error.utils"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -48,7 +51,7 @@ export class PortfolioService {
 	async fetchPortfolioItems(search?: string, technologies?: string[]): Promise<void> {
 		this._isFetching.set(true)
 
-		const params: Record<string, string> = {}
+		const params: QueryParams = {}
 
 		if (search) params["search"] = search
 
@@ -110,8 +113,8 @@ export class PortfolioService {
 			this.store.showSuccess("Saved!", "Portfolio item saved successfully.")
 
 			return response.data
-		} catch (error: any) {
-			this.store.showError("Save Failed", error.message)
+		} catch (error) {
+			this.store.showError("Save Failed", toErrorMessage(error))
 			return null
 		}
 	}
@@ -125,8 +128,8 @@ export class PortfolioService {
 			this.store.showSuccess("Deleted", "Portfolio item removed.")
 
 			return true
-		} catch (error: any) {
-			this.store.showError("Delete Failed", error.message)
+		} catch (error) {
+			this.store.showError("Delete Failed", toErrorMessage(error))
 			return false
 		}
 	}

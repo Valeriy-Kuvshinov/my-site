@@ -5,6 +5,8 @@ import { RouterLink, ActivatedRoute, Router } from "@angular/router"
 
 import { PortfolioEntity } from "@/shared/interfaces/portfolio"
 
+import { toErrorMessage } from "@/shared/utilities/error.utils"
+
 import { SystemStore } from "@/core/stores/system.store"
 
 import { PortfolioService } from "@/core/services/api/portfolio/portfolio.service"
@@ -76,8 +78,8 @@ export default class PageComponent {
 			const entity = await this.portfolioService.getEntity(id)
 
 			if (id === this.itemId()) this.item.set(entity)
-		} catch (err: any) {
-			if (id === this.itemId()) this.loadError.set(err.message)
+		} catch (error) {
+			if (id === this.itemId()) this.loadError.set(toErrorMessage(error))
 		} finally {
 			if (id === this.itemId()) this.isLoading.set(false)
 		}

@@ -1,3 +1,1 @@
-export interface QueryParams {
-	[key: string]: string | number | boolean
-}
+export type QueryParams = Record<string, string | number | boolean>

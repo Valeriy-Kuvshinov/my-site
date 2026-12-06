@@ -1,6 +1,8 @@
 import { isPlatformBrowser } from "@angular/common"
 import { Injectable, inject, PLATFORM_ID, DOCUMENT, DestroyRef, effect } from "@angular/core"
 
+import { A11yPreferences } from "@/shared/interfaces/system"
+
 import { SystemStore } from "../stores/system.store"
 
 @Injectable({
@@ -43,7 +45,7 @@ export class A11yService {
 		})
 	}
 
-	private applyStaticClasses(prefs: any) {
+	private applyStaticClasses(prefs: A11yPreferences) {
 		const html = this.document.documentElement
 
 		html.classList.toggle("force-motion-paused", prefs.pauseMotion)

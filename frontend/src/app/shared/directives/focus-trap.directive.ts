@@ -1,11 +1,19 @@
-import { Directive, ElementRef, HostListener, Input, inject } from "@angular/core"
+import { DOCUMENT, Directive, ElementRef, HostListener, Input, inject } from "@angular/core"
+
+const FOCUS_SELECTORS =
+	'a[href], button, input:not([type="hidden"]), select, textarea, iframe, [contenteditable="true"], [tabindex]'
+
+function isBefore(a: Node, b: Node): boolean {
+	return Boolean(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING)
+}
 
 @Directive({
 	selector: "[appFocusTrap]",
 	standalone: true,
 })
 export class FocusTrapDirective {
-	private readonly elem = inject(ElementRef<HTMLElement>)
+	private readonly elem = inject<ElementRef<HTMLElement>>(ElementRef)
+	private readonly document = inject(DOCUMENT)
 
 	@Input() appFocusTrap = true
 
@@ -13,28 +21,37 @@ export class FocusTrapDirective {
 	onKeyDown(event: KeyboardEvent): void {
 		if (!this.appFocusTrap || event.key !== "Tab") return
 
-		const focusableSelectors =
-			'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+		const focusables = this.getFocusables()
 
-		const focusableNodes = this.elem.nativeElement.querySelectorAll(
-			focusableSelectors
-		) as NodeListOf<HTMLElement>
-
-		if (focusableNodes.length === 0) return
-
-		const firstNode = focusableNodes[0]
-		const lastNode = focusableNodes[focusableNodes.length - 1]
-
-		if (event.shiftKey) {
-			if (document.activeElement === firstNode) {
-				lastNode.focus()
-				event.preventDefault()
-			}
-		} else {
-			if (document.activeElement === lastNode) {
-				firstNode.focus()
-				event.preventDefault()
-			}
+		if (focusables.length === 0) {
+			event.preventDefault()
+			return
 		}
+		const first = focusables[0]
+		const last = focusables[focusables.length - 1]
+		const active = this.document.activeElement
+
+		if (!active) return
+
+		if (event.shiftKey && (active === first || isBefore(active, first))) {
+			event.preventDefault()
+			last.focus()
+		} else if (!event.shiftKey && (active === last || isBefore(last, active))) {
+			event.preventDefault()
+			first.focus()
+		}
+	}
+
+	private getFocusables(): HTMLElement[] {
+		const nodes = this.elem.nativeElement.querySelectorAll<HTMLElement>(FOCUS_SELECTORS)
+
+		return Array.from(nodes).filter(
+			(node) =>
+				node.tabIndex >= 0 &&
+				!node.matches(":disabled") &&
+				!node.closest("[inert]") &&
+				node.getClientRects().length > 0 &&
+				getComputedStyle(node).visibility !== "hidden"
+		)
 	}
 }

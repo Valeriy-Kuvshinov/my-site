@@ -45,7 +45,7 @@
 					role="button"
 					[tabIndex]="isActive ? 0 : -1"
 					[attr.aria-label]="getImageAriaLabel(slide)"
-					(onClickEvent)="openImage(imgSrc)">
+					(clicked)="openImage(imgSrc)">
 				</app-image-container>
 
 				<button

@@ -78,11 +78,17 @@ export class A11yMenuComponent {
 		if (this.isOpen()) this.closeA11yMenu()
 	}
 
-	updateScale(key: any, level: ScaleLevel) {
+	updateScale(
+		key: "textScale" | "lineHeight" | "letterSpacing" | "wordSpacing",
+		level: ScaleLevel
+	) {
 		this.store.updateA11yPreference(key, level)
 	}
 
-	updateToggle(key: any, currentValue: boolean) {
+	updateToggle(
+		key: "pauseMotion" | "hideMedia" | "readingMask" | "highlightLinks" | "dyslexiaFont",
+		currentValue: boolean
+	) {
 		this.store.updateA11yPreference(key, !currentValue)
 	}
 

@@ -52,7 +52,7 @@ export class ScaleOptionComponent {
 	@Input({ required: true }) icon!: IconName
 	@Input({ required: true }) currentLevel!: ScaleLevel
 
-	onScaleChange = output<ScaleLevel>()
+	scaleChange = output<ScaleLevel>()
 
 	get id(): string {
 		return `scale-${this.label.replace(/\s+/g, "-").toLowerCase()}`
@@ -66,6 +66,6 @@ export class ScaleOptionComponent {
 
 	handleScaleChange(event: Event) {
 		const target = event.target as HTMLInputElement
-		this.onScaleChange.emit(Number(target.value) as ScaleLevel)
+		this.scaleChange.emit(Number(target.value) as ScaleLevel)
 	}
 }

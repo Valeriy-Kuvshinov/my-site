@@ -36,7 +36,7 @@ export class ConfirmationModalComponent {
 
 	protected readonly isOpen = computed(() => this.store.activeModals().includes(MODAL_ID))
 
-	protected readonly message = computed<string>(() => this.store.modalValues()[MODAL_ID] ?? "")
+	protected readonly message = computed(() => this.store.getModalValue<string>(MODAL_ID) ?? "")
 
 	private readonly action = computed(() => this.store.modalFunctions()[MODAL_ID])
 

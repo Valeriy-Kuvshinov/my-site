@@ -68,9 +68,9 @@ const CustomImageLoaderProvider: Provider = {
 		"[style.backgroundSize]": "blurDataURL() ? 'cover' : null",
 		"[style.backgroundPosition]": "blurDataURL() ? 'center' : null",
 		"[style.backgroundRepeat]": "blurDataURL() ? 'no-repeat' : null",
-		"(click)": "onClickEvent.emit()",
-		"(keydown.enter)": "onClickEvent.emit()",
-		"(keydown.space)": "$event.preventDefault(); onClickEvent.emit()",
+		"(click)": "clicked.emit()",
+		"(keydown.enter)": "clicked.emit()",
+		"(keydown.space)": "$event.preventDefault(); clicked.emit()",
 	},
 })
 export class ImageContainerComponent implements OnInit {
@@ -85,7 +85,7 @@ export class ImageContainerComponent implements OnInit {
 	@Input() sizes = "100vw"
 	@Input() objectFit: "cover" | "contain" = "cover"
 
-	onClickEvent = output<void>()
+	clicked = output<void>()
 
 	readonly isLoaded = signal(false)
 

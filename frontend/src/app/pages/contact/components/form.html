@@ -9,6 +9,7 @@
 		i18n-label="@@contact.form.name.label"
 		label="Name"
 		name="name"
+		autocomplete="name"
 		[required]="true"
 		type="text"
 		icon="person"
@@ -23,6 +24,7 @@
 		i18n-label="@@contact.form.email.label"
 		label="Email"
 		name="email"
+		autocomplete="email"
 		[required]="true"
 		type="email"
 		icon="mail"
@@ -100,13 +102,15 @@
 		[error]="getErrorMessage('message')">
 	</app-input-area>
 
+	@let consentInvalid = getInputControl('consent').invalid && getInputControl('consent').touched;
 	<div class="consent-wrapper flex flex-col gap-2 w-full">
 		<label class="flex flex-row items-center gap-4 w-fit cursor-pointer fast-trans">
 			<input
 				type="checkbox"
 				formControlName="consent"
 				class="w-h-fit cursor-pointer"
-				[attr.aria-invalid]="getInputControl('consent').invalid && getInputControl('consent').touched" />
+				[attr.aria-invalid]="consentInvalid ? 'true' : null"
+				[attr.aria-describedby]="consentInvalid ? 'consent-error' : null" />
 			<span i18n="@@contact.form.consent.text">
 				I agree to the
 				<a
@@ -130,8 +134,9 @@
 				>.
 			</span>
 		</label>
-		@if (getInputControl('consent').invalid && getInputControl('consent').touched) {
+		@if (consentInvalid) {
 		<span
+			id="consent-error"
 			i18n="@@contact.form.consent.error"
 			class="error-text">
 			You must accept the Terms of Service and Privacy Policy to submit form.
@@ -139,23 +144,48 @@
 		}
 	</div>
 
+	@if (sendFailed()) {
+	<p
+		#sendErrorRef
+		tabindex="-1"
+		class="send-error flex flex-col gap-1">
+		<strong i18n="@@contact.error.title">Mail Submission Failed!</strong>
+
+		<span i18n="@@contact.error.hint">
+			Please try again, or reach me through the links on this page.
+		</span>
+	</p>
+	}
+
 	<section class="form-actions flex flex-row items-center justify-between">
 		<button
-			class="flex flex-row items-center gap-2 fast-trans"
+			class="grid items-center gap-2 fast-trans"
 			type="submit"
 			[disabled]="isSendDisabled"
-			(mouseenter)="isActiveInteract.set(true)"
-			(mouseleave)="isActiveInteract.set(false)"
-			(focus)="isActiveInteract.set(true)"
-			(blur)="isActiveInteract.set(false)">
+			[attr.aria-describedby]="form.invalid ? 'contact-send-hint' : null">
 			<span i18n="@@contact.form.btn.send">Send</span>
 
 			<app-svg-icon
-				[icon]="buttonIcon"
+				icon="stand"
+				width="32"
+				height="32">
+			</app-svg-icon>
+
+			<app-svg-icon
+				class="icon-run"
+				icon="run"
 				width="32"
 				height="32">
 			</app-svg-icon>
 		</button>
+
+		@if (form.invalid) {
+		<p
+			id="contact-send-hint"
+			i18n="@@contact.form.send.hint">
+			Fill in all the required fields to send...
+		</p>
+		}
 	</section>
 	}
 

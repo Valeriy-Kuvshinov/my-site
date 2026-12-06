@@ -40,14 +40,13 @@
 			</button>
 		</div>
 
-		<nav
-			class="flex flex-col"
-			(click)="handleNavClick($event)">
+		<nav class="flex flex-col">
 			<a
 				routerLink="/"
 				routerLinkActive="active"
 				[routerLinkActiveOptions]="{ exact: true }"
 				ariaCurrentWhenActive="page"
+				(click)="closeAsideMenu()"
 				class="flex flex-row items-center gap-4">
 				<app-svg-icon
 					icon="home"
@@ -60,6 +59,7 @@
 				routerLink="/portfolio/"
 				routerLinkActive="active"
 				ariaCurrentWhenActive="page"
+				(click)="closeAsideMenu()"
 				class="flex flex-row items-center gap-4">
 				<app-svg-icon
 					icon="briefcase"
@@ -72,6 +72,7 @@
 				routerLink="/services/"
 				routerLinkActive="active"
 				ariaCurrentWhenActive="page"
+				(click)="closeAsideMenu()"
 				class="flex flex-row items-center gap-4">
 				<app-svg-icon
 					icon="monitor"
@@ -84,6 +85,7 @@
 				routerLink="/about/"
 				routerLinkActive="active"
 				ariaCurrentWhenActive="page"
+				(click)="closeAsideMenu()"
 				class="flex flex-row items-center gap-4">
 				<app-svg-icon
 					icon="info"
@@ -96,6 +98,7 @@
 				routerLink="/contact/"
 				routerLinkActive="active"
 				ariaCurrentWhenActive="page"
+				(click)="closeAsideMenu()"
 				class="flex flex-row items-center gap-4">
 				<app-svg-icon
 					icon="mail"
@@ -113,6 +116,7 @@
 				routerLink="/admin/"
 				routerLinkActive="active"
 				ariaCurrentWhenActive="page"
+				(click)="closeAsideMenu()"
 				class="flex flex-row items-center gap-4">
 				<app-svg-icon
 					icon="magGlass"
@@ -125,6 +129,7 @@
 				routerLink="/admin/edit/"
 				routerLinkActive="active"
 				ariaCurrentWhenActive="page"
+				(click)="closeAsideMenu()"
 				class="flex flex-row items-center gap-4">
 				<app-svg-icon
 					icon="plus"

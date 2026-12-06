@@ -36,8 +36,25 @@
 			}
 		</nav>
 
+		@if (isSent()) {
+		<section class="sent flex flex-col gap-4">
+			<h2
+				#sentHeading
+				tabindex="-1"
+				i18n="@@contact.success.title">
+				Thank You!
+			</h2>
+			<p i18n="@@contact.success.msg">
+				We have received your message and will reply shortly.
+			</p>
+		</section>
+		}
+		<!--  -->
+		@else {
 		<form
 			app-contact-form
-			[formValues]="defaultValues"></form>
+			[formValues]="defaultValues"
+			(sent)="isSent.set(true)"></form>
+		}
 	</section>
 </div>

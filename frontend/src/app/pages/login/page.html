@@ -16,6 +16,7 @@
 			[control]="getInputControl('email')"
 			[error]="getErrorMessage('email')"
 			name="email"
+			autocomplete="username"
 			label="Email Address"
 			type="email"
 			icon="mail"
@@ -26,18 +27,38 @@
 			[control]="getInputControl('password')"
 			[error]="getErrorMessage('password')"
 			name="password"
+			autocomplete="current-password"
 			label="Password"
 			type="password"
 			icon="lock"
 			[required]="true">
 		</app-input-area>
 
+		@let error = loginError();
+		<!--  -->
+		@if (error !== null) {
+		<p
+			#loginErrorRef
+			tabindex="-1"
+			class="login-error flex flex-col gap-1">
+			<strong>Login failed</strong>
+			@if (error) {
+			<span>{{ error }}</span>
+			}
+		</p>
+		}
+		<!--  -->
+		@if (form.invalid) {
+		<p id="login-send-hint">Fill in the details to log in...</p>
+		}
 		<button
 			type="submit"
 			class="flex flex-row full-center w-fit"
-			[disabled]="isSendDisabled">
+			[disabled]="isSendDisabled"
+			[attr.aria-describedby]="form.invalid ? 'login-send-hint' : null">
 			<span>Login</span>
 		</button>
+
 		}
 
 		<ngx-turnstile

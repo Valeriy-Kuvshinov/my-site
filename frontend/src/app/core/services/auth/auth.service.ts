@@ -2,6 +2,8 @@ import { Injectable, inject, signal } from "@angular/core"
 
 import { AuthUser, LoginCredentials } from "@/shared/interfaces/user"
 
+import { toErrorMessage } from "@/shared/utilities/error.utils"
+
 import { SystemStore } from "@/core/stores/system.store"
 
 import { HttpService } from "../api/http.service"
@@ -48,14 +50,6 @@ export class AuthService {
 			if (!response.data) throw new Error("No user data received")
 
 			this._currentUser.set(response.data)
-
-			this.store.showSuccess("Login Successful", "Welcome back!")
-			this.store.setA11yAnnouncement("Login successful.", "polite")
-		} catch (error: any) {
-			this.store.showError("Login Failed", error.message)
-			this.store.setA11yAnnouncement(`Login failed: ${error.message}`, "assertive")
-
-			throw error
 		} finally {
 			this._isLoggingIn.set(false)
 		}
@@ -69,10 +63,8 @@ export class AuthService {
 			this._currentUser.set(null)
 
 			this.store.showSuccess("Logged Out", "See you later!")
-			this.store.setA11yAnnouncement("Logged out.", "polite")
-		} catch (error: any) {
-			this.store.showError("Logout Failed", error.message)
-			this.store.setA11yAnnouncement(`Logout Failed: ${error.message}`, "assertive")
+		} catch (error) {
+			this.store.showError("Logout Failed", toErrorMessage(error))
 		} finally {
 			this._isLoggingOut.set(false)
 		}

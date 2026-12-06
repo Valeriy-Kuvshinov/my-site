@@ -26,7 +26,7 @@ export class TechCarouselComponent {
 
 	protected readonly ariaLabel = $localize`:@@home.tech_carousel.region.aria:Technologies Used`
 
-	protected readonly techIcons: Array<{ name: IconName; label: string }> = [
+	protected readonly techIcons: { name: IconName; label: string }[] = [
 		{ name: "html", label: "HTML" },
 		{ name: "css", label: "CSS" },
 		{ name: "javascript", label: "JavaScript" },

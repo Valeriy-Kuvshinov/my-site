@@ -40,8 +40,8 @@ export class ImageModalComponent implements OnDestroy {
 
 	private readonly isOpen = computed(() => this.store.activeModals().includes(MODAL_ID))
 
-	private readonly payload = computed<{ src: string; isMobile: boolean } | null>(
-		() => this.store.modalValues()[MODAL_ID] || null
+	private readonly payload = computed(
+		() => this.store.getModalValue<{ src: string; isMobile: boolean }>(MODAL_ID) ?? null
 	)
 
 	protected readonly imageSrc = computed(() => this.payload()?.src || null)

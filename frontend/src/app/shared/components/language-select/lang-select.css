@@ -2,12 +2,8 @@
 	width: 9rem;
 	font-size: 1rem;
 
-	.select-label {
-		margin-bottom: 0.25rem;
-	}
-
 	.select-wrapper {
-		#lang-select-btn {
+		button {
 			padding: 0.5rem;
 			background: var(--scdclr9);
 			color: var(--scdclr2);
@@ -23,13 +19,14 @@
 			}
 		}
 
-		#lang-listbox {
+		.options-list {
 			left: 0;
 			z-index: 5;
 			background: var(--scdclr9);
 			border: 1px solid var(--scdclr4);
+			overflow: hidden;
 
-			.option {
+			.option a {
 				padding: 0.5rem;
 				color: var(--scdclr1);
 				outline: none;
@@ -43,49 +40,33 @@
 		}
 
 		&.show-up {
-			#lang-select-btn {
-				&.open {
-					border-top: 1px solid transparent;
-					border-radius: 0 0 0.5rem 0.5rem;
-				}
+			button.open {
+				border-top: 1px solid transparent;
+				border-radius: 0 0 0.5rem 0.5rem;
 			}
 
-			#lang-listbox {
+			.options-list {
 				bottom: 100%;
 				border-radius: 0.5rem 0.5rem 0 0;
 
-				.option {
-					&:not(:last-child) {
-						border-bottom: 1px solid var(--scdclr4);
-					}
-
-					&:first-child {
-						border-radius: 0.5rem 0.5rem 0 0;
-					}
+				.option:not(:last-child) {
+					border-bottom: 1px solid var(--scdclr4);
 				}
 			}
 		}
 
 		&.show-down {
-			#lang-select-btn {
-				&.open {
-					border-bottom: 1px solid transparent;
-					border-radius: 0.5rem 0.5rem 0 0;
-				}
+			button.open {
+				border-bottom: 1px solid transparent;
+				border-radius: 0.5rem 0.5rem 0 0;
 			}
 
-			#lang-listbox {
+			.options-list {
 				top: 100%;
 				border-radius: 0 0 0.5rem 0.5rem;
 
-				.option {
-					&:not(:first-child) {
-						border-top: 1px solid var(--scdclr4);
-					}
-
-					&:last-child {
-						border-radius: 0 0 0.5rem 0.5rem;
-					}
+				.option:not(:first-child) {
+					border-top: 1px solid var(--scdclr4);
 				}
 			}
 		}
@@ -94,11 +75,11 @@
 
 :host-context([dir="ltr"]) {
 	.select-wrapper {
-		&.show-up #lang-select-btn.open app-svg-icon:last-child {
+		&.show-up button.open app-svg-icon:last-child {
 			transform: rotate(-90deg);
 		}
 
-		&.show-down #lang-select-btn.open app-svg-icon:last-child {
+		&.show-down button.open app-svg-icon:last-child {
 			transform: rotate(90deg);
 		}
 	}
@@ -106,15 +87,15 @@
 
 :host-context([dir="rtl"]) {
 	.select-wrapper {
-		#lang-select-btn app-svg-icon:last-child {
+		button app-svg-icon:last-child {
 			transform: rotate(180deg);
 		}
 
-		&.show-up #lang-select-btn.open app-svg-icon:last-child {
+		&.show-up button.open app-svg-icon:last-child {
 			transform: rotate(270deg);
 		}
 
-		&.show-down #lang-select-btn.open app-svg-icon:last-child {
+		&.show-down button.open app-svg-icon:last-child {
 			transform: rotate(90deg);
 		}
 	}
