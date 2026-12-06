@@ -1,3 +1,22 @@
+.skip-link {
+	left: 0;
+	right: 0;
+	top: 0;
+	padding: 0;
+	background: var(--scdclr1);
+	color: var(--scdclr9);
+	font-size: 1.5rem;
+	outline: none;
+	transform: translateY(-3rem);
+
+	&:focus-visible {
+		z-index: 15;
+		padding: 1rem;
+		border: 2px solid var(--scdclr4);
+		transform: translateY(0);
+	}
+}
+
 .back-to-top {
 	bottom: 1rem;
 	padding: 0.5rem;

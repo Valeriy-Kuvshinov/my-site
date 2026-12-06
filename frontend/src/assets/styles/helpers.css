@@ -30,6 +30,11 @@
 	height: fit-content;
 }
 
+.w-h-0 {
+	width: 0;
+	height: 0;
+}
+
 /* ============================== TEXT STUFF ============================== */
 .text-hide-overflow {
 	overflow: hidden;
@@ -91,4 +96,11 @@
 
 .very-slow-trans {
 	transition: all 1s ease-in-out;
+}
+
+/* ============================== OTHER STUFF ============================== */
+.modal-wrapper {
+	padding: 0;
+	background: rgba(0, 0, 0, 0.75);
+	border: 0;
 }

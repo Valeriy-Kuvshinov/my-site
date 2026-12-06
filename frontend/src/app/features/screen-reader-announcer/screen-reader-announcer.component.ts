@@ -26,17 +26,8 @@ import { SystemStore } from "@/core/stores/system.store"
 			}
 		</div>
 	`,
-	styles: [
-		`
-			:host {
-				clip: rect(0, 0, 0, 0);
-				overflow: hidden;
-				white-space: nowrap;
-			}
-		`,
-	],
 	host: {
-		class: "flex flex-col absolute w-0 h-0",
+		class: "sr-only w-h-0",
 	},
 })
 export class ScreenReaderAnnouncerComponent {

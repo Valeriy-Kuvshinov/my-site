@@ -273,31 +273,6 @@ html {
 				background: none;
 			}
 		}
-
-		.modal-wrapper {
-			padding: 0;
-			background: rgba(0, 0, 0, 0.75);
-			border: 0;
-		}
-
-		.skip-link {
-			left: 0;
-			right: 0;
-			top: 0;
-			padding: 0;
-			font-size: 1.5rem;
-			outline: none;
-			transform: translateY(-2rem);
-
-			&:focus-visible {
-				z-index: 15;
-				padding: 1rem;
-				background: var(--prmclr4);
-				color: var(--scdclr4);
-				border: 2px solid var(--scdclr4);
-				transform: translateY(0);
-			}
-		}
 	}
 }
 

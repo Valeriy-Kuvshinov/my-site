@@ -70,7 +70,7 @@
         <source>Open accessibility menu</source>
         <target>פתח תפריט נגישות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">7,9</context>
         </context-group>
       </trans-unit>
@@ -78,7 +78,7 @@
         <source>Accessibility menu</source>
         <target>תפריט נגישות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">26,28</context>
         </context-group>
       </trans-unit>
@@ -86,7 +86,7 @@
         <source>Accessibility Options</source>
         <target>אפשרויות נגישות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">35,38</context>
         </context-group>
       </trans-unit>
@@ -94,7 +94,7 @@
         <source>Reset accessibility settings</source>
         <target>אפס הגדרות נגישות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">42,44</context>
         </context-group>
       </trans-unit>
@@ -102,7 +102,7 @@
         <source>Close menu</source>
         <target>סגור תפריט</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">57,59</context>
         </context-group>
       </trans-unit>
@@ -110,7 +110,7 @@
         <source>Visual</source>
         <target>חזותי</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">68,70</context>
         </context-group>
       </trans-unit>
@@ -118,7 +118,7 @@
         <source>Pause Motion</source>
         <target>השהה הנפשות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">72,74</context>
         </context-group>
       </trans-unit>
@@ -126,7 +126,7 @@
         <source>Hide Media</source>
         <target>הסתר מדיה</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">79,81</context>
         </context-group>
       </trans-unit>
@@ -134,7 +134,7 @@
         <source>High Contrast</source>
         <target>ניגודיות גבוהה</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">86,88</context>
         </context-group>
       </trans-unit>
@@ -142,7 +142,7 @@
         <source>Gray Mode</source>
         <target>מצב גווני אפור</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">93,95</context>
         </context-group>
       </trans-unit>
@@ -150,7 +150,7 @@
         <source>Orientation</source>
         <target>התמצאות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">98,101</context>
         </context-group>
       </trans-unit>
@@ -158,7 +158,7 @@
         <source>Reading Mask</source>
         <target>מסכת קריאה</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">102,104</context>
         </context-group>
       </trans-unit>
@@ -166,7 +166,7 @@
         <source>Highlight Links</source>
         <target>הדגשת קישורים</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">109,111</context>
         </context-group>
       </trans-unit>
@@ -174,7 +174,7 @@
         <source>Text</source>
         <target>טקסט</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">114,117</context>
         </context-group>
       </trans-unit>
@@ -182,7 +182,7 @@
         <source>Word Spacing</source>
         <target>מרווח בין מילים</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">118,120</context>
         </context-group>
       </trans-unit>
@@ -190,7 +190,7 @@
         <source>Line Height</source>
         <target>גובה שורה</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">125,127</context>
         </context-group>
       </trans-unit>
@@ -198,7 +198,7 @@
         <source>Letter Spacing</source>
         <target>מרווח בין אותיות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">132,134</context>
         </context-group>
       </trans-unit>
@@ -206,7 +206,7 @@
         <source>Text Size</source>
         <target>גודל טקסט</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">139,141</context>
         </context-group>
       </trans-unit>
@@ -214,7 +214,7 @@
         <source>Friendly Font</source>
         <target>גופן ידידותי לדיסלקציה</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">146,148</context>
         </context-group>
       </trans-unit>
@@ -222,7 +222,7 @@
         <source>Accessibility Statement. Go to Accessibility page</source>
         <target>הצהרת נגישות. עבור לעמוד נגישות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">157,159</context>
         </context-group>
       </trans-unit>
@@ -230,7 +230,7 @@
         <source>Accessibility Statement</source>
         <target>הצהרת נגישות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/a11y-menu/a11y-menu.html</context>
+          <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
           <context context-type="linenumber">159,162</context>
         </context-group>
       </trans-unit>
@@ -1332,7 +1332,7 @@
         <source>Noffty Productions Gaming Hub</source>
         <target>פורטל המשחקים Noffty Productions</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
@@ -1340,7 +1340,7 @@
         <source>An HTML5 game hosting platform for an indie games company to showcase their portfolio.</source>
         <target>פלטפורמה לאירוח משחקי HTML5 עבור חברת משחקים עצמאית, במטרה להציג את תיק העבודות שלה.</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
@@ -1348,7 +1348,7 @@
         <source>Screenshot of the Noffty Productions gaming hub</source>
         <target>צילום מסך של פורטל המשחקים Noffty Productions</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">21</context>
         </context-group>
       </trans-unit>
@@ -1356,7 +1356,7 @@
         <source>Micro Mineral Accessibility</source>
         <target>נגישות האתר Micro Mineral</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
@@ -1364,7 +1364,7 @@
         <source>Retrofitting an entire Wordpress E-commerce platform to natively meet strict AA Israeli accessibility standards while restoring payment gateway stability.</source>
         <target>התאמת פלטפורמת מסחר אלקטרוני שלמה ב-Wordpress כך שתעמוד באופן טבעי (Native) בתקני הנגישות המחמירים בישראל ברמת AA, תוך שחזור יציבות מסוף התשלומים.</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
@@ -1372,7 +1372,7 @@
         <source>Screenshot of the Micro Mineral accessible home page</source>
         <target>צילום מסך של דף הבית הנגיש של Micro Mineral</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
@@ -1380,7 +1380,7 @@
         <source>Ori Carlin Art Site</source>
         <target>אתר האמנות של Ori Carlin</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
@@ -1388,7 +1388,7 @@
         <source>Developed a crafts showcase with local US E-commerce platform for an American artist.</source>
         <target>פיתחתי תצוגת יצירות עם פלטפורמת מסחר אלקטרוני מקומית בארצות הברית עבור אמן אמריקאי.</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
@@ -1396,7 +1396,7 @@
         <source>Screenshot of the Ori Carlin pottery home page</source>
         <target>צילום מסך של דף הבית של הקדרות של Ori Carlin</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
@@ -1404,7 +1404,7 @@
         <source>View full size image of <x id="PH" equiv-text="slide.title"/></source>
         <target>צפה בתמונה בגודל מלא של <x id="PH" equiv-text="slide.title"/></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.component.ts</context>
           <context context-type="linenumber">125</context>
         </context-group>
       </trans-unit>
@@ -1412,7 +1412,7 @@
         <source>Previous accomplishment</source>
         <target>הפרויקט הקודם</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.html</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.html</context>
           <context context-type="linenumber">29,31</context>
         </context-group>
       </trans-unit>
@@ -1420,14 +1420,14 @@
         <source>Next accomplishment</source>
         <target>הפרויקט הבא</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.html</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.html</context>
           <context context-type="linenumber">54,56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.portfolio.tech.aria" datatype="html">
         <source>Technologies used</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/portfolio/portfolio-carousel.html</context>
+          <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.html</context>
           <context context-type="linenumber">75,76</context>
         </context-group>
       </trans-unit>
@@ -1483,7 +1483,7 @@
         <source>Technologies Used</source>
         <target>טכנולוגיות בשימוש</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/components/tech/tech-carousel.component.ts</context>
+          <context context-type="sourcefile">src/app/pages/home/components/tech-carousel/carousel.component.ts</context>
           <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
@@ -1511,20 +1511,12 @@
           <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="home.highlight.a11y" datatype="html">
-        <source>Accessibility Audits</source>
-        <target>בדיקות נגישות</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">42</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="home.highlight.repos" datatype="html">
         <source>GitHub Repositories</source>
         <target>מאגרי גיטהאב</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.highlight.commits" datatype="html">
@@ -1532,7 +1524,7 @@
         <target>קומיטים בגיטהאב</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialty1.title" datatype="html">
@@ -1540,7 +1532,7 @@
         <target>הנדסת פול-סטאק נייטיב</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialty1.desc" datatype="html">
@@ -1548,7 +1540,7 @@
         <target>בריחה ממגבלות הפלטפורמות התבניתיות. אני בונה אפליקציות רשת סמנטיות ומותאמות אישית עם פריסות ענן אוטומטיות תוך שימוש בטכנולוגיות מודרניות.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialty2.title" datatype="html">
@@ -1556,7 +1548,7 @@
         <target>עמידה בנגישות והפחתת סיכון משפטי</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialty2.desc" datatype="html">
@@ -1564,7 +1556,7 @@
         <target>בדיקה ושכתוב של תשתית דיגיטלית כך שתעמוד באופן נייטיב בתקני WCAG 2.1 AA/AAA ובתקנים הישראליים, והפחתת סיכון משפטי באופן שתוספי נגישות אוטומטיים לבדם אינם יכולים להציע.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialty3.title" datatype="html">
@@ -1572,7 +1564,7 @@
         <target>ארכיטקטורת מערכות ואופטימיזציה</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialty3.desc" datatype="html">
@@ -1580,7 +1572,7 @@
         <target>ייעוץ טכני לפתרון צווארי בקבוק קריטיים, אבטחת פלטפורמות מסחר אלקטרוני מיושנות, וניהול נכסים דיגיטליים עצמאיים בסדר גודל רחב.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialty4.title" datatype="html">
@@ -1588,7 +1580,7 @@
         <target>הדרכת ניווט עם קורא מסך</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialty4.desc" datatype="html">
@@ -1596,7 +1588,7 @@
         <target>הדרכה אישית וסבלנית לאנשים המתמודדים עם חסמים דיגיטליים: תיאור חי של מבנה המסך וליווי באתרים, בטפסים ובתהליכי רכישה לא נגישים, כשאתם בשליטה מלאה.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.meta.title" datatype="html">
@@ -1604,7 +1596,7 @@
         <target>Kuvshinov Software | תוכנות מותאמות אישית, שירותי נגישות דיגיטליים</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.meta.desc" datatype="html">
@@ -1612,7 +1604,7 @@
         <target>Kuvshinov Software: אתרים ומערכות Backend מותאמים אישית, סיוע בנגישות ופרויקטי קוד פתוח, שנבנים באכפתיות.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.component.ts</context>
-          <context context-type="linenumber">73</context>
+          <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.specialties.title" datatype="html">
@@ -1767,60 +1759,12 @@
           <context context-type="linenumber">10,12</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="portfolio_page.search.placeholder" datatype="html">
-        <source>Search projects...</source>
-        <target>חיפוש פרויקטים...</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/portfolio/components/portfolio-filters.html</context>
-          <context context-type="linenumber">16,17</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="portfolio_page.search.aria" datatype="html">
-        <source>Search for portfolio items</source>
-        <target>חפש פריטים בתיק העבודות</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/portfolio/components/portfolio-filters.html</context>
-          <context context-type="linenumber">18,21</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="portfolio_page.search_tech.aria" datatype="html">
-        <source>Filter projects by technology</source>
-        <target>סנן פרויקטים לפי טכנולוגיה</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/portfolio/components/portfolio-filters.html</context>
-          <context context-type="linenumber">24,25</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="portfolio_page.filter.all" datatype="html">
-        <source> All </source>
-        <target>הכל</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/portfolio/components/portfolio-filters.html</context>
-          <context context-type="linenumber">34,37</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="portfolio_page.filter.collapse" datatype="html">
-        <source>Minimize</source>
-        <target>צמצם</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/portfolio/components/portfolio-filters.html</context>
-          <context context-type="linenumber">52,56</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="portfolio_page.filter.expand" datatype="html">
-        <source>Expand</source>
-        <target>הרחב</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/portfolio/components/portfolio-filters.html</context>
-          <context context-type="linenumber">63,66</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="portfolio_page.meta.title" datatype="html">
         <source>Portfolio | Kuvshinov Software</source>
         <target>תיק עבודות | Kuvshinov Software</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.component.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.meta.desc" datatype="html">
@@ -1828,7 +1772,7 @@
         <target>עיינו בפרויקטים, בלקוחות ובעוד דברים שהשפענו עליהם.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.component.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.img_click.aria" datatype="html">
@@ -1836,7 +1780,7 @@
         <target>צפה בתמונה בגודל מלא של {$INTERPOLATION}</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.component.ts</context>
-          <context context-type="linenumber">144</context>
+          <context context-type="linenumber">103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.intro.title" datatype="html">
@@ -2290,7 +2234,7 @@
         <target> אני רשאי לעדכן מדיניות זו מעת לעת. הגרסה העדכנית נמצאת תמיד בעמוד זה. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/privacy-policy/page.html</context>
-          <context context-type="linenumber">219,222</context>
+          <context context-type="linenumber">219,223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.card1.title" datatype="html">
@@ -2570,7 +2514,7 @@
         <target>המחירים נתונים למשא ומתן, לא כולל מעמ (עוסק פטור).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">30,33</context>
+          <context context-type="linenumber">31,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.process.title" datatype="html">
@@ -2578,7 +2522,7 @@
         <target> איך אני עובד </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">71,74</context>
+          <context context-type="linenumber">73,76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.title" datatype="html">
@@ -2586,7 +2530,7 @@
         <target> החלטתם? </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">100,103</context>
+          <context context-type="linenumber">102,105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.subtitle" datatype="html">
@@ -2594,7 +2538,7 @@
         <target> לכל שאלה או התלבטות, אל תהססו לשאול. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">105,108</context>
+          <context context-type="linenumber">107,110</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.btn" datatype="html">
@@ -2602,7 +2546,7 @@
         <target>שלחו הודעה</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">110,112</context>
+          <context context-type="linenumber">112,114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="terms.meta.title" datatype="html">
@@ -2929,7 +2873,7 @@
         <source>Mobile navigation menu</source>
         <target>תפריט ניווט בנייד</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
           <context context-type="linenumber">14,16</context>
         </context-group>
       </trans-unit>
@@ -2937,7 +2881,7 @@
         <source>close menu</source>
         <target>סגור תפריט</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
           <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
@@ -2945,7 +2889,7 @@
         <source>Home</source>
         <target>בית</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
           <context context-type="linenumber">57,60</context>
         </context-group>
         <context-group purpose="location">
@@ -2957,7 +2901,7 @@
         <source>Portfolio</source>
         <target>תיק עבודות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
           <context context-type="linenumber">69,72</context>
         </context-group>
         <context-group purpose="location">
@@ -2973,7 +2917,7 @@
         <source>Services</source>
         <target>שירותים</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
           <context context-type="linenumber">81,84</context>
         </context-group>
         <context-group purpose="location">
@@ -2989,7 +2933,7 @@
         <source>About</source>
         <target>אודות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
           <context context-type="linenumber">93,96</context>
         </context-group>
         <context-group purpose="location">
@@ -3005,7 +2949,7 @@
         <source>Contact</source>
         <target>צור קשר</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
           <context context-type="linenumber">105,108</context>
         </context-group>
         <context-group purpose="location">
@@ -3021,35 +2965,35 @@
         <source>Admin</source>
         <target>ניהול</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
-          <context context-type="linenumber">122,126</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
+          <context context-type="linenumber">122,125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.admin.create" datatype="html">
         <source>Create Item</source>
         <target>צור פריט</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
-          <context context-type="linenumber">135,139</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
+          <context context-type="linenumber">134,137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.logout" datatype="html">
         <source>Logout</source>
         <target>התנתק</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/aside-menu/aside-menu.html</context>
-          <context context-type="linenumber">147,150</context>
+          <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
+          <context context-type="linenumber">145,148</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.dialog.aria" datatype="html">
         <source>cookies policy consent</source>
         <target>הסכמה למדיניות עוגיות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">8,11</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">52,54</context>
         </context-group>
       </trans-unit>
@@ -3063,11 +3007,11 @@
 			class=&quot;text-family-regular font-bold&quot;&gt;"/>מדיניות הפרטיות<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a
 		&gt;"/> שלנו. האם אתה מסכים? </target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">18,26</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">55,63</context>
         </context-group>
       </trans-unit>
@@ -3075,11 +3019,11 @@
         <source>Decline cookie policy</source>
         <target>סרב למדיניות העוגיות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">30,32</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">76,78</context>
         </context-group>
       </trans-unit>
@@ -3087,11 +3031,11 @@
         <source> Decline </source>
         <target> סרב </target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">33,37</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">79,84</context>
         </context-group>
       </trans-unit>
@@ -3099,11 +3043,11 @@
         <source>Accept cookie policy</source>
         <target>אשר את מדיניות העוגיות</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">38,40</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">67,69</context>
         </context-group>
       </trans-unit>
@@ -3111,11 +3055,11 @@
         <source> Accept </source>
         <target> אשר </target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">41,46</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie-consent.html</context>
+          <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
           <context context-type="linenumber">70,74</context>
         </context-group>
       </trans-unit>
@@ -3123,7 +3067,7 @@
         <source>Return Home</source>
         <target>חזרה לדף הבית</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/error-banner/error-banner.html</context>
+          <context context-type="sourcefile">src/app/shared/components/error-banner/banner.html</context>
           <context context-type="linenumber">7,9</context>
         </context-group>
       </trans-unit>
@@ -3195,7 +3139,7 @@
         <source>selected image showcase modal</source>
         <target>חלון מודאלי להצגת התמונה שנבחרה</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/image-modal/image-modal.html</context>
+          <context context-type="sourcefile">src/app/shared/components/image-modal/modal.html</context>
           <context context-type="linenumber">10,12</context>
         </context-group>
       </trans-unit>
@@ -3203,7 +3147,7 @@
         <source>Close image modal</source>
         <target>סגור חלון מודאלי של תמונה</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/image-modal/image-modal.html</context>
+          <context context-type="sourcefile">src/app/shared/components/image-modal/modal.html</context>
           <context context-type="linenumber">29,31</context>
         </context-group>
       </trans-unit>
@@ -3213,7 +3157,7 @@
         <target> בחר שפה
 </target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/language-select/language-select.html</context>
+          <context context-type="sourcefile">src/app/shared/components/language-select/lang-select.html</context>
           <context context-type="linenumber">5,9</context>
         </context-group>
       </trans-unit>
@@ -3263,6 +3207,54 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/loading/loading.component.ts</context>
           <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolio_page.search.placeholder" datatype="html">
+        <source>Search projects...</source>
+        <target>חיפוש פרויקטים...</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolio_page.search.aria" datatype="html">
+        <source>Search for portfolio items</source>
+        <target>חפש פריטים בתיק העבודות</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
+          <context context-type="linenumber">18,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolio_page.search_tech.aria" datatype="html">
+        <source>Filter projects by technology</source>
+        <target>סנן פרויקטים לפי טכנולוגיה</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolio_page.filter.all" datatype="html">
+        <source> All </source>
+        <target>הכל</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
+          <context context-type="linenumber">34,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolio_page.filter.collapse" datatype="html">
+        <source>Minimize</source>
+        <target>צמצם</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
+          <context context-type="linenumber">52,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolio_page.filter.expand" datatype="html">
+        <source>Expand</source>
+        <target>הרחב</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
+          <context context-type="linenumber">63,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="socials.fiverr.aria" datatype="html">
