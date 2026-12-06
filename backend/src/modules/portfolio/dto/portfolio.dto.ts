@@ -15,11 +15,14 @@ import {
 
 import { LocalizedString } from "../../../common/interfaces/locale.js"
 import { PortfolioEntity, PortfolioMediaEntity } from "../../../common/interfaces/portfolio.js"
+
 import { LocalizedStringDto } from "../../../common/dto/locale.dto.js"
 
 export const IMAGE_VARIANTS = ["desktop", "mobile"] as const
 
 export type ImageVariant = (typeof IMAGE_VARIANTS)[number]
+
+const URL_OPTIONS = { protocols: ["http", "https"], require_protocol: true }
 
 export class UploadImageDto {
 	@IsIn(IMAGE_VARIANTS, { message: "variant must be desktop or mobile" })
@@ -27,10 +30,9 @@ export class UploadImageDto {
 }
 
 export class PortfolioMediaDto implements PortfolioMediaEntity {
-	@IsUrl()
-	desktopSrc: string
+	@IsUrl(URL_OPTIONS) desktopSrc: string
 
-	@IsUrl()
+	@IsUrl(URL_OPTIONS)
 	@IsOptional()
 	mobileSrc?: string
 
@@ -58,11 +60,11 @@ export class PortfolioItemDto {
 	@Type(() => PortfolioMediaDto)
 	media: PortfolioMediaDto[]
 
-	@IsUrl()
+	@IsUrl(URL_OPTIONS)
 	@IsOptional()
 	linkUrl?: string
 
-	@IsUrl()
+	@IsUrl(URL_OPTIONS)
 	@IsOptional()
 	githubUrl?: string
 

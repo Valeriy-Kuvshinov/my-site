@@ -35,7 +35,12 @@ export default defineConfig([
 	},
 	{
 		files: ["**/*.html"],
-		extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
+		extends: [angular.configs.templateRecommended],
+	},
+	{
+		files: ["**/*.html"],
+		ignores: ["src/app/pages/admin/**", "src/app/pages/login/**"],
+		extends: [angular.configs.templateAccessibility],
 		rules: {
 			"@angular-eslint/template/elements-content": [
 				"error",

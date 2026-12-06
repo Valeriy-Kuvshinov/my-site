@@ -11,11 +11,15 @@ import {
 
 const REQUEST_TYPES = ["Q&A", "Suggestion", "Bug Report", "Work", "Accessibility", "Other"]
 
+const NAME_PATTERN = /^[\p{L}\p{M}\s'.-]+$/u
+const TITLE_PATTERN = /^[\p{L}\p{M}\p{N}\s.\-!?']+$/u
+const MESSAGE_PATTERN = /^[\p{L}\p{M}\p{N}\s.\-!?@#$',*;:]+$/u
+
 export class ContactFormDto {
 	@IsString()
 	@MinLength(2)
 	@MaxLength(32)
-	@Matches(/^[\p{L}\p{M}\s'.-]+$/u, { message: "Name contains invalid characters" })
+	@Matches(NAME_PATTERN, { message: "Name contains invalid characters" })
 	name: string
 
 	@IsEmail()
@@ -26,7 +30,7 @@ export class ContactFormDto {
 	@IsString()
 	@MinLength(3)
 	@MaxLength(64)
-	@Matches(/^[\p{L}\p{M}\p{N}\s.\-!?']+$/u, { message: "Title contains invalid characters" })
+	@Matches(TITLE_PATTERN, { message: "Title contains invalid characters" })
 	title: string
 
 	@IsString()
@@ -36,9 +40,7 @@ export class ContactFormDto {
 	@IsString()
 	@MinLength(15)
 	@MaxLength(600)
-	@Matches(/^[\p{L}\p{M}\p{N}\s.\-!?@#$',*;:]+$/u, {
-		message: "Message contains invalid characters",
-	})
+	@Matches(MESSAGE_PATTERN, { message: "Message contains invalid characters" })
 	message: string
 
 	@IsBoolean()

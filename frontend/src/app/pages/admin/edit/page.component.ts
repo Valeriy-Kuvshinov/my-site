@@ -4,6 +4,7 @@ import { toSignal } from "@angular/core/rxjs-interop"
 import { RouterLink, ActivatedRoute, Router } from "@angular/router"
 
 import { PortfolioEntity } from "@/shared/interfaces/portfolio"
+import { LocalizedString } from "@/shared/interfaces/locale"
 
 import { toErrorMessage } from "@/shared/utilities/error.utils"
 
@@ -16,6 +17,19 @@ import { ErrorBannerComponent } from "@/shared/components/error-banner/banner.co
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
 import { PortfolioFormComponent } from "./components/form.component"
+
+const DEFAULT_DESKTOP_SRC =
+	"https://res.cloudinary.com/oee6altn/image/upload/v1796595855/zmbzvexomb5jmawvpqzd.avif"
+
+const EMPTY_TEXT: LocalizedString = { en: "", ru: "", he: "" }
+
+const DEFAULT_ITEM: PortfolioEntity = {
+	title: EMPTY_TEXT,
+	description: EMPTY_TEXT,
+	media: [{ desktopSrc: DEFAULT_DESKTOP_SRC, alt: EMPTY_TEXT }],
+	isOpenSource: false,
+	technologies: [],
+}
 
 @Component({
 	selector: "main[app-edit-page]",
@@ -54,6 +68,8 @@ export default class PageComponent {
 	protected readonly isLoading = signal(false)
 	protected readonly isProcessing = signal(false)
 	protected readonly loadError = signal<string | null>(null)
+
+	protected readonly DEFAULT_ITEM = DEFAULT_ITEM
 
 	constructor() {
 		this.meta.updateTag({ name: "robots", content: "noindex" })

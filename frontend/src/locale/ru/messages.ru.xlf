@@ -855,7 +855,7 @@
         <target>Обязательное поле</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">129</context>
+          <context context-type="linenumber">133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.minlength" datatype="html">
@@ -863,7 +863,7 @@
         <target>Слишком коротко</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">131</context>
+          <context context-type="linenumber">135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.maxlength" datatype="html">
@@ -871,7 +871,7 @@
         <target>Слишком длинно</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">133</context>
+          <context context-type="linenumber">137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.email" datatype="html">
@@ -879,7 +879,7 @@
         <target>Неверный формат</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.pattern" datatype="html">
@@ -887,7 +887,7 @@
         <target>Недопустимые символы</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">138</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.error.invalid" datatype="html">
@@ -895,7 +895,7 @@
         <target>Неверный ввод</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.component.ts</context>
-          <context context-type="linenumber">140</context>
+          <context context-type="linenumber">144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.name.label" datatype="html">
@@ -1085,15 +1085,7 @@
         <target>Отправить</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">166,169</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="contact.form.send.hint" datatype="html">
-        <source> Fill in all the required fields to send... </source>
-        <target> Заполните все обязательные поля, чтобы отправить сообщение.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">186,192</context>
+          <context context-type="linenumber">165,168</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.meta.title" datatype="html">

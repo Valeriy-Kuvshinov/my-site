@@ -26,6 +26,10 @@ import { SelectAreaComponent } from "@/shared/components/form/select-area/select
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
 
+const NAME_PATTERN = /^[\p{L}\p{M}\s'.-]+$/u
+const TITLE_PATTERN = /^[\p{L}\p{M}\p{N}\s.\-!?']+$/u
+const MESSAGE_PATTERN = /^[\p{L}\p{M}\p{N}\s.\-!?@#$',*;:]+$/u
+
 @Component({
 	selector: "form[app-contact-form]",
 	standalone: true,
@@ -73,7 +77,7 @@ export class ContactFormComponent implements OnInit {
 				Validators.required,
 				Validators.minLength(2),
 				Validators.maxLength(32),
-				Validators.pattern(/^[\p{L}\p{M}\s'.-]+$/u),
+				Validators.pattern(NAME_PATTERN),
 			],
 		],
 		email: [
@@ -91,7 +95,7 @@ export class ContactFormComponent implements OnInit {
 				Validators.required,
 				Validators.minLength(3),
 				Validators.maxLength(64),
-				Validators.pattern(/^[\p{L}\p{M}\p{N}\s.\-!?']+$/u),
+				Validators.pattern(TITLE_PATTERN),
 			],
 		],
 		requestType: ["", [Validators.required, Validators.minLength(1), Validators.maxLength(32)]],
@@ -101,7 +105,7 @@ export class ContactFormComponent implements OnInit {
 				Validators.required,
 				Validators.minLength(15),
 				Validators.maxLength(600),
-				Validators.pattern(/^[\p{L}\p{M}\p{N}\s.\-!?@#$',*;:]+$/u),
+				Validators.pattern(MESSAGE_PATTERN),
 			],
 		],
 		consent: [false, Validators.requiredTrue],
@@ -117,13 +121,13 @@ export class ContactFormComponent implements OnInit {
 	}
 
 	getInputControl(name: keyof typeof this.form.controls): FormControl {
-		return this.form.get(name) as FormControl
+		return this.form.controls[name]
 	}
 
 	getErrorMessage(controlName: keyof typeof this.form.controls): string | null {
-		const control = this.form.get(controlName)
+		const control = this.form.controls[controlName]
 
-		if (!control || !control.touched || !control.errors) return null
+		if (!control.touched || !control.errors) return null
 
 		if (control.errors["required"] || control.errors["requiredTrue"]) {
 			return $localize`:@@contact.form.error.required:Required field`

@@ -1,13 +1,12 @@
 @if (store.message(); as message) {
-<article
+<div
 	animate.enter="message-enter"
 	animate.leave="message-leave"
-	class="system-message flex flex-col full-center fixed w-fit layout-row z-20"
-	aria-hidden="true">
+	class="system-message flex flex-col full-center fixed w-fit layout-row z-20">
 	<div
 		class="message-title"
 		[class]="message.type">
-		<h3 class="text-family-bold">{{ message.title }}</h3>
+		<p class="text-family-bold">{{ message.title }}</p>
 	</div>
 
 	<section
@@ -27,5 +26,16 @@
 			height="24">
 		</app-svg-icon>
 	</section>
-</article>
+
+	<button
+		type="button"
+		aria-label="Dismiss message"
+		(click)="store.closeFlashMessage()">
+		<app-svg-icon
+			icon="close"
+			width="24"
+			height="24">
+		</app-svg-icon>
+	</button>
+</div>
 }

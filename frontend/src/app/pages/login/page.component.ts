@@ -1,13 +1,4 @@
-import {
-	afterRenderEffect,
-	Component,
-	computed,
-	ElementRef,
-	inject,
-	signal,
-	viewChild,
-	ViewChild,
-} from "@angular/core"
+import { Component, computed, inject, signal, ViewChild } from "@angular/core"
 import { FormControl, Validators, FormBuilder, ReactiveFormsModule } from "@angular/forms"
 import { Router } from "@angular/router"
 import { Meta } from "@angular/platform-browser"
@@ -41,8 +32,6 @@ export default class PageComponent {
 
 	@ViewChild(NgxTurnstileComponent) turnstileRef!: NgxTurnstileComponent
 
-	private readonly loginErrorRef = viewChild<ElementRef<HTMLElement>>("loginErrorRef")
-
 	protected readonly TURNSTILE_KEY = environment.turnstilePublicKey
 
 	readonly isProcessing = signal(false)
@@ -59,18 +48,16 @@ export default class PageComponent {
 
 	constructor() {
 		this.meta.updateTag({ name: "robots", content: "noindex" })
-
-		afterRenderEffect(() => this.loginErrorRef()?.nativeElement.focus())
 	}
 
 	getInputControl(name: keyof typeof this.form.controls): FormControl {
-		return this.form.get(name) as FormControl
+		return this.form.controls[name]
 	}
 
 	getErrorMessage(controlName: keyof typeof this.form.controls): string | null {
-		const control = this.form.get(controlName)
+		const control = this.form.controls[controlName]
 
-		if (!control || !control.touched || !control.errors) return null
+		if (!control.touched || !control.errors) return null
 
 		if (control.errors["required"]) return "Required field"
 

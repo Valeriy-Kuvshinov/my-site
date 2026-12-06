@@ -72,7 +72,7 @@ const TEXT_FIELDS: TextField[] = [
 		label: "Note",
 		icon: "info",
 		type: "textarea",
-		maxLength: 400,
+		maxLength: 300,
 		isRequired: false,
 	},
 ]

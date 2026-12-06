@@ -161,8 +161,7 @@
 		<button
 			class="grid items-center gap-2 fast-trans"
 			type="submit"
-			[disabled]="isSendDisabled"
-			[attr.aria-describedby]="form.invalid ? 'contact-send-hint' : null">
+			[disabled]="isSendDisabled">
 			<span i18n="@@contact.form.btn.send">Send</span>
 
 			<app-svg-icon
@@ -178,14 +177,6 @@
 				height="32">
 			</app-svg-icon>
 		</button>
-
-		@if (form.invalid) {
-		<p
-			id="contact-send-hint"
-			i18n="@@contact.form.send.hint">
-			Fill in all the required fields to send...
-		</p>
-		}
 	</section>
 	}
 

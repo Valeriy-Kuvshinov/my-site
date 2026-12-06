@@ -128,7 +128,6 @@
 	"contact.form.consent.terms_aria": "Условия использования (откроется в новой вкладке)",
 	"contact.form.consent.privacy_aria": "Политика конфиденциальности (откроется в новой вкладке)",
 	"contact.form.btn.send": "Отправить",
-	"contact.form.send.hint": " Заполните все обязательные поля, чтобы отправить сообщение.",
 	"contact.success.title": "Спасибо!",
 	"contact.success.msg": "Мы получили ваше сообщение и скоро ответим.",
 	"contact.error.title": "Ошибка отправки!",

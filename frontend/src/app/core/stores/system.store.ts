@@ -123,7 +123,7 @@ export class SystemStore {
 			msgObj.type === "error" ? "assertive" : "polite"
 		)
 
-		if (isPlatformBrowser(this.platformId)) {
+		if (msgObj.type === "success" && isPlatformBrowser(this.platformId)) {
 			this.timeoutId = setTimeout(() => this.closeFlashMessage(), DISPLAY_TIMEOUT_MILLIS)
 		}
 	}

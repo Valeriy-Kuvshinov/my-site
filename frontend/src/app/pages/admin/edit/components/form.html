@@ -66,11 +66,7 @@
 	<legend class="text-family-bold">Technologies*</legend>
 
 	@if (getError(form.controls.technologies)) {
-	<span
-		class="error-text"
-		role="alert">
-		Pick at least one technology
-	</span>
+	<span class="error-text"> Pick at least one technology </span>
 	}
 
 	<ul class="flex flex-row flex-wrap gap-2">
@@ -113,11 +109,7 @@ $last) {
 	</app-image-uploader>
 
 	@if (getError(media.controls.desktopSrc)) {
-	<span
-		class="error-text"
-		role="alert">
-		A desktop image is required
-	</span>
+	<span class="error-text"> A desktop image is required </span>
 	}
 	<!--  -->
 	@for (lang of LANGUAGES; track lang.code) {

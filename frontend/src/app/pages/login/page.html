@@ -37,28 +37,16 @@
 		@let error = loginError();
 		<!--  -->
 		@if (error !== null) {
-		<p
-			#loginErrorRef
-			tabindex="-1"
-			class="login-error flex flex-col gap-1">
+		<p class="login-error flex flex-col gap-1">
 			<strong>Login failed</strong>
-			@if (error) {
-			<span>{{ error }}</span>
-			}
 		</p>
-		}
-		<!--  -->
-		@if (form.invalid) {
-		<p id="login-send-hint">Fill in the details to log in...</p>
 		}
 		<button
 			type="submit"
 			class="flex flex-row full-center w-fit"
-			[disabled]="isSendDisabled"
-			[attr.aria-describedby]="form.invalid ? 'login-send-hint' : null">
+			[disabled]="isSendDisabled">
 			<span>Login</span>
 		</button>
-
 		}
 
 		<ngx-turnstile

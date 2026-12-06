@@ -1,11 +1,9 @@
 <div
 	dir="ltr"
-	class="page-contents flex flex-col items-center gap-8 relative min-h-screen w-full layout-row"
-	[attr.aria-busy]="isLoading() || isProcessing()">
+	class="page-contents flex flex-col items-center gap-8 relative min-h-screen w-full layout-row">
 	<a
 		routerLink="/admin/"
-		class="back-link flex"
-		aria-label="Return to Admin page">
+		class="back-link flex">
 		<app-svg-icon
 			icon="back"
 			width="32"
@@ -34,7 +32,7 @@
 
 	<form
 		app-portfolio-form
-		[item]="current"
+		[item]="current ?? DEFAULT_ITEM"
 		[isSaving]="isProcessing()"
 		(save)="onSave($event)"
 		(deleteRequested)="onDelete()"></form>
