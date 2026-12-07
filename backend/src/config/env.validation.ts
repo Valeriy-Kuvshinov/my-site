@@ -77,10 +77,6 @@ class EnvironmentVariables {
 	@IsString()
 	@IsNotEmpty({ message: "SUPABASE_SECRET_KEY is missing" })
 	SUPABASE_SECRET_KEY: string
-
-	@IsString()
-	@IsNotEmpty({ message: "SUPABASE_JWT_KEY is missing" })
-	SUPABASE_JWT_KEY: string
 }
 
 export function validateEnv(config: Record<string, unknown>) {

@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Req, Res, Get, UseGuards } from "@nestjs/common"
+import { Controller, Post, Body, Req, Res, Get } from "@nestjs/common"
 import { PinoLogger } from "nestjs-pino"
 import type { CookieOptions, Request, Response } from "express"
 
@@ -6,11 +6,9 @@ import { LoginDto } from "./dto/auth.dto.js"
 
 import { IS_PRODUCTION } from "../../common/constants/config.js"
 
-import { JwtAuthGuard } from "./jwt-auth.guard.js"
-
 import { AuthService } from "./auth.service.js"
 
-const COOKIE_MAX_AGE_MILLIS = 1000 * 60 * 60 * 24 * 7
+const COOKIE_MAX_AGE_MILLIS = 1000 * 60 * 60 * 24 // 24 hours
 
 const COOKIE_OPTIONS: CookieOptions = {
 	httpOnly: true,

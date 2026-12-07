@@ -1,11 +1,13 @@
 import { Meta } from "@angular/platform-browser"
-import { Component, effect, inject, PLATFORM_ID, untracked } from "@angular/core"
+import { Component, computed, effect, inject, PLATFORM_ID, untracked } from "@angular/core"
 import { RouterLink } from "@angular/router"
 import { isPlatformBrowser } from "@angular/common"
 
 import { PortfolioItem } from "@/shared/interfaces/portfolio"
 
 import { SystemStore } from "@/core/stores/system.store"
+
+import { getPortfolioImageSrc, getPortfolioImageRatio } from "@/shared/utilities/portfolio.utils"
 
 import { PortfolioService } from "@/core/services/api/portfolio/portfolio.service"
 
@@ -17,18 +19,20 @@ import {
 	PortfolioFiltersComponent,
 	injectPortfolioFilters,
 } from "@/shared/components/portfolio/filters.component"
+import { SvgIconComponent } from "@/shared/components/icon/icon.component";
 
 @Component({
 	selector: "main[app-admin-page]",
 	standalone: true,
 	imports: [
-		RouterLink,
-		ImageContainerComponent,
-		LoadingComponent,
-		ErrorBannerComponent,
-		ConfirmationModalComponent,
-		PortfolioFiltersComponent,
-	],
+    RouterLink,
+    ImageContainerComponent,
+    LoadingComponent,
+    ErrorBannerComponent,
+    ConfirmationModalComponent,
+    PortfolioFiltersComponent,
+    SvgIconComponent
+],
 	templateUrl: "./page.html",
 	styleUrl: "./page.css",
 	host: {
@@ -44,6 +48,13 @@ export default class PageComponent {
 
 	protected readonly filters = injectPortfolioFilters()
 
+	protected readonly isMobile = computed(() => this.store.deviceType() === "mobile")
+
+	protected readonly projectCount = computed(() => this.portfolioService.portfolioItems().length)
+
+	protected readonly getPortfolioImageSrc = getPortfolioImageSrc
+	protected readonly getPortfolioImageRatio = getPortfolioImageRatio
+
 	constructor() {
 		this.meta.updateTag({ name: "robots", content: "noindex" })
 
@@ -51,7 +62,6 @@ export default class PageComponent {
 			const search = this.filters.searchTerm()
 			const techs = this.filters.selectedTechs()
 
-			// Browser only: the build must not bake the item list into the static page
 			if (!isPlatformBrowser(this.platformId)) return
 
 			untracked(() => this.portfolioService.fetchPortfolioItems(search, techs))

@@ -117,22 +117,22 @@
 			.counter {
 				margin-block-end: 1rem;
 			}
+
+			.projects {
+				column-width: 100%;
+
+				.project .content .text h2 {
+					font-size: 1.25rem;
+				}
+			}
 		}
 
 		.cta {
 			padding: 3rem 1rem;
-		}
 
-		.portfolio .projects {
-			column-width: 100%;
-
-			.project .content .text h2 {
-				font-size: 1.25rem;
+			.content h2 {
+				font-size: 1.5rem;
 			}
-		}
-
-		.cta .content h2 {
-			font-size: 1.5rem;
 		}
 	}
 
@@ -153,22 +153,22 @@
 			.counter {
 				margin-block-end: 2rem;
 			}
+
+			.projects {
+				column-width: 25rem;
+
+				.project .content .text h2 {
+					font-size: 1.5rem;
+				}
+			}
 		}
 
 		.cta {
 			padding: 4rem 2rem;
-		}
 
-		.portfolio .projects {
-			column-width: 25rem;
-
-			.project .content .text h2 {
-				font-size: 1.5rem;
+			.content h2 {
+				font-size: 2rem;
 			}
-		}
-
-		.cta .content h2 {
-			font-size: 2rem;
 		}
 	}
 }

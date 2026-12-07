@@ -18,42 +18,66 @@
 		<app-loading></app-loading>
 		}
 		<!--  -->
-		@else if (portfolioService.portfolioItems().length === 0) {
+		@else if (projectCount() === 0) {
 		<app-error-banner
-			message="No portfolio items found"
+			i18n-message="@@portfolio_page.empty.msg"
+			message="Nothing found to display..."
 			type="search"
 			[showReturn]="false">
 		</app-error-banner>
 		}
 		<!--  -->
 		@else {
-		<ul class="items grid layout-row w-full gap-6">
+		<div class="counter flex w-fit layout-row">
+			<span class="text-family-bold">Showing {{ projectCount() }} projects</span>
+		</div>
+
+		<!--  -->
+		<ul class="projects grid layout-row w-full gap-8">
 			@for (item of portfolioService.portfolioItems(); track item.id) {
 			<!--  -->
-			@let cover = item.media[0];
+			@let mobileView = isMobile();
+			<!--  -->
+			@let media = item.media[0];
+			<!--  -->
+			@let imgSrc = getPortfolioImageSrc(media, mobileView);
+			<!--  -->
+			@let imgRatio = getPortfolioImageRatio(media, mobileView);
 
-			<li class="item grid items-center gap-4">
-				@if (cover) {
-				<app-image-container
-					[src]="cover.desktopSrc"
-					[alt]="cover.alt"
-					[width]="900"
-					[height]="600">
-				</app-image-container>
-				}
+			<li class="project grid items-center">
+				<div class="wrapper relative">
+					@if (media) {
+					<app-image-container
+						[src]="imgSrc"
+						[alt]="media.alt"
+						[style.aspect-ratio]="imgRatio">
+					</app-image-container>
+					}
+					<h2 class="absolute text-family-bold">{{ item.title }}</h2>
+				</div>
 
-				<h2 class="text-family-bold">{{ item.title }}</h2>
-
-				<div class="actions flex flex-row gap-4">
+				<div class="actions flex flex-row justify-between">
 					<a
 						routerLink="/admin/edit/"
-						[queryParams]="{ id: item.id }">
-						Edit
+						[queryParams]="{ id: item.id }"
+						class="flex flex-row items-center gap-2 w-fit">
+						<span>Edit</span>
+						<app-svg-icon
+							icon="folder"
+							width="24"
+							height="24">
+						</app-svg-icon>
 					</a>
 					<button
 						type="button"
-						(click)="confirmDelete(item)">
-						Delete
+						(click)="confirmDelete(item)"
+						class="flex flex-row items-center gap-2 w-fit">
+						<span>Delete</span>
+						<app-svg-icon
+							icon="close"
+							width="24"
+							height="24">
+						</app-svg-icon>
 					</button>
 				</div>
 			</li>

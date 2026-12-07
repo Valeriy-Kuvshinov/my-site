@@ -5,18 +5,105 @@
 		margin-block-start: 2rem;
 	}
 
+	.portfolio .projects {
+		max-width: 100rem;
+
+		.project {
+			border: 1px solid var(--scdclr6);
+			border-radius: 0.75rem;
+			overflow: hidden;
+			margin-bottom: 2rem;
+
+			.wrapper h2 {
+				top: 0;
+				left: 0;
+				right: 0;
+				padding: 0.5rem 1rem;
+				background: color-mix(in srgb, var(--scdclr9) 75%, transparent);
+			}
+
+			.actions {
+				padding-block-start: 1rem;
+				margin: 0 1rem 1rem 1rem;
+
+				button,
+				a {
+					padding: 0.5rem 0.75rem;
+					border-radius: 0.75rem;
+					font-size: 0.95rem;
+					outline: none;
+				}
+
+				a {
+					background: var(--scdclr8);
+					color: var(--mnrclr4);
+					fill: var(--mnrclr4);
+
+					&:hover,
+					&:focus-visible {
+						background: var(--scdclr1);
+						color: var(--scdclr9);
+						fill: var(--scdclr9);
+					}
+				}
+
+				button {
+					color: var(--mnrclr7);
+					fill: var(--mnrclr7);
+
+					&:hover,
+					&:focus-visible {
+						background: var(--mnrclr7);
+						color: var(--scdclr9);
+						fill: var(--scdclr9);
+					}
+				}
+			}
+		}
+	}
+
 	@media (max-width: 900px) {
 		gap: 2rem;
 		padding: 7rem 1rem 3rem 1rem;
 	}
 
 	@media (max-width: 600px) {
+		min-height: 70vh;
+
+		.counter {
+			margin-block-end: 1rem;
+		}
+
+		.projects {
+			grid-template-columns: 1fr;
+
+			.project h2 {
+				font-size: 1.25rem;
+			}
+		}
 	}
 
 	@media (min-width: 601px) {
+		min-height: 80vh;
+
+		.counter {
+			margin-block-end: 2rem;
+		}
+
+		.projects {
+			grid-template-columns: 1fr 1fr;
+
+			.project h2 {
+				font-size: 1.5rem;
+			}
+		}
 	}
 
 	@media (min-width: 901px) {
 		padding: 8rem 2rem 4rem 2rem;
+
+		.projects {
+			grid-template-columns: repeat(3, 1fr);
+		}
 	}
 }
