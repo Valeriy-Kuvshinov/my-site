@@ -7,19 +7,17 @@
 		<app-svg-icon
 			icon="back"
 			width="32"
-			height="32">
-		</app-svg-icon>
+			height="32" />
 	</a>
 
 	@if (isLoading()) {
-	<app-loading></app-loading>
+	<app-loading />
 	}
 	<!--  -->
 	@else if (loadError()) {
 	<app-error-banner
 		[message]="loadError()!"
-		[showReturn]="false">
-	</app-error-banner>
+		[showReturn]="false" />
 	}
 	<!--  -->
 	@else {
@@ -38,5 +36,5 @@
 		(deleteRequested)="onDelete()"></form>
 	}
 
-	<app-confirmation-modal></app-confirmation-modal>
+	<app-confirmation-modal />
 </div>

@@ -27,8 +27,7 @@ const LOADING_PHRASES = [
 			[width]="192"
 			[height]="192"
 			[priority]="true"
-			[disableFade]="true">
-		</app-image-container>
+			[disableFade]="true" />
 	`,
 	styleUrl: "./loading.css",
 	host: {

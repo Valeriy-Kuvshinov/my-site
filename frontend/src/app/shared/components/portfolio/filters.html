@@ -5,8 +5,7 @@
 		icon="magGlass"
 		width="24"
 		height="24"
-		class="absolute z-1">
-	</app-svg-icon>
+		class="absolute z-1" />
 	<input
 		type="search"
 		maxlength="80"
@@ -26,8 +25,8 @@
 		<li>
 			<button
 				class="filter-btn"
-				[class.active]="selectedTechs.length === 0"
-				[disabled]="selectedTechs.length === 0"
+				[class.active]="selectedTechs().length === 0"
+				[disabled]="selectedTechs().length === 0"
 				(click)="onTechClick(null)"
 				i18n="@@portfolio_page.filter.all">
 				All
@@ -38,7 +37,7 @@
 		<li>
 			<button
 				class="filter-btn"
-				[class.active]="selectedTechs.includes(tech)"
+				[class.active]="selectedTechs().includes(tech)"
 				(click)="onTechClick(tech)">
 				{{ tech }}
 			</button>
@@ -55,8 +54,7 @@
 					icon="arrow"
 					width="16"
 					height="16"
-					class="down">
-				</app-svg-icon>
+					class="down" />
 				}
 				<!--  -->
 				@else {
@@ -66,8 +64,7 @@
 					icon="arrow"
 					width="16"
 					height="16"
-					class="up">
-				</app-svg-icon>
+					class="up" />
 				}
 			</button>
 		</li>

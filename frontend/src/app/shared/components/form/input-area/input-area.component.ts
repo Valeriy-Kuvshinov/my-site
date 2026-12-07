@@ -24,8 +24,7 @@ type InputAreaType = "text" | "email" | "textarea" | "password" | "tel"
 				<app-svg-icon
 					[icon]="icon"
 					[width]="size"
-					[height]="size">
-				</app-svg-icon>
+					[height]="size" />
 			}
 			<span>
 				{{ label }}
@@ -64,7 +63,7 @@ type InputAreaType = "text" | "email" | "textarea" | "password" | "tel"
 				[attr.maxlength]="maxLength"
 				[placeholder]="placeholder" />
 		}
-		<ng-content></ng-content>
+		<ng-content />
 	`,
 	styleUrl: "./input-area.css",
 	host: {

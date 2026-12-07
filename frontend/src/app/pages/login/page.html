@@ -8,7 +8,7 @@
 		(submit)="onSubmit($event)"
 		class="flex flex-col w-full gap-6">
 		@if (isFormBusy()) {
-		<app-loading></app-loading>
+		<app-loading />
 		}
 		<!--  -->
 		@else {
@@ -20,8 +20,7 @@
 			label="Email Address"
 			type="email"
 			icon="mail"
-			[required]="true">
-		</app-input-area>
+			[required]="true" />
 
 		<app-input-area
 			[control]="getInputControl('password')"
@@ -31,8 +30,7 @@
 			label="Password"
 			type="password"
 			icon="lock"
-			[required]="true">
-		</app-input-area>
+			[required]="true" />
 
 		@let error = loginError();
 		<!--  -->
@@ -54,7 +52,6 @@
 			(resolved)="onTurnstileResolved($event)"
 			(errored)="onTurnstileInvalid()"
 			(expired)="onTurnstileInvalid()"
-			class="absolute">
-		</ngx-turnstile>
+			class="absolute" />
 	</form>
 </div>

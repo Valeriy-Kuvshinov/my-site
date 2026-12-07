@@ -2,7 +2,7 @@
 	[formGroup]="form"
 	style="display: contents">
 	@if (isFormBusy()) {
-	<app-loading></app-loading>
+	<app-loading />
 
 	} @else {
 	<app-input-area
@@ -17,8 +17,7 @@
 		i18n-placeholder="@@contact.form.name.placeholder"
 		placeholder="Your name"
 		[control]="getInputControl('name')"
-		[error]="getErrorMessage('name')">
-	</app-input-area>
+		[error]="getErrorMessage('name')" />
 
 	<app-input-area
 		i18n-label="@@contact.form.email.label"
@@ -32,8 +31,7 @@
 		i18n-placeholder="@@contact.form.email.placeholder"
 		placeholder="Your email"
 		[control]="getInputControl('email')"
-		[error]="getErrorMessage('email')">
-	</app-input-area>
+		[error]="getErrorMessage('email')" />
 
 	<app-input-area
 		i18n-label="@@contact.form.title.label"
@@ -46,8 +44,7 @@
 		i18n-placeholder="@@contact.form.title.placeholder"
 		placeholder="Asking about..."
 		[control]="getInputControl('title')"
-		[error]="getErrorMessage('title')">
-	</app-input-area>
+		[error]="getErrorMessage('title')" />
 
 	<app-select-area
 		i18n-label="@@contact.form.subject.label"
@@ -99,8 +96,7 @@
 		i18n-placeholder="@@contact.form.message.placeholder"
 		placeholder="Let's build a system..."
 		[control]="getInputControl('message')"
-		[error]="getErrorMessage('message')">
-	</app-input-area>
+		[error]="getErrorMessage('message')" />
 
 	@let consentInvalid = getInputControl('consent').invalid && getInputControl('consent').touched;
 	<div class="consent-wrapper flex flex-col gap-2 w-full">
@@ -167,15 +163,13 @@
 			<app-svg-icon
 				icon="stand"
 				width="32"
-				height="32">
-			</app-svg-icon>
+				height="32" />
 
 			<app-svg-icon
 				class="icon-run"
 				icon="run"
 				width="32"
-				height="32">
-			</app-svg-icon>
+				height="32" />
 		</button>
 	</section>
 	}
@@ -185,6 +179,5 @@
 		(resolved)="onTurnstileResolved($event)"
 		(errored)="onTurnstileInvalid()"
 		(expired)="onTurnstileInvalid()"
-		class="absolute">
-	</ngx-turnstile>
+		class="absolute" />
 </div>

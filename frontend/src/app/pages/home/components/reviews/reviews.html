@@ -12,8 +12,7 @@
 		<app-svg-icon
 			icon="star"
 			width="32"
-			height="32">
-		</app-svg-icon>
+			height="32" />
 		}
 	</div>
 </div>
@@ -44,8 +43,7 @@
 					[src]="review.logoSrc"
 					[alt]="review.clientName + ' logo'"
 					[width]="64"
-					[height]="64">
-				</app-image-container>
+					[height]="64" />
 			</div>
 
 			<blockquote class="{{ reviewDirClass }}">"{{ reviewText }}"</blockquote>
@@ -59,8 +57,7 @@
 				<app-svg-icon
 					icon="language"
 					width="24"
-					height="24">
-				</app-svg-icon>
+					height="24" />
 
 				@if (isOriginal) {
 				<span i18n="@@home.reviews.translate">Translate</span>

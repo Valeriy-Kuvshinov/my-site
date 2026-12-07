@@ -16,8 +16,8 @@ export type ScaleLevel = 0 | 1 | 2 | 3 | 4
 			<app-svg-icon
 				[icon]="icon"
 				width="32"
-				height="32">
-			</app-svg-icon>
+				height="32" />
+
 			<label
 				[for]="id"
 				class="text-family-bold text-center"

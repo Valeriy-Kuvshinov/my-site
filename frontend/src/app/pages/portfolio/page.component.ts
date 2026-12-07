@@ -24,7 +24,7 @@ import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
 import { ErrorBannerComponent } from "@/shared/components/error-banner/banner.component"
 import {
-	injectPortfolioFilters,
+	injectPortfolioQuery,
 	PortfolioFiltersComponent,
 } from "@/shared/components/portfolio/filters.component"
 
@@ -58,7 +58,7 @@ export default class PageComponent implements OnInit {
 	private readonly store = inject(SystemStore)
 	protected readonly portfolioService = inject(PortfolioService)
 
-	protected readonly filters = injectPortfolioFilters()
+	protected readonly filters = injectPortfolioQuery()
 
 	protected readonly isMobile = computed(() => this.store.deviceType() === "mobile")
 

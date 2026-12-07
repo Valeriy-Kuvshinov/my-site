@@ -17,22 +17,22 @@ import { ImageContainerComponent } from "@/shared/components/general/image-conta
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
 import {
 	PortfolioFiltersComponent,
-	injectPortfolioFilters,
+	injectPortfolioQuery,
 } from "@/shared/components/portfolio/filters.component"
-import { SvgIconComponent } from "@/shared/components/icon/icon.component";
+import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 
 @Component({
 	selector: "main[app-admin-page]",
 	standalone: true,
 	imports: [
-    RouterLink,
-    ImageContainerComponent,
-    LoadingComponent,
-    ErrorBannerComponent,
-    ConfirmationModalComponent,
-    PortfolioFiltersComponent,
-    SvgIconComponent
-],
+		RouterLink,
+		ImageContainerComponent,
+		LoadingComponent,
+		ErrorBannerComponent,
+		ConfirmationModalComponent,
+		PortfolioFiltersComponent,
+		SvgIconComponent,
+	],
 	templateUrl: "./page.html",
 	styleUrl: "./page.css",
 	host: {
@@ -46,7 +46,7 @@ export default class PageComponent {
 	protected readonly store = inject(SystemStore)
 	protected readonly portfolioService = inject(PortfolioService)
 
-	protected readonly filters = injectPortfolioFilters()
+	protected readonly filters = injectPortfolioQuery()
 
 	protected readonly isMobile = computed(() => this.store.deviceType() === "mobile")
 

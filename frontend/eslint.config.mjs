@@ -48,4 +48,10 @@ export default defineConfig([
 			],
 		},
 	},
+	{
+		files: ["**/*.html"],
+		ignores: ["src/index.html"],
+		extends: [angular.configs.templateRecommended],
+		rules: { "@angular-eslint/template/prefer-self-closing-tags": "error" },
+	},
 ])

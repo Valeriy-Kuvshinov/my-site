@@ -1,5 +1,5 @@
 <div class="page-contents flex flex-col items-center relative w-h-full">
-	<app-hero></app-hero>
+	<app-hero />
 
 	<section class="highlights w-full">
 		<ul class="grid layout-row gap-8">
@@ -8,8 +8,7 @@
 				<app-svg-icon
 					[icon]="item.icon"
 					width="48"
-					height="48">
-				</app-svg-icon>
+					height="48" />
 
 				<span class="text-family-bold">{{ item.value }}</span>
 				<span class="text-center">{{ item.label }}</span>
@@ -18,7 +17,7 @@
 		</ul>
 	</section>
 
-	<app-tech-carousel></app-tech-carousel>
+	<app-tech-carousel />
 
 	<section class="specialties flex flex-col items-center w-full">
 		<h2
@@ -38,9 +37,9 @@
 		</ul>
 	</section>
 
-	<app-extension></app-extension>
+	<app-extension />
 
-	<app-reviews></app-reviews>
+	<app-reviews />
 
 	<section class="accomplishments flex flex-col items-center w-full min-h-screen gap-8">
 		<h2
@@ -49,7 +48,7 @@
 			Selected Work
 		</h2>
 
-		<app-portfolio-carousel></app-portfolio-carousel>
+		<app-portfolio-carousel />
 
 		<a
 			routerLink="/portfolio"
@@ -58,8 +57,7 @@
 			<app-svg-icon
 				icon="briefcase"
 				width="24"
-				height="24">
-			</app-svg-icon>
+				height="24" />
 		</a>
 	</section>
 
@@ -108,8 +106,7 @@
 					i18n-alt="@@home.a11y.legal.img_alt"
 					alt="Showcase of how screen readers cannot read text of images, but rely on alt text provided by website itself"
 					[width]="600"
-					[height]="600">
-				</app-image-container>
+					[height]="600" />
 			</li>
 
 			<li class="flex zig-zag-row w-full items-center gap-8">
@@ -149,8 +146,7 @@
 					i18n-alt="@@home.a11y.support.img_alt"
 					alt="screen reader user struggling with website, wishing for help with navigation"
 					[width]="600"
-					[height]="600">
-				</app-image-container>
+					[height]="600" />
 			</li>
 		</ul>
 	</article>

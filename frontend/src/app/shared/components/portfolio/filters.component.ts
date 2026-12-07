@@ -1,13 +1,4 @@
-import {
-	Component,
-	ChangeDetectionStrategy,
-	Input,
-	output,
-	signal,
-	computed,
-	effect,
-	inject,
-} from "@angular/core"
+import { Component, ChangeDetectionStrategy, signal, computed, effect, inject } from "@angular/core"
 import { ReactiveFormsModule, FormControl, Validators } from "@angular/forms"
 import { toSignal, takeUntilDestroyed } from "@angular/core/rxjs-interop"
 import { Router, ActivatedRoute } from "@angular/router"
@@ -19,11 +10,9 @@ import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 
 const SEARCH_DEBOUNCE_MILLIS = 500
 
-export function injectPortfolioFilters() {
-	const router = inject(Router)
-	const route = inject(ActivatedRoute)
-
-	const queryMap = toSignal(route.queryParamMap)
+// Pages read the filters straight from the URL; only the component writes them
+export function injectPortfolioQuery() {
+	const queryMap = toSignal(inject(ActivatedRoute).queryParamMap)
 
 	const searchTerm = computed(() => queryMap()?.get("title") || "")
 
@@ -33,46 +22,7 @@ export function injectPortfolioFilters() {
 		return techStr ? techStr.split(",") : []
 	})
 
-	const searchControl = new FormControl(searchTerm(), {
-		nonNullable: true,
-		validators: [Validators.maxLength(80)],
-	})
-
-	const updateQuery = (queryParams: Record<string, string | null>) => {
-		router.navigate([], {
-			relativeTo: route,
-			queryParams,
-			queryParamsHandling: "merge",
-			replaceUrl: true,
-		})
-	}
-
-	searchControl.valueChanges
-		.pipe(debounceTime(SEARCH_DEBOUNCE_MILLIS), distinctUntilChanged(), takeUntilDestroyed())
-		.subscribe((term) => {
-			if (searchControl.valid) updateQuery({ title: term || null })
-		})
-
-	effect(() => {
-		const urlTerm = searchTerm()
-
-		if (searchControl.value !== urlTerm) searchControl.setValue(urlTerm, { emitEvent: false })
-	})
-
-	const toggleTech = (tech: string | null) => {
-		let newTechs: string[] = []
-
-		if (tech !== null) {
-			const current = selectedTechs()
-
-			newTechs = current.includes(tech)
-				? current.filter((value) => value !== tech)
-				: [...current, tech]
-		}
-		updateQuery({ tech: newTechs.length > 0 ? newTechs.join(",") : null })
-	}
-
-	return { searchControl, searchTerm, selectedTechs, toggleTech }
+	return { searchTerm, selectedTechs }
 }
 
 @Component({
@@ -87,10 +37,17 @@ export function injectPortfolioFilters() {
 	},
 })
 export class PortfolioFiltersComponent {
-	@Input({ required: true }) searchControl!: FormControl
-	@Input({ required: true }) selectedTechs: string[] = []
+	private readonly router = inject(Router)
+	private readonly route = inject(ActivatedRoute)
 
-	techToggled = output<string | null>()
+	private readonly query = injectPortfolioQuery()
+
+	protected readonly selectedTechs = this.query.selectedTechs
+
+	protected readonly searchControl = new FormControl(this.query.searchTerm(), {
+		nonNullable: true,
+		validators: [Validators.maxLength(80)],
+	})
 
 	protected readonly techFilters = TECHNOLOGIES
 
@@ -102,11 +59,49 @@ export class PortfolioFiltersComponent {
 		return this.techFilters.slice(0, 9)
 	})
 
+	constructor() {
+		this.searchControl.valueChanges
+			.pipe(
+				debounceTime(SEARCH_DEBOUNCE_MILLIS),
+				distinctUntilChanged(),
+				takeUntilDestroyed()
+			)
+			.subscribe((term) => {
+				if (this.searchControl.valid) this.updateQuery({ title: term || null })
+			})
+
+		effect(() => {
+			const urlTerm = this.query.searchTerm()
+
+			if (this.searchControl.value !== urlTerm) {
+				this.searchControl.setValue(urlTerm, { emitEvent: false })
+			}
+		})
+	}
+
 	toggleFiltersExpand() {
 		this.isFiltersExpanded.update((v) => !v)
 	}
 
 	onTechClick(tech: string | null) {
-		this.techToggled.emit(tech)
+		let newTechs: string[] = []
+
+		if (tech !== null) {
+			const current = this.selectedTechs()
+
+			newTechs = current.includes(tech)
+				? current.filter((value) => value !== tech)
+				: [...current, tech]
+		}
+		this.updateQuery({ tech: newTechs.length > 0 ? newTechs.join(",") : null })
+	}
+
+	private updateQuery(queryParams: Record<string, string | null>) {
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams,
+			queryParamsHandling: "merge",
+			replaceUrl: true,
+		})
 	}
 }

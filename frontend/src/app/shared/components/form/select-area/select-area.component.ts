@@ -22,8 +22,7 @@ import { SvgIconComponent } from "../../icon/icon.component"
 				<app-svg-icon
 					[icon]="icon"
 					[width]="size"
-					[height]="size">
-				</app-svg-icon>
+					[height]="size" />
 			}
 			<span>{{ label }}</span>
 
@@ -38,7 +37,7 @@ import { SvgIconComponent } from "../../icon/icon.component"
 			[id]="name"
 			[name]="name"
 			[attr.aria-invalid]="error ? 'true' : null">
-			<ng-content></ng-content>
+			<ng-content />
 		</select>
 	`,
 	styleUrl: "./select-area.css",

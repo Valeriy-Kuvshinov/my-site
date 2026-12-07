@@ -1,4 +1,4 @@
-<app-screen-reader-announcer></app-screen-reader-announcer>
+<app-screen-reader-announcer />
 
 <a
 	href="#main-content"
@@ -19,7 +19,7 @@
 	</span>
 </a>
 
-<app-a11y-menu></app-a11y-menu>
+<app-a11y-menu />
 
 @if (showBackToTop()) {
 <a
@@ -31,19 +31,18 @@
 	<app-svg-icon
 		icon="arrow"
 		width="32"
-		height="32">
-	</app-svg-icon>
+		height="32" />
 </a>
 }
 
-<app-system-message></app-system-message>
+<app-system-message />
 
-<app-aside-menu></app-aside-menu>
-<app-cookie-consent></app-cookie-consent>
+<app-aside-menu />
+<app-cookie-consent />
 
 <header app-header></header>
 
 <router-outlet />
-<app-image-modal></app-image-modal>
+<app-image-modal />
 
 <footer app-footer></footer>

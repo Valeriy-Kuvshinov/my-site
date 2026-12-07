@@ -48,16 +48,14 @@ const ACCEPT_MIME = IMAGE_RULES.allowedTypes.join(", ")
 					[src]="url()"
 					[alt]="label() + ' preview'"
 					[width]="size.width"
-					[height]="size.height">
-				</app-image-container>
+					[height]="size.height" />
 			}
 			<!--  -->
 			@else {
 				<app-svg-icon
 					icon="images"
 					width="48"
-					height="48">
-				</app-svg-icon>
+					height="48" />
 			}
 		</label>
 
