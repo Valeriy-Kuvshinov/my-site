@@ -15,7 +15,7 @@ const PAGE_DESC = $localize`:@@a11y_page.meta.desc:Learn about our commitment to
 	styleUrl: "../../../assets/pages/policy-page.css",
 	host: {
 		id: "main-content",
-		class: "w-h-full block",
+		class: "min-h-screen w-h-full block",
 	},
 })
 export default class PageComponent implements OnInit {

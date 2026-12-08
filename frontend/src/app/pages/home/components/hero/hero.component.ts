@@ -13,7 +13,7 @@ import { ImageContainerComponent } from "@/shared/components/general/image-conta
 	templateUrl: "./hero.html",
 	styleUrl: "./hero.css",
 	host: {
-		class: "flex flex-col justify-center w-full min-h-screen relative",
+		class: "flex flex-col justify-center min-h-screen w-full relative",
 	},
 })
 export class HeroComponent {

@@ -33,7 +33,7 @@ const PAGE_DESC = $localize`:@@contact.meta.desc:Get in Touch with Kuvshinov Sof
 	styleUrl: "./page.css",
 	host: {
 		id: "main-content",
-		class: "w-h-full block",
+		class: "min-h-screen w-h-full block",
 	},
 })
 export default class PageComponent implements OnInit {

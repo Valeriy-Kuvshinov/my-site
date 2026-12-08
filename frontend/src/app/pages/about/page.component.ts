@@ -22,7 +22,7 @@ const PAGE_DESC = $localize`:@@about.meta.desc:Find out more about the man behin
 	styleUrl: "./page.css",
 	host: {
 		id: "main-content",
-		class: "w-h-full block",
+		class: "min-h-screen w-h-full block",
 	},
 })
 export default class PageComponent implements OnInit {

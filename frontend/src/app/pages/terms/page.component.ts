@@ -16,7 +16,7 @@ const PAGE_DESC = $localize`:@@terms.meta.desc:Official Terms of Service for Kuv
 	styleUrl: "../../../assets/pages/policy-page.css",
 	host: {
 		id: "main-content",
-		class: "w-h-full block",
+		class: "min-h-screen w-h-full block",
 	},
 })
 export default class PageComponent implements OnInit {

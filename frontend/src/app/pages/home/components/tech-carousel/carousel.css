@@ -28,7 +28,7 @@
 	mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 	overflow: hidden;
 
-	.carousel-track {
+	.track {
 		width: max-content;
 
 		&:hover {
@@ -37,10 +37,10 @@
 	}
 }
 
-:host-context([dir="ltr"]) .carousel-track {
+:host-context([dir="ltr"]) .track {
 	animation: infinite-scroll-ltr 75s linear infinite;
 }
 
-:host-context([dir="rtl"]) .carousel-track {
+:host-context([dir="rtl"]) .track {
 	animation: infinite-scroll-rtl 75s linear infinite;
 }

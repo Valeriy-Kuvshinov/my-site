@@ -55,7 +55,6 @@
 	}
 
 	.admin-bar {
-		padding: 0.5rem 2rem;
 		background: var(--mnrclr8);
 		fill: var(--scdclr2);
 
@@ -99,11 +98,22 @@
 	@media (max-width: 900px) {
 		background: var(--prmclr1);
 		border-bottom: 1px solid var(--scdclr4);
+
+		.admin-bar {
+			padding: 0.5rem 1rem;
+			justify-content: space-between;
+		}
 	}
 
 	@media (min-width: 901px) {
 		background-color: transparent;
 		border-bottom: 1px solid transparent;
+
+		.admin-bar {
+			padding: 0.5rem 2rem;
+			gap: 3rem;
+			justify-content: center;
+		}
 
 		&:hover,
 		&:focus-within,

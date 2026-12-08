@@ -43,7 +43,7 @@ const TIMELINE_STEPS: TimelineStep[] = [
 	templateUrl: "./timeline.html",
 	styleUrl: "./timeline.css",
 	host: {
-		class: "timeline flex flex-col w-full gap-8",
+		class: "flex flex-col w-full gap-8",
 	},
 })
 export class TimelineComponent {

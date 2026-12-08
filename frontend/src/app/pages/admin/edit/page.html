@@ -1,15 +1,6 @@
 <div
 	dir="ltr"
-	class="page-contents flex flex-col items-center gap-8 relative min-h-screen w-full layout-row">
-	<a
-		routerLink="/admin/"
-		class="back-link flex">
-		<app-svg-icon
-			icon="back"
-			width="32"
-			height="32" />
-	</a>
-
+	class="page-contents flex flex-col items-center relative w-full">
 	@if (isLoading()) {
 	<app-loading />
 	}
@@ -24,9 +15,17 @@
 	<!--  -->
 	@let current = item();
 
-	<h1 class="text-center text-family-bold">
-		@if (current) { Editing {{ current.title.en }} } @else { Adding a new item }
-	</h1>
+	<div class="form-header grid items-center gap-4 w-full layout-row">
+		<a routerLink="/admin/">
+			<app-svg-icon
+				icon="back"
+				width="32"
+				height="32" />
+		</a>
+		<h1 class="text-center text-family-bold">
+			@if (current) { Editing {{ current.title.en }} } @else { Adding a new item }
+		</h1>
+	</div>
 
 	<form
 		app-portfolio-form
