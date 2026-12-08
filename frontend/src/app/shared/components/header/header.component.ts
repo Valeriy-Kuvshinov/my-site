@@ -10,6 +10,8 @@ import {
 } from "@angular/core"
 import { isPlatformBrowser } from "@angular/common"
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from "@angular/router"
+import { filter, map } from "rxjs"
+import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -18,10 +20,10 @@ import { AuthService } from "@/core/services/auth/auth.service"
 import { ImageContainerComponent } from "../general/image-container.component"
 import { SvgIconComponent } from "../icon/icon.component"
 import { LanguageSelectComponent } from "../language-select/lang-select-component"
-import { filter } from "rxjs"
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop"
 
 const SCROLL_THRESHOLD_PIXELS = 10
+
+const EDIT_PAGE_PATH = "/admin/edit"
 
 @Component({
 	selector: "header[app-header]",
@@ -36,7 +38,9 @@ const SCROLL_THRESHOLD_PIXELS = 10
 	templateUrl: "./header.html",
 	styleUrl: "./header.css",
 	host: {
-		class: "w-full fixed z-2 fast-trans",
+		class: "w-full z-2 fast-trans",
+		"[class.fixed]": "!isEditPage()",
+		"[class.absolute]": "isEditPage()",
 		"[class.is-scrolled]": "isScrolled()",
 	},
 })
@@ -50,6 +54,16 @@ export class HeaderComponent implements OnInit {
 	readonly isScrolled = signal(false)
 
 	protected readonly isMobile = computed(() => this.store.deviceType() !== "desktop")
+
+	private readonly currentUrl = toSignal(
+		this.router.events.pipe(
+			filter((event) => event instanceof NavigationEnd),
+			map(() => this.router.url)
+		),
+		{ initialValue: this.router.url }
+	)
+
+	protected readonly isEditPage = computed(() => this.currentUrl().startsWith(EDIT_PAGE_PATH))
 
 	constructor() {
 		this.router.events

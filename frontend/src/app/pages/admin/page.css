@@ -50,14 +50,16 @@
 				}
 
 				button {
-					color: var(--mnrclr7);
-					fill: var(--mnrclr7);
+					color: var(--mnrclr3);
+					fill: var(--mnrclr3);
+					border: 1px solid var(--mnrclr3);
 
 					&:hover,
 					&:focus-visible {
 						background: var(--mnrclr7);
 						color: var(--scdclr9);
 						fill: var(--scdclr9);
+						border-color: var(--mnrclr7);
 					}
 				}
 			}

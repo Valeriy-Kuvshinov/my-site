@@ -42,8 +42,8 @@
 		color: var(--prmclr2);
 		border-radius: 0.5rem 0.5rem 0 0;
 
-		h3 {
-			font-size: 1.5rem;
+		span {
+			font-size: 1.25rem;
 		}
 
 		&.success {
@@ -54,6 +54,10 @@
 		&.error {
 			border: 2px solid var(--mnrclr3);
 			border-bottom: none;
+		}
+
+		button {
+			fill: var(--scdclr1);
 		}
 	}
 

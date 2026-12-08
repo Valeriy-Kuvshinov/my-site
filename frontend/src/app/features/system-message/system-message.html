@@ -4,9 +4,19 @@
 	animate.leave="message-leave"
 	class="system-message flex flex-col full-center fixed w-fit layout-row z-20">
 	<div
-		class="message-title"
+		class="message-title flex flex-row gap-2"
 		[class]="message.type">
-		<p class="text-family-bold">{{ message.title }}</p>
+		<span class="text-family-bold">{{ message.title }}</span>
+
+		<button
+			type="button"
+			aria-label="Dismiss message"
+			(click)="store.closeFlashMessage()">
+			<app-svg-icon
+				icon="close"
+				width="24"
+				height="24" />
+		</button>
 	</div>
 
 	<section
@@ -24,15 +34,5 @@
 			width="24"
 			height="24" />
 	</section>
-
-	<button
-		type="button"
-		aria-label="Dismiss message"
-		(click)="store.closeFlashMessage()">
-		<app-svg-icon
-			icon="close"
-			width="24"
-			height="24" />
-	</button>
 </div>
 }

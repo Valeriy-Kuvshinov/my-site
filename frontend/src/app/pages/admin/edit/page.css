@@ -1,11 +1,12 @@
 :host {
+	overflow: clip;
 	background: var(--scdclr9);
 }
 
 :host .page-contents {
 	.form-header {
-		padding: 0.5rem 0rem;
 		margin-block-end: 1rem;
+		margin-block-start: 2rem;
 		grid-template-columns: auto 1fr;
 
 		a {
@@ -15,7 +16,11 @@
 	}
 
 	@media (max-width: 900px) {
-		padding: 7rem 1rem 3rem 1rem;
+		padding: 7rem 0rem 3rem 0rem;
+
+		.form-header {
+			padding: 0.5rem 1rem;
+		}
 	}
 
 	@media (max-width: 600px) {
@@ -32,5 +37,9 @@
 
 	@media (min-width: 901px) {
 		padding: 8rem 2rem 4rem 2rem;
+
+		.form-header {
+			padding: 0.5rem 0rem;
+		}
 	}
 }

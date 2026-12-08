@@ -1,37 +1,43 @@
 :host {
-	&.drag-over .file-upload-container label {
-		border: 2px dashed var(--mnrclr2);
-		border-radius: 0.5rem;
+	label {
+		min-block-size: 12rem;
+		background: var(--scdclr7);
+		fill: var(--scdclr3);
+		border: 2px dashed var(--scdclr5);
+		border-radius: 0.75rem;
+		overflow: hidden;
 
-		app-image-container img {
-			background: var(--prmclr2);
+		span {
+			background: var(--scdclr1);
+			color: var(--scdclr7);
+		}
+
+		&:hover,
+		&.drag-over {
+			fill: var(--mnrclr2);
+			border-color: var(--mnrclr2);
+
+			span {
+				background: var(--scdclr2);
+				color: var(--scdclr9);
+			}
+		}
+
+		&.drag-over app-image-container {
 			opacity: 0.25;
 		}
 	}
 
-	.file-upload-container label {
-		padding: 0;
-		margin: 0;
-		cursor: pointer;
-
-		&:hover span {
-			background: var(--prmclr1);
-			color: var(--prmclr2);
-		}
-
-		span {
-			padding: 0.25rem;
-			color: var(--prmclr1);
-			background: var(--prmclr2);
-			border-radius: 0.5rem 0.5rem 0 0;
-			font-size: 16px;
-		}
-
-		app-image-container img {
-			aspect-ratio: 4 / 3;
-			max-height: 250px;
-			border-radius: 0 0 0.5rem 0.5rem;
-			background: var(--scdclr6);
-		}
+	app-image-container {
+		inline-size: 100%;
+		block-size: 15rem;
+		background-color: var(--scdclr8);
+		border-radius: 0.5rem;
+		overflow: hidden;
 	}
+}
+
+:host(.uploading) label {
+	cursor: progress;
+	opacity: 0.5;
 }

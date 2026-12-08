@@ -1,12 +1,5 @@
-import {
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	inject,
-	input,
-	output,
-	signal,
-} from "@angular/core"
+import { Component, computed, inject, input, signal } from "@angular/core"
+import { FormControl } from "@angular/forms"
 
 import { ImageVariant } from "@/shared/interfaces/portfolio"
 import { FileRules, validateFile } from "@/shared/utilities/file.utils"
@@ -32,23 +25,23 @@ const ACCEPT_MIME = IMAGE_RULES.allowedTypes.join(", ")
 	selector: "app-image-uploader",
 	standalone: true,
 	imports: [FileDropDirective, ImageContainerComponent, SvgIconComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	template: `
 		<label
 			[for]="inputId()"
-			class="flex flex-col items-center gap-2 w-full fast-trans"
+			class="flex flex-col full-center w-full cursor-pointer fast-trans"
 			[appFileDropDisabled]="isUploading()"
 			(appFileDrop)="upload($event)">
-			<span class="text-family-bold text-center">{{ statusLabel() }}</span>
+			<span class="text-family-bold text-center w-full fast-trans">{{ statusLabel() }}</span>
 
-			@if (url()) {
+			@if (control().value) {
 				@let size = previewSize();
 
 				<app-image-container
-					[src]="url()"
+					[src]="control().value"
 					[alt]="label() + ' preview'"
 					[width]="size.width"
-					[height]="size.height" />
+					[height]="size.height"
+					objectFit="contain" />
 			}
 			<!--  -->
 			@else {
@@ -61,7 +54,7 @@ const ACCEPT_MIME = IMAGE_RULES.allowedTypes.join(", ")
 
 		<input
 			type="file"
-			class="sr-only"
+			class="sr-only w-h-0"
 			[id]="inputId()"
 			[accept]="ACCEPT_MIME"
 			[disabled]="isUploading()"
@@ -80,19 +73,17 @@ export class ImageUploaderComponent {
 	readonly inputId = input.required<string>()
 	readonly label = input.required<string>()
 	readonly variant = input.required<ImageVariant>()
-	readonly url = input("")
-
-	readonly uploaded = output<string>()
+	readonly control = input.required<FormControl<string>>()
 
 	protected readonly ACCEPT_MIME = ACCEPT_MIME
 
 	protected readonly isUploading = signal(false)
 
-	protected readonly statusLabel = computed(() => {
+	protected statusLabel(): string {
 		if (this.isUploading()) return "Uploading..."
 
-		return this.url() ? `Replace ${this.label()}?` : `Upload ${this.label()}`
-	})
+		return this.control().value ? `Replace ${this.label()}?` : `Upload ${this.label()}`
+	}
 
 	protected readonly previewSize = computed(() =>
 		this.variant() === "mobile" ? { width: 300, height: 400 } : { width: 400, height: 300 }
@@ -116,15 +107,22 @@ export class ImageUploaderComponent {
 			this.store.showError(error.title, error.message)
 			return
 		}
+		const control = this.control()
+
 		this.isUploading.set(true)
+		control.markAsPending()
 
 		try {
 			const url = await this.portfolioService.uploadImage(file, this.variant())
 
-			this.uploaded.emit(url)
+			control.setValue(url)
+			control.markAsTouched()
+			control.markAsDirty()
 
 			this.store.showSuccess("Image Uploaded!", "Remember to save the item.")
 		} catch (error) {
+			control.updateValueAndValidity()
+
 			this.store.showError("Upload Failed!", toErrorMessage(error))
 		} finally {
 			this.isUploading.set(false)

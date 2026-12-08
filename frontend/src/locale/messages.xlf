@@ -34,140 +34,140 @@
         <source>Accessibility menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">26,28</context>
+          <context context-type="linenumber">25,27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.menu.title" datatype="html">
         <source>Accessibility Options</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">35,38</context>
+          <context context-type="linenumber">33,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.menu.reset.aria" datatype="html">
         <source>Reset accessibility settings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">42,44</context>
+          <context context-type="linenumber">40,42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.menu.close.aria" datatype="html">
         <source>Close menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">57,59</context>
+          <context context-type="linenumber">54,56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.category.visual" datatype="html">
         <source>Visual</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">68,70</context>
+          <context context-type="linenumber">64,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.pause_motion" datatype="html">
         <source>Pause Motion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">72,74</context>
+          <context context-type="linenumber">68,70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.hide_media" datatype="html">
         <source>Hide Media</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">79,81</context>
+          <context context-type="linenumber">75,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.high_contrast" datatype="html">
         <source>High Contrast</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">86,88</context>
+          <context context-type="linenumber">82,84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.gray_mode" datatype="html">
         <source>Gray Mode</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">93,95</context>
+          <context context-type="linenumber">89,91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.category.orientation" datatype="html">
         <source>Orientation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">98,101</context>
+          <context context-type="linenumber">94,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.reading_mask" datatype="html">
         <source>Reading Mask</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">102,104</context>
+          <context context-type="linenumber">98,100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.highlight_links" datatype="html">
         <source>Highlight Links</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">109,111</context>
+          <context context-type="linenumber">105,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.category.text" datatype="html">
         <source>Text</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">114,117</context>
+          <context context-type="linenumber">110,113</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.word_spacing" datatype="html">
         <source>Word Spacing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">118,120</context>
+          <context context-type="linenumber">114,116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.line_height" datatype="html">
         <source>Line Height</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">125,127</context>
+          <context context-type="linenumber">121,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.letter_spacing" datatype="html">
         <source>Letter Spacing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">132,134</context>
+          <context context-type="linenumber">128,130</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.text_size" datatype="html">
         <source>Text Size</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">139,141</context>
+          <context context-type="linenumber">135,137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.option.friendly_font" datatype="html">
         <source>Friendly Font</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">146,148</context>
+          <context context-type="linenumber">142,144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.menu.statement_link.aria" datatype="html">
         <source>Accessibility Statement. Go to Accessibility page</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">157,159</context>
+          <context context-type="linenumber">153,155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.menu.statement_link.text" datatype="html">
         <source>Accessibility Statement</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/a11y-menu/menu.html</context>
-          <context context-type="linenumber">159,162</context>
+          <context context-type="linenumber">155,158</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y.scale.default" datatype="html">
@@ -293,217 +293,217 @@
         <source>Valeriy Kuvshinov sitting in a conference</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">46,48</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.reason.title" datatype="html">
         <source> The Engineering Difference </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">58,61</context>
+          <context context-type="linenumber">56,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.reason.p1.title" datatype="html">
         <source>Security by Discipline</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">63,65</context>
+          <context context-type="linenumber">61,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.reason.p1.desc" datatype="html">
         <source> Trained in technical intelligence and OSINT, I design backends with a zero-trust mindset. I enforce strong authentication to protect your API endpoints and safeguard sensitive business data. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">66,70</context>
+          <context context-type="linenumber">64,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.reason.p2.title" datatype="html">
         <source>Accessibility by Design</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">72,74</context>
+          <context context-type="linenumber">70,72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.reason.p2.desc" datatype="html">
         <source> Overlay widgets alone do not make a site compliant or protect you from lawsuits. I write clean, native code built to WCAG 2.1 AA and test it with screen readers and keyboards, so your site is usable by everyone and your legal risk is lower. The reader overlay on this site is an optional comfort tool, not a substitute for accessible code. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">75,80</context>
+          <context context-type="linenumber">73,78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.reason.p3.title" datatype="html">
         <source>Infrastructure Independence</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">83,85</context>
+          <context context-type="linenumber">81,83</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.reason.p3.desc" datatype="html">
         <source> I build systems from the ground up to reduce vendor lock-in. You own your servers, system, and data, and avoid expensive managed-platform subscriptions, keeping your monthly operating costs low. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">86,90</context>
+          <context context-type="linenumber">84,88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.experience.title" datatype="html">
         <source> Background </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">100,103</context>
+          <context context-type="linenumber">98,101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.experience.p1" datatype="html">
         <source> With a background in technical intelligence and commercial web deployments, I approach software engineering as precision risk management. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">104,108</context>
+          <context context-type="linenumber">102,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.experience.li1" datatype="html">
         <source> B.Sc. in Computer Science, Open University of Israel (in progress). </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">110,112</context>
+          <context context-type="linenumber">108,110</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.experience.li2" datatype="html">
         <source> Native proficiency in English, Hebrew, and Russian, enabling clear technical documentation and project localization in all three languages. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">113,118</context>
+          <context context-type="linenumber">111,116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.stack.title" datatype="html">
         <source> Core Technology Stack </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">127,130</context>
+          <context context-type="linenumber">125,128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.stack.cat1" datatype="html">
         <source> Languages </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">135,138</context>
+          <context context-type="linenumber">133,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.stack.cat2" datatype="html">
         <source> Frontend </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">154,157</context>
+          <context context-type="linenumber">152,155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.stack.cat3" datatype="html">
         <source> Backend </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">171,174</context>
+          <context context-type="linenumber">169,172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.stack.cat4" datatype="html">
         <source> Databases </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">186,189</context>
+          <context context-type="linenumber">184,187</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.stack.cat5" datatype="html">
         <source> Infrastructure &amp; DevOps </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">200,203</context>
+          <context context-type="linenumber">198,201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.creative.title" datatype="html">
         <source> Beyond The Code </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">221,224</context>
+          <context context-type="linenumber">219,222</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.creative.p1" datatype="html">
         <source> While software architecture demands strict logic and risk management, I balance that discipline with creative expression through instrumental and orchestral music composition. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">225,230</context>
+          <context context-type="linenumber">223,228</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.creative.p2" datatype="html">
         <source> I occasionally produce and release new cinematic tracks. You can explore my latest compositions directly on my channel. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">231,236</context>
+          <context context-type="linenumber">229,234</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.creative.link_aria" datatype="html">
         <source>Visit My Channel on YouTube (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">241,242</context>
+          <context context-type="linenumber">239,240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.creative.link_text" datatype="html">
         <source>Visit My Channel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">242,244</context>
+          <context context-type="linenumber">240,242</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.creative.iframe_title" datatype="html">
         <source>Instrumental music composition by Valeriy Kuvshinov</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">256,259</context>
+          <context context-type="linenumber">253,256</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.availability.title" datatype="html">
         <source> Current Availability </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">277,280</context>
+          <context context-type="linenumber">274,277</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.availability.role1" datatype="html">
         <source>Independent Contracts</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">283,285</context>
+          <context context-type="linenumber">280,282</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.availability.desc1" datatype="html">
         <source> Partnering with businesses to build custom software from the ground up, reduce monthly cloud hosting costs, and lower the risk of accessibility lawsuits with WCAG 2.1 AA or higher. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">292,298</context>
+          <context context-type="linenumber">288,294</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.availability.role2" datatype="html">
         <source>Full-Time Roles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">300,302</context>
+          <context context-type="linenumber">296,298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.availability.desc2" datatype="html">
         <source> Seeking positions as a Full Stack or Backend Engineer. I look for teams that prioritize strict data security, highly accessible user interfaces, and cost-efficient cloud infrastructure. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">309,314</context>
+          <context context-type="linenumber">304,309</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.availability.p" datatype="html">
         <source> Available for global remote work, as well as hybrid or on-site positions within Israel. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">318,322</context>
+          <context context-type="linenumber">313,317</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.availability.link" datatype="html">
         <source>Reach out!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/about/page.html</context>
-          <context context-type="linenumber">324,326</context>
+          <context context-type="linenumber">319,321</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a11y_page.meta.title" datatype="html">
@@ -744,6 +744,17 @@
           <context context-type="linenumber">156,159</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="portfolio_page.empty.msg" datatype="html">
+        <source>Nothing found to display...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/admin/page.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
+          <context context-type="linenumber">27,29</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="contact.form.error.required" datatype="html">
         <source>Required field</source>
         <context-group purpose="location">
@@ -804,91 +815,91 @@
         <source>Email</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">26,27</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.email.placeholder" datatype="html">
         <source>Your email</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">33,35</context>
+          <context context-type="linenumber">32,34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.title.label" datatype="html">
         <source>Title</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">41,43</context>
+          <context context-type="linenumber">39,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.title.placeholder" datatype="html">
         <source>Asking about...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">47,49</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.label" datatype="html">
         <source>Subject</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">55,57</context>
+          <context context-type="linenumber">52,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_qa" datatype="html">
         <source> Q&amp;A </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">63,65</context>
+          <context context-type="linenumber">60,62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_suggestion" datatype="html">
         <source> Suggestion </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">67,71</context>
+          <context context-type="linenumber">64,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_bug" datatype="html">
         <source> Bug Report </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">72,76</context>
+          <context context-type="linenumber">69,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_work" datatype="html">
         <source> Work </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">78,80</context>
+          <context context-type="linenumber">75,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_a11y" datatype="html">
         <source> Accessibility </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">82,86</context>
+          <context context-type="linenumber">79,83</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.subject.opt_other" datatype="html">
         <source> Other </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">87,91</context>
+          <context context-type="linenumber">84,88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.message.label" datatype="html">
         <source>Message</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">94,96</context>
+          <context context-type="linenumber">91,93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.message.placeholder" datatype="html">
         <source>Let&apos;s build a system...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">100,102</context>
+          <context context-type="linenumber">97,99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.consent.text" datatype="html">
@@ -909,49 +920,49 @@
 				&gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">115,136</context>
+          <context context-type="linenumber">111,132</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.consent.terms_aria" datatype="html">
         <source>Terms of Service (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">119,121</context>
+          <context context-type="linenumber">115,117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.consent.privacy_aria" datatype="html">
         <source>Privacy Policy (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">129,131</context>
+          <context context-type="linenumber">125,127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.consent.error" datatype="html">
         <source> You must accept the Terms of Service and Privacy Policy to submit form. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">142,147</context>
+          <context context-type="linenumber">138,143</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.error.title" datatype="html">
         <source>Mail Submission Failed!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">152,154</context>
+          <context context-type="linenumber">148,150</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.error.hint" datatype="html">
         <source> Please try again, or reach me through the links on this page. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">155,160</context>
+          <context context-type="linenumber">151,156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.form.btn.send" datatype="html">
         <source>Send</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/components/form.html</context>
-          <context context-type="linenumber">165,168</context>
+          <context context-type="linenumber">161,164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.meta.title" datatype="html">
@@ -993,14 +1004,14 @@
         <source> Thank You! </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/page.html</context>
-          <context context-type="linenumber">45,47</context>
+          <context context-type="linenumber">44,46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contact.success.msg" datatype="html">
         <source> We have received your message and will reply shortly. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/contact/page.html</context>
-          <context context-type="linenumber">48,52</context>
+          <context context-type="linenumber">47,51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.desc" datatype="html">
@@ -1028,70 +1039,70 @@
         <source>Get the Did Not Get It extension at Firefox Add-ons (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">35,36</context>
+          <context context-type="linenumber">34,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.btn_firefox.text" datatype="html">
         <source>Get for Firefox</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.btn_github.aria" datatype="html">
         <source>View the Did Not Get It extension on GitHub (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">49,50</context>
+          <context context-type="linenumber">47,48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.btn_github.text" datatype="html">
         <source>View on GitHub</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">50,53</context>
+          <context context-type="linenumber">48,51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.fig_before" datatype="html">
         <source> Before </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">67,70</context>
+          <context context-type="linenumber">64,67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.img_before.alt" datatype="html">
         <source>Gmail inbox showing unread corporate emails</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">73,76</context>
+          <context context-type="linenumber">70,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.img_before.aria" datatype="html">
         <source>View full size image of inbox before extension processing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">80,82</context>
+          <context context-type="linenumber">77,79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.fig_after" datatype="html">
         <source> After </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">92,95</context>
+          <context context-type="linenumber">88,91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.img_after.alt" datatype="html">
         <source>Gmail inbox showing emails automatically labeled and marked as read by the extension</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">98,101</context>
+          <context context-type="linenumber">94,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.extension.img_after.aria" datatype="html">
         <source>View full size image of inbox after extension processing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/extension/extension.html</context>
-          <context context-type="linenumber">105,107</context>
+          <context context-type="linenumber">101,102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.img_alt" datatype="html">
@@ -1105,56 +1116,56 @@
         <source> Scalable Web Systems, Accessible by Design </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/hero/hero.html</context>
-          <context context-type="linenumber">20,24</context>
+          <context context-type="linenumber">19,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.name" datatype="html">
         <source> Valeriy Kuvshinov </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/hero/hero.html</context>
-          <context context-type="linenumber">26,29</context>
+          <context context-type="linenumber">25,28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.p1" datatype="html">
         <source> I engineer fast, secure full-stack applications built to WCAG 2.1 AA, so your product works for everyone and your legal risk is lower. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/hero/hero.html</context>
-          <context context-type="linenumber">30,34</context>
+          <context context-type="linenumber">29,33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.p2" datatype="html">
         <source> Whether you need a high-performance landing page or a complex distributed backend, I build independent cloud systems that cut your monthly hosting costs. You own the code, the servers, and the data. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/hero/hero.html</context>
-          <context context-type="linenumber">35,40</context>
+          <context context-type="linenumber">34,39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.btn_contact" datatype="html">
         <source>Contact Me</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/hero/hero.html</context>
-          <context context-type="linenumber">44,46</context>
+          <context context-type="linenumber">43,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.btn_services" datatype="html">
         <source>View Services</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/hero/hero.html</context>
-          <context context-type="linenumber">54,56</context>
+          <context context-type="linenumber">52,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.btn_resume.aria" datatype="html">
         <source>Download Valeriy Kuvshinov&apos;s resume as a PDF</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/hero/hero.html</context>
-          <context context-type="linenumber">66,67</context>
+          <context context-type="linenumber">63,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.btn_resume.text" datatype="html">
         <source>Resume</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/hero/hero.html</context>
-          <context context-type="linenumber">67,69</context>
+          <context context-type="linenumber">64,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.portfolio.noffty.title" datatype="html">
@@ -1238,14 +1249,14 @@
         <source>Next accomplishment</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.html</context>
-          <context context-type="linenumber">54,56</context>
+          <context context-type="linenumber">52,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.portfolio.tech.aria" datatype="html">
         <source>Technologies used</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/portfolio-carousel/carousel.html</context>
-          <context context-type="linenumber">75,76</context>
+          <context context-type="linenumber">72,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lang.hebrew" datatype="html">
@@ -1280,14 +1291,14 @@
         <source>Translate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/reviews/reviews.html</context>
-          <context context-type="linenumber">66,69</context>
+          <context context-type="linenumber">63,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.reviews.original_in" datatype="html">
         <source> Original (<x id="INTERPOLATION" equiv-text="{{ langName }}"/>) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/components/reviews/reviews.html</context>
-          <context context-type="linenumber">73,75</context>
+          <context context-type="linenumber">70,72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.tech_carousel.region.aria" datatype="html">
@@ -1406,112 +1417,112 @@
         <source> My Specialties </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">27,30</context>
+          <context context-type="linenumber">26,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.portfolio.title" datatype="html">
         <source> Selected Work </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">49,52</context>
+          <context context-type="linenumber">48,51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.portfolio.btn" datatype="html">
         <source>View Full Portfolio</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">57,59</context>
+          <context context-type="linenumber">56,58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.title" datatype="html">
         <source> An Overlay Is Never Enough </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">70,73</context>
+          <context context-type="linenumber">68,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.legal.title" datatype="html">
         <source> The Legal Illusion </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">79,82</context>
+          <context context-type="linenumber">77,80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.legal.p1" datatype="html">
         <source> In a world where temporary solutions become permanent, automated widgets and generic templates alone fail to deliver true accessibility or reliable legal protection. It takes precise semantic code and manual keyboard focus management to make a site truly usable. The reader overlay on this site is an optional comfort tool, built on top of accessible code, not instead of it. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">83,88</context>
+          <context context-type="linenumber">81,86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.legal.p2" datatype="html">
         <source> Endorsed by myself and hundreds of other privacy and accessibility professionals, I invite you to read the Overlay Fact Sheet. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">92,96</context>
+          <context context-type="linenumber">90,94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.legal.btn.aria" datatype="html">
         <source>Read the Web Accessibility Overlay Fact Sheet (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">98,100</context>
+          <context context-type="linenumber">96,98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.legal.btn.text" datatype="html">
         <source>Read the Overlay Fact Sheet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">102,106</context>
+          <context context-type="linenumber">100,104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.legal.img_alt" datatype="html">
         <source>Showcase of how screen readers cannot read text of images, but rely on alt text provided by website itself</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">109,111</context>
+          <context context-type="linenumber">107,109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.support.title" datatype="html">
         <source> Stuck on an inaccessible website? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">120,123</context>
+          <context context-type="linenumber">117,120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.support.p1" datatype="html">
         <source> Can&apos;t complete that reCAPTCHA to finish a purchase? Is a hotel booking portal or government site blocking your screen reader? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">124,128</context>
+          <context context-type="linenumber">121,125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.support.p2" datatype="html">
         <source> I provide live, one-on-one tutoring over video call: I describe what is on screen, coach you step by step through these barriers, and help you build the skills to manage on your own. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">129,134</context>
+          <context context-type="linenumber">126,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.support.p3" datatype="html">
         <source> Sessions run over Zoom. You share your screen and stay in full control. I never take remote control of your computer or ask for passwords or personal data. Regular clients get a reduced rate. I reply to requests within hours. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">135,140</context>
+          <context context-type="linenumber">132,137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.support.btn" datatype="html">
         <source>Get Support</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">143,147</context>
+          <context context-type="linenumber">140,144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.a11y.support.img_alt" datatype="html">
         <source>screen reader user struggling with website, wishing for help with navigation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/page.html</context>
-          <context context-type="linenumber">150,152</context>
+          <context context-type="linenumber">147,149</context>
         </context-group>
       </trans-unit>
       <trans-unit id="not_found.meta.title" datatype="html">
@@ -1570,81 +1581,74 @@
           <context context-type="linenumber">12,15</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="portfolio_page.empty.msg" datatype="html">
-        <source>Nothing found to display...</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">31,33</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="portfolio_page.results.count" datatype="html">
         <source>Showing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">40,42</context>
+          <context context-type="linenumber">35,37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.results.projects" datatype="html">
         <source>projects</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">42,46</context>
+          <context context-type="linenumber">37,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.project_tech.aria" datatype="html">
         <source>Technologies used</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">83,84</context>
+          <context context-type="linenumber">77,78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.btn_visit.aria" datatype="html">
         <source>Visit Site (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">100,101</context>
+          <context context-type="linenumber">94,95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.btn_visit.text" datatype="html">
         <source>Visit Site</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">101,103</context>
+          <context context-type="linenumber">95,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.btn_source.aria" datatype="html">
         <source>View Source Code (opens in a new tab)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">117,118</context>
+          <context context-type="linenumber">110,111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.btn_source.text" datatype="html">
         <source>Source Code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">118,120</context>
+          <context context-type="linenumber">111,113</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.cta.title" datatype="html">
         <source> Ready to Build Your System? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">140,144</context>
+          <context context-type="linenumber">132,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.cta.desc" datatype="html">
         <source> Let&apos;s discuss your architectural needs and engineer a digital asset you actually own. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">146,150</context>
+          <context context-type="linenumber">138,142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.cta.btn" datatype="html">
         <source>Start a Project</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/portfolio/page.html</context>
-          <context context-type="linenumber">152,154</context>
+          <context context-type="linenumber">144,146</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacy.meta.title" datatype="html">
@@ -2197,35 +2201,35 @@
         <source> Prices negotiable, no VAT included (Exempt Dealer). </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">31,35</context>
+          <context context-type="linenumber">30,34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.process.title" datatype="html">
         <source> How I Work </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">73,76</context>
+          <context context-type="linenumber">70,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.title" datatype="html">
         <source> Have you decided? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">102,105</context>
+          <context context-type="linenumber">98,101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.subtitle" datatype="html">
         <source> For any questions or doubts, don&apos;t be afraid to ask. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">107,110</context>
+          <context context-type="linenumber">103,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="services.cta.btn" datatype="html">
         <source>Send a Message</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/services/page.html</context>
-          <context context-type="linenumber">112,114</context>
+          <context context-type="linenumber">108,110</context>
         </context-group>
       </trans-unit>
       <trans-unit id="terms.meta.title" datatype="html">
@@ -2519,14 +2523,14 @@
         <source>close menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">34,36</context>
+          <context context-type="linenumber">33,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.home" datatype="html">
         <source>Home</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">56,59</context>
+          <context context-type="linenumber">53,56</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2537,7 +2541,7 @@
         <source>Portfolio</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">69,72</context>
+          <context context-type="linenumber">65,68</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2545,14 +2549,14 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/header/header.html</context>
-          <context context-type="linenumber">96,99</context>
+          <context context-type="linenumber">94,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.services" datatype="html">
         <source>Services</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">82,85</context>
+          <context context-type="linenumber">77,80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2560,14 +2564,14 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/header/header.html</context>
-          <context context-type="linenumber">104,107</context>
+          <context context-type="linenumber">102,105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.about" datatype="html">
         <source>About</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">95,98</context>
+          <context context-type="linenumber">89,92</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2575,14 +2579,14 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/header/header.html</context>
-          <context context-type="linenumber">112,115</context>
+          <context context-type="linenumber">110,113</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.contact" datatype="html">
         <source>Contact</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">108,111</context>
+          <context context-type="linenumber">101,104</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
@@ -2590,28 +2594,28 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/header/header.html</context>
-          <context context-type="linenumber">120,124</context>
+          <context context-type="linenumber">118,122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.admin" datatype="html">
         <source>Admin</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">126,129</context>
+          <context context-type="linenumber">118,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.admin.create" datatype="html">
         <source>Create Item</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">139,142</context>
+          <context context-type="linenumber">130,133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.logout" datatype="html">
         <source>Logout</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/aside-menu/menu.html</context>
-          <context context-type="linenumber">150,153</context>
+          <context context-type="linenumber">140,143</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.dialog.aria" datatype="html">
@@ -2622,7 +2626,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">52,54</context>
+          <context context-type="linenumber">51,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.desc.full" datatype="html">
@@ -2632,55 +2636,55 @@
 		&gt;"/>. Do you accept? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">18,26</context>
+          <context context-type="linenumber">17,25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">55,63</context>
+          <context context-type="linenumber">54,62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.btn_decline.aria" datatype="html">
         <source>Decline cookie policy</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">30,32</context>
+          <context context-type="linenumber">29,31</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">76,78</context>
+          <context context-type="linenumber">75,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.btn_decline.text" datatype="html">
         <source> Decline </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">33,37</context>
+          <context context-type="linenumber">32,36</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">79,84</context>
+          <context context-type="linenumber">78,83</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.btn_accept.aria" datatype="html">
         <source>Accept cookie policy</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">38,40</context>
+          <context context-type="linenumber">37,39</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">67,69</context>
+          <context context-type="linenumber">66,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.btn_accept.text" datatype="html">
         <source> Accept </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">41,46</context>
+          <context context-type="linenumber">40,45</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/cookie-consent/cookie.html</context>
-          <context context-type="linenumber">70,74</context>
+          <context context-type="linenumber">69,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="error_banner.home" datatype="html">
@@ -2708,42 +2712,42 @@
         <source>Privacy</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
-          <context context-type="linenumber">73,76</context>
+          <context context-type="linenumber">72,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.accessibility" datatype="html">
         <source>Accessibility</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
-          <context context-type="linenumber">79,82</context>
+          <context context-type="linenumber">78,81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.link.terms" datatype="html">
         <source>Terms</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/footer/footer.html</context>
-          <context context-type="linenumber">85,88</context>
+          <context context-type="linenumber">84,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.mobile.aria" datatype="html">
         <source>Mobile Main</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/header/header.html</context>
-          <context context-type="linenumber">39,41</context>
+          <context context-type="linenumber">40,42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.mobile.open.aria" datatype="html">
         <source>Open navigation menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/header/header.html</context>
-          <context context-type="linenumber">43,46</context>
+          <context context-type="linenumber">44,47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.desktop.aria" datatype="html">
         <source>Desktop Main</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/header/header.html</context>
-          <context context-type="linenumber">73,76</context>
+          <context context-type="linenumber">72,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="image_modal.dialog.aria" datatype="html">
@@ -2757,14 +2761,14 @@
         <source>Close image modal</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/image-modal/modal.html</context>
-          <context context-type="linenumber">29,31</context>
+          <context context-type="linenumber">28,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lang_select.label" datatype="html">
         <source> Select Language </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/language-select/lang-select.html</context>
-          <context context-type="linenumber">28,30</context>
+          <context context-type="linenumber">27,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loading.phrase1" datatype="html">
@@ -2806,49 +2810,49 @@
         <source>Loading...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/loading/loading.component.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.search.placeholder" datatype="html">
         <source>Search projects...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="linenumber">15,16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.search.aria" datatype="html">
         <source>Search for portfolio items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
-          <context context-type="linenumber">18,21</context>
+          <context context-type="linenumber">17,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.search_tech.aria" datatype="html">
         <source>Filter projects by technology</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
-          <context context-type="linenumber">24,25</context>
+          <context context-type="linenumber">23,24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.filter.all" datatype="html">
         <source> All </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
-          <context context-type="linenumber">34,37</context>
+          <context context-type="linenumber">33,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.filter.collapse" datatype="html">
         <source>Minimize</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
-          <context context-type="linenumber">52,56</context>
+          <context context-type="linenumber">51,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portfolio_page.filter.expand" datatype="html">
         <source>Expand</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/portfolio/filters.html</context>
-          <context context-type="linenumber">63,66</context>
+          <context context-type="linenumber">61,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="socials.fiverr.aria" datatype="html">

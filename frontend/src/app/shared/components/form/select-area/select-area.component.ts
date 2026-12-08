@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, Input } from "@an
 import { FormControl, ReactiveFormsModule } from "@angular/forms"
 
 import { IconName } from "../../icon/icon.map"
+import { TextDirection } from "@/shared/interfaces/locale"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -34,6 +35,7 @@ import { SvgIconComponent } from "../../icon/icon.component"
 
 		<select
 			[formControl]="control"
+			[attr.dir]="inputDir"
 			[id]="name"
 			[name]="name"
 			[attr.aria-invalid]="error ? 'true' : null">
@@ -52,6 +54,7 @@ export class SelectAreaComponent {
 	@Input({ required: true }) name!: string
 	@Input() icon?: IconName
 	@Input() error?: string | null
+	@Input() inputDir: TextDirection | null = null
 
 	private readonly store = inject(SystemStore)
 

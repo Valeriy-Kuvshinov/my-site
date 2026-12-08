@@ -1,11 +1,11 @@
-<nav class="steps flex flex-row flex-wrap gap-4">
+<nav class="grid items-center sticky z-1">
 	@for (formStep of STEPS; track formStep.id; let i = $index) {
 	<button
 		type="button"
 		[class.active]="step() === formStep.id"
 		[class.invalid]="isStepInvalid(formStep.id)"
 		(click)="step.set(formStep.id)">
-		{{ i + 1 }}. {{ formStep.label }}
+		{{ formStep.label }}
 	</button>
 	}
 </nav>
@@ -15,12 +15,12 @@
 @case ("content") {
 <!--  -->
 @for (field of TEXT_FIELDS; track field.key) {
-<fieldset class="grid gap-4">
+<fieldset class="localized grid gap-4">
 	<legend class="text-family-bold">{{ field.label }}</legend>
 
 	@for (lang of LANGUAGES; track lang.code) {
 	<app-input-area
-		[attr.dir]="lang.dir"
+		[inputDir]="lang.dir"
 		[control]="getTextControl(field.key, lang.code)"
 		[error]="getTextError(field.key, lang.code)"
 		[name]="field.key + '-' + lang.code"
@@ -34,28 +34,31 @@
 } }
 <!--  -->
 @case ("details") {
-<app-input-area
-	[control]="form.controls.linkUrl"
-	[error]="getError(form.controls.linkUrl)"
-	name="linkUrl"
-	label="Live Site URL"
-	icon="link"
-	[maxLength]="200"
-	placeholder="https://..." />
+<fieldset class="links grid gap-4">
+	<app-input-area
+		[control]="form.controls.linkUrl"
+		[error]="getError(form.controls.linkUrl)"
+		name="linkUrl"
+		label="Live Site URL"
+		icon="link"
+		[maxLength]="200"
+		placeholder="https://..." />
 
-<app-input-area
-	[control]="form.controls.githubUrl"
-	[error]="getError(form.controls.githubUrl)"
-	name="githubUrl"
-	label="GitHub URL"
-	icon="github"
-	[maxLength]="200"
-	placeholder="https://github.com/..." />
+	<app-input-area
+		[control]="form.controls.githubUrl"
+		[error]="getError(form.controls.githubUrl)"
+		name="githubUrl"
+		label="GitHub URL"
+		icon="github"
+		[maxLength]="200"
+		placeholder="https://github.com/..." />
+</fieldset>
 
-<label class="flex flex-row items-center gap-2 w-fit">
+<label class="open-source flex flex-row items-center gap-2 cursor-pointer w-fit">
 	<input
 		type="checkbox"
-		[formControl]="form.controls.isOpenSource" />
+		[formControl]="form.controls.isOpenSource"
+		class="cursor-pointer" />
 	<span>Open source</span>
 </label>
 
@@ -86,22 +89,20 @@
 
 @for (media of form.controls.media.controls; track media; let i = $index, isFirst = $first, isLast =
 $last) {
-<fieldset class="media-item grid gap-4">
+<fieldset class="media grid gap-4">
 	<legend class="text-family-bold">Image {{ i + 1 }}{{ isFirst ? " (cover)" : "" }}</legend>
 
 	<app-image-uploader
 		[inputId]="'media-' + i + '-desktop'"
 		label="Desktop Image"
 		variant="desktop"
-		[url]="media.controls.desktopSrc.value"
-		(uploaded)="setImage(media.controls.desktopSrc, $event)" />
+		[control]="media.controls.desktopSrc" />
 
 	<app-image-uploader
 		[inputId]="'media-' + i + '-mobile'"
 		label="Mobile Image"
 		variant="mobile"
-		[url]="media.controls.mobileSrc.value"
-		(uploaded)="setImage(media.controls.mobileSrc, $event)" />
+		[control]="media.controls.mobileSrc" />
 
 	@if (getError(media.controls.desktopSrc)) {
 	<span class="error-text"> A desktop image is required </span>
@@ -109,7 +110,7 @@ $last) {
 	<!--  -->
 	@for (lang of LANGUAGES; track lang.code) {
 	<app-input-area
-		[attr.dir]="lang.dir"
+		[inputDir]="lang.dir"
 		[control]="media.controls.alt.controls[lang.code]"
 		[error]="getError(media.controls.alt.controls[lang.code])"
 		[name]="'media-' + i + '-alt-' + lang.code"
@@ -152,7 +153,7 @@ $last) {
 
 <button
 	type="button"
-	class="flex flex-row items-center gap-2 w-fit"
+	class="add-media flex flex-row items-center gap-2 w-fit"
 	[disabled]="form.controls.media.length >= MAX_MEDIA_ITEMS"
 	(click)="addMedia()">
 	<app-svg-icon
@@ -163,20 +164,7 @@ $last) {
 </button>
 } }
 
-<section class="form-actions flex flex-row flex-wrap items-center justify-between gap-4">
-	<button
-		type="button"
-		[disabled]="stepIndex() === 0"
-		(click)="goToStep(-1)">
-		Back
-	</button>
-	<button
-		type="button"
-		[disabled]="stepIndex() === STEPS.length - 1"
-		(click)="goToStep(1)">
-		Next
-	</button>
-
+<section class="form-actions flex flex-row items-center justify-between gap-4">
 	@if (item()?.id) {
 	<button
 		type="button"
@@ -188,7 +176,7 @@ $last) {
 	}
 	<button
 		type="submit"
-		[disabled]="isSaving()">
+		[disabled]="isSaving() || !form.valid">
 		{{ isSaving() ? "Saving..." : "Save" }}
 	</button>
 </section>

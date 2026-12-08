@@ -12,7 +12,7 @@
 		grid-column: 1 / -1;
 	}
 
-	.consent-wrapper {
+	.consent {
 		grid-column: 1 / -1;
 
 		label {
@@ -68,9 +68,7 @@
 				background: var(--mnrclr5);
 				color: var(--scdclr9);
 				fill: var(--scdclr9);
-			}
 
-			&:not(:disabled):is(:hover, :focus-visible) {
 				app-svg-icon {
 					opacity: 0;
 					filter: blur(4px);
@@ -90,7 +88,7 @@
 			grid-column: 1 / -1;
 		}
 
-		.consent-wrapper {
+		.consent {
 			span {
 				font-size: 0.8rem;
 			}
@@ -102,7 +100,7 @@
 	}
 
 	@media (min-width: 601px) {
-		.consent-wrapper {
+		.consent {
 			span {
 				font-size: 0.9rem;
 			}

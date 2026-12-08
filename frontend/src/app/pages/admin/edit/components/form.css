@@ -1,2 +1,225 @@
-:host{
+:host {
+	nav {
+		top: 0;
+		left: 0;
+		right: 0;
+		grid-template-columns: repeat(3, 1fr);
+
+		button {
+			padding: 0.5rem 1.25rem;
+			background: var(--scdclr8);
+			color: var(--scdclr2);
+			border-block-end: 1px solid var(--mnrclr1);
+
+			&:hover,
+			&:focus-visible {
+				background: var(--scdclr6);
+				color: var(--scdclr1);
+			}
+
+			&.active {
+				background: var(--scdclr7);
+				color: var(--mnrclr4);
+				border-color: var(--mnrclr4);
+			}
+
+			&.invalid {
+				color: var(--mnrclr3);
+				border-color: var(--mnrclr3);
+			}
+		}
+	}
+
+	fieldset {
+		background: var(--scdclr8);
+		border: 1px solid var(--scdclr6);
+		border-radius: 0.75rem;
+
+		legend {
+			padding-inline: 0.5rem;
+			color: var(--scdclr1);
+		}
+	}
+
+	p {
+		color: var(--scdclr3);
+	}
+
+	.error-text {
+		color: var(--mnrclr7);
+	}
+
+	.open-source {
+		padding-inline: 0.5rem;
+
+		input {
+			inline-size: 1.25rem;
+			block-size: 1.25rem;
+			accent-color: var(--mnrclr2);
+		}
+	}
+
+	.technologies ul button {
+		padding: 0.25rem 0.75rem;
+		background: var(--scdclr7);
+		color: var(--scdclr2);
+		border: 1px solid var(--scdclr5);
+		border-radius: 2rem;
+		font-size: 0.85rem;
+
+		&:hover,
+		&:focus-visible {
+			background: var(--scdclr6);
+			color: var(--scdclr1);
+		}
+
+		&.active {
+			background: var(--mnrclr5);
+			color: var(--prmclr2);
+			border-color: var(--mnrclr1);
+		}
+	}
+
+	.add-media {
+		padding: 0.5rem 1rem;
+		background: transparent;
+		color: var(--scdclr2);
+		fill: var(--scdclr2);
+		border: 1px dashed var(--scdclr5);
+
+		&:not(:disabled):is(:hover, :focus-visible) {
+			background: var(--scdclr7);
+			color: var(--scdclr1);
+			fill: var(--scdclr1);
+			border-color: var(--scdclr3);
+		}
+	}
+
+	.media-actions,
+	.form-actions {
+		button {
+			padding: 0.5rem 0.75rem;
+			background: var(--scdclr7);
+			color: var(--scdclr1);
+			border: 1px solid var(--scdclr5);
+			border-radius: 0.5rem;
+			font-size: 0.95rem;
+
+			&:not(:disabled):is(:hover, :focus-visible) {
+				background: var(--scdclr1);
+				color: var(--scdclr9);
+			}
+
+			&.delete {
+				background: transparent;
+				color: var(--mnrclr7);
+				border-color: var(--mnrclr7);
+
+				&:not(:disabled):is(:hover, :focus-visible) {
+					background: var(--mnrclr7);
+					color: var(--prmclr2);
+				}
+			}
+		}
+	}
+
+	.form-actions {
+		border-block-start: 1px solid var(--scdclr6);
+
+		button {
+			padding: 0.5rem 1.5rem;
+			font-size: 1.1rem;
+		}
+
+		[type="submit"] {
+			margin-inline-start: auto;
+			background: var(--mnrclr6);
+			color: var(--prmclr2);
+			border-color: var(--mnrclr2);
+
+			&:hover,
+			&:focus-visible {
+				background: var(--mnrclr2);
+				color: var(--prmclr1);
+			}
+		}
+	}
+
+	@media (max-width: 900px) {
+		.form-actions {
+			padding: 1.5rem 1rem 0 1rem;
+		}
+
+		fieldset,
+		p,
+		.open-source {
+			margin: 0 1rem;
+		}
+
+		.add-media {
+			margin: 0 auto;
+		}
+	}
+
+	@media (max-width: 600px) {
+		fieldset {
+			padding: 0.75rem;
+
+			legend {
+				font-size: 1.1rem;
+			}
+		}
+
+		.open-source {
+			font-size: 1.1rem;
+		}
+	}
+
+	@media (min-width: 601px) {
+		fieldset {
+			padding: 1rem 1.25rem 1.25rem;
+
+			legend {
+				font-size: 1.5rem;
+			}
+		}
+
+		.open-source {
+			font-size: 1.25rem;
+		}
+
+		.links {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.media {
+			grid-template-columns: repeat(6, 1fr);
+
+			> * {
+				grid-column: 1 / -1;
+			}
+
+			app-image-uploader {
+				grid-column: span 3;
+			}
+		}
+	}
+
+	@media (min-width: 901px) {
+		nav button {
+			font-size: 1.1rem;
+		}
+
+		.localized {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.media app-input-area {
+			grid-column: span 2;
+		}
+
+		.form-actions {
+			padding: 1.5rem 0;
+		}
+	}
 }

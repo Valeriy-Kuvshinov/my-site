@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy, Input, computed, inject } from "@an
 import { FormControl, ReactiveFormsModule } from "@angular/forms"
 
 import { IconName } from "../../icon/icon.map"
+import { TextDirection } from "@/shared/interfaces/locale"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -43,6 +44,7 @@ type InputAreaType = "text" | "email" | "textarea" | "password" | "tel"
 		@if (type === "textarea") {
 			<textarea
 				[formControl]="control"
+				[attr.dir]="inputDir"
 				[id]="name"
 				[name]="name"
 				[required]="required"
@@ -55,6 +57,7 @@ type InputAreaType = "text" | "email" | "textarea" | "password" | "tel"
 			<input
 				[formControl]="control"
 				[type]="type"
+				[attr.dir]="inputDir"
 				[id]="name"
 				[name]="name"
 				[required]="required"
@@ -82,6 +85,7 @@ export class InputAreaComponent {
 	@Input() required = false
 	@Input() placeholder = ""
 	@Input() autocomplete: string | null = null
+	@Input() inputDir: TextDirection | null = null
 
 	private readonly store = inject(SystemStore)
 

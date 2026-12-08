@@ -1,13 +1,4 @@
-import {
-	Component,
-	computed,
-	effect,
-	inject,
-	input,
-	output,
-	signal,
-	untracked,
-} from "@angular/core"
+import { Component, effect, inject, input, output, signal, untracked } from "@angular/core"
 import {
 	AbstractControl,
 	FormBuilder,
@@ -23,8 +14,6 @@ import { PortfolioEntity, PortfolioMediaEntity } from "@/shared/interfaces/portf
 import { IconName } from "@/shared/components/icon/icon.map"
 import { TECHNOLOGIES } from "@/shared/constants/technologies"
 import { LANGUAGES } from "@/shared/constants/languages"
-
-import { SystemStore } from "@/core/stores/system.store"
 
 import { InputAreaComponent } from "@/shared/components/form/input-area/input-area.component"
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
@@ -102,7 +91,6 @@ function allOrNone(control: AbstractControl): ValidationErrors | null {
 })
 export class PortfolioFormComponent {
 	private readonly fb = inject(FormBuilder)
-	private readonly store = inject(SystemStore)
 
 	readonly item = input<PortfolioEntity | null>(null)
 	readonly isSaving = input(false)
@@ -116,8 +104,6 @@ export class PortfolioFormComponent {
 	protected readonly MAX_MEDIA_ITEMS = MAX_MEDIA_ITEMS
 
 	protected readonly step = signal<FormStep>("content")
-
-	protected readonly stepIndex = computed(() => STEPS.findIndex(({ id }) => id === this.step()))
 
 	protected readonly form = this.fb.nonNullable.group({
 		title: this.createLocalizedGroup(),
@@ -199,13 +185,7 @@ export class PortfolioFormComponent {
 	}
 
 	protected isStepInvalid(step: FormStep): boolean {
-		return this.getStepControls(step).some((control) => control.invalid && control.touched)
-	}
-
-	protected goToStep(offset: -1 | 1) {
-		const next = STEPS[this.stepIndex() + offset]
-
-		if (next) this.step.set(next.id)
+		return this.getStepControls(step).some((control) => control.invalid)
 	}
 
 	protected getError(control: AbstractControl): string | null {
@@ -283,19 +263,8 @@ export class PortfolioFormComponent {
 	onSubmit(event: Event) {
 		event.preventDefault()
 
-		if (this.isSaving()) return
+		if (this.isSaving() || !this.form.valid) return
 
-		if (this.form.invalid) {
-			this.form.markAllAsTouched()
-
-			const firstInvalid = STEPS.find(({ id }) => this.isStepInvalid(id))
-
-			if (firstInvalid) this.step.set(firstInvalid.id)
-
-			this.store.showError("Missing Fields", "Fix the highlighted fields before saving.")
-
-			return
-		}
 		this.save.emit(this.toEntity())
 	}
 
