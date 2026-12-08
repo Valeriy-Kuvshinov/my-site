@@ -4,7 +4,7 @@
 /out-tsc
 /bazel-out
 /public/sitemap.xml
-/src/locale/source_strings.json
+/src/locale/messages.json
 
 # Node
 /node_modules

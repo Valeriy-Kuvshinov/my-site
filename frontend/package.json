@@ -11,7 +11,7 @@
 		"dev:ru": "ng serve --configuration=ru",
 		"dev:he": "ng serve --configuration=he",
 		"lint": "ng lint",
-		"locales": "npx ng extract-i18n --output-path src/locale && node scripts/extract-i18n.mjs && node scripts/inject-i18n.mjs ru && node scripts/inject-i18n.mjs he",
+		"locales": "ng extract-i18n --format json --output-path src/locale",
 		"build": "ng lint && node scripts/generate-sitemap.mjs && ng build && rm -rf ../backend/out && mv dist/frontend/browser ../backend/out"
 	},
 	"dependencies": {

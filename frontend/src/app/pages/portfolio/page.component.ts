@@ -28,9 +28,9 @@ import {
 	PortfolioFiltersComponent,
 } from "@/shared/components/portfolio/filters.component"
 
-const PAGE_TITLE = $localize`:@@portfolio_page.meta.title:Portfolio | Kuvshinov Software`
+const PAGE_TITLE = $localize`:@@portfolio.meta.title:Portfolio | Kuvshinov Software`
 const PAGE_URL = "/portfolio/"
-const PAGE_DESC = $localize`:@@portfolio_page.meta.desc:Browse through the projects, clients and more that have been impacted by us.`
+const PAGE_DESC = $localize`:@@portfolio.meta.desc:Browse through the projects, clients and more that have been impacted by us.`
 
 @Component({
 	selector: "main[app-portfolio-page]",
@@ -100,7 +100,7 @@ export default class PageComponent implements OnInit {
 	}
 
 	getImageAriaLabel(item: PortfolioItem): string {
-		return $localize`:@@portfolio_page.img_click.aria:View full size image of ${item.title}`
+		return $localize`:@@portfolio.img_click.aria:View full size image of ${item.title}:title:`
 	}
 
 	openImage(src: string) {

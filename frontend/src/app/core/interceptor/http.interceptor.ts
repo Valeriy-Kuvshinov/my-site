@@ -29,7 +29,7 @@ function getErrorMessage(error: HttpErrorResponse): string {
 	}
 	if (error.status === 413) return "File is too large"
 
-	if (error.status === 0) return "Server is unreachable"
+	if (error.status === 0) return $localize`:@@errors.unreachable:Server is unreachable`
 
 	return `HTTP ${error.status}: ${error.message}`
 }

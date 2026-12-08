@@ -2,12 +2,12 @@
 	<section class="intro flex flex-col w-full">
 		<div class="text flex flex-col w-full layout-row gap-8">
 			<h1
-				i18n="@@portfolio_page.intro.title"
+				i18n="@@portfolio.intro.title"
 				class="text-center text-family-bold">
 				Projects
 			</h1>
 			<p
-				i18n="@@portfolio_page.intro.desc"
+				i18n="@@portfolio.intro.desc"
 				class="layout-row">
 				All my proudly published software projects, ranging from final/production versions
 				for my clients to open source.
@@ -23,7 +23,7 @@
 		<!--  -->
 		@else if (projectCount() === 0) {
 		<app-error-banner
-			i18n-message="@@portfolio_page.empty.msg"
+			i18n-message="@@portfolio.empty.msg"
 			message="Nothing found to display..."
 			type="search"
 			[showReturn]="false" />
@@ -32,9 +32,9 @@
 		@else {
 		<div class="counter flex w-fit layout-row">
 			<span class="text-family-bold">
-				<ng-container i18n="@@portfolio_page.results.count">Showing</ng-container>
+				<ng-container i18n="@@portfolio.results.count">Showing</ng-container>
 				{{ projectCount() }}
-				<ng-container i18n="@@portfolio_page.results.projects">projects</ng-container>
+				<ng-container i18n="@@portfolio.results.projects">projects</ng-container>
 			</span>
 		</div>
 
@@ -73,7 +73,7 @@
 						@if (item.technologies && item.technologies.length > 0) {
 						<ul
 							class="flex flex-row flex-wrap gap-2 w-full"
-							i18n-aria-label="@@portfolio_page.project_tech.aria"
+							i18n-aria-label="@@portfolio.project_tech.aria"
 							aria-label="Technologies used">
 							@for (tech of item.technologies; track tech) {
 							<li class="w-h-fit">{{ tech }}</li>
@@ -90,9 +90,9 @@
 							target="_blank"
 							rel="noopener noreferrer"
 							class="prod flex flex-row items-center gap-2 w-fit"
-							i18n-aria-label="@@portfolio_page.btn_visit.aria"
+							i18n-aria-label="@@portfolio.btn_visit.aria"
 							aria-label="Visit Site (opens in a new tab)">
-							<span i18n="@@portfolio_page.btn_visit.text">Visit Site</span>
+							<span i18n="@@portfolio.btn_visit.text">Visit Site</span>
 							<app-svg-icon
 								icon="magGlass"
 								width="24"
@@ -106,9 +106,9 @@
 							target="_blank"
 							rel="noopener noreferrer"
 							class="source flex flex-row items-center gap-2 w-fit"
-							i18n-aria-label="@@portfolio_page.btn_source.aria"
+							i18n-aria-label="@@portfolio.btn_source.aria"
 							aria-label="View Source Code (opens in a new tab)">
-							<span i18n="@@portfolio_page.btn_source.text">Source Code</span>
+							<span i18n="@@portfolio.btn_source.text">Source Code</span>
 							<app-svg-icon
 								icon="github"
 								width="24"
@@ -127,13 +127,13 @@
 	<section class="cta flex flex-col full-center w-full">
 		<div class="content flex flex-col items-center layout-row gap-8">
 			<h2
-				i18n="@@portfolio_page.cta.title"
+				i18n="@@portfolio.cta.title"
 				class="text-center text-family-bold">
 				Ready to Build Your System?
 			</h2>
 
 			<p
-				i18n="@@portfolio_page.cta.desc"
+				i18n="@@portfolio.cta.desc"
 				class="text-center">
 				Let's discuss your architectural needs and engineer a digital asset you actually
 				own.
@@ -141,7 +141,7 @@
 			<a
 				routerLink="/contact"
 				class="flex flex-row full-center w-fit gap-2">
-				<span i18n="@@portfolio_page.cta.btn">Start a Project</span>
+				<span i18n="@@portfolio.cta.btn">Start a Project</span>
 				<app-svg-icon
 					icon="mail"
 					width="24"

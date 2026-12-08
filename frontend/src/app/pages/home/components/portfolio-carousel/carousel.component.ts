@@ -15,9 +15,9 @@ const PORTFOLIO_SLIDES: PortfolioItem[] = [
 		media: [
 			{
 				desktopSrc:
-					"https://res.cloudinary.com/oee6altn/image/upload/v1796389812/noffty-desktop.avif",
+					"https://res.cloudinary.com/oee6altn/image/upload/v1796745044/portfolio/desktop/noffty-desktop-53d958.avif",
 				mobileSrc:
-					"https://res.cloudinary.com/oee6altn/image/upload/v1792668926/noffty-mobile.avif",
+					"https://res.cloudinary.com/oee6altn/image/upload/v1796745047/portfolio/mobile/noffty-mobile-6edb55.avif",
 				alt: $localize`:@@home.portfolio.noffty.alt:Screenshot of the Noffty Productions gaming hub`,
 			},
 		],
@@ -41,9 +41,9 @@ const PORTFOLIO_SLIDES: PortfolioItem[] = [
 		media: [
 			{
 				desktopSrc:
-					"https://res.cloudinary.com/oee6altn/image/upload/v1792668924/micro-mineral-desktop.avif",
+					"https://res.cloudinary.com/oee6altn/image/upload/v1796745237/portfolio/desktop/micro-mineral-desktop-eccae7.avif",
 				mobileSrc:
-					"https://res.cloudinary.com/oee6altn/image/upload/v1792668925/micro-mineral-mobile.avif",
+					"https://res.cloudinary.com/oee6altn/image/upload/v1796745240/portfolio/mobile/micro-mineral-mobile-6140f8.avif",
 				alt: $localize`:@@home.portfolio.micro.alt:Screenshot of the Micro Mineral accessible home page`,
 			},
 		],
@@ -56,9 +56,9 @@ const PORTFOLIO_SLIDES: PortfolioItem[] = [
 		media: [
 			{
 				desktopSrc:
-					"https://res.cloudinary.com/oee6altn/image/upload/v1792668927/oricarlin-desktop.avif",
+					"https://res.cloudinary.com/oee6altn/image/upload/v1796746280/portfolio/desktop/oricarlin-desktop-29d5b0.avif",
 				mobileSrc:
-					"https://res.cloudinary.com/oee6altn/image/upload/v1792668927/oricarlin-mobile.avif",
+					"https://res.cloudinary.com/oee6altn/image/upload/v1796746283/portfolio/mobile/oricarlin-mobile-b57c01.avif",
 				alt: $localize`:@@home.portfolio.ori.alt:Screenshot of the Ori Carlin pottery home page`,
 			},
 		],

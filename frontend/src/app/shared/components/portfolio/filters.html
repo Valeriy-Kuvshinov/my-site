@@ -11,9 +11,9 @@
 		maxlength="80"
 		[formControl]="searchControl"
 		class="w-full relative"
-		i18n-placeholder="@@portfolio_page.search.placeholder"
+		i18n-placeholder="@@portfolio.search.placeholder"
 		placeholder="Search projects..."
-		i18n-aria-label="@@portfolio_page.search.aria"
+		i18n-aria-label="@@portfolio.search.aria"
 		aria-label="Search for portfolio items" />
 </form>
 
@@ -21,14 +21,14 @@
 	<ul
 		class="flex flex-row flex-wrap justify-center gap-4 w-full"
 		aria-label="Filter projects by technology"
-		i18n-aria-label="@@portfolio_page.search_tech.aria">
+		i18n-aria-label="@@portfolio.search_tech.aria">
 		<li>
 			<button
 				class="filter-btn"
 				[class.active]="selectedTechs().length === 0"
 				[disabled]="selectedTechs().length === 0"
 				(click)="onTechClick(null)"
-				i18n="@@portfolio_page.filter.all">
+				i18n="@@portfolio.filter.all">
 				All
 			</button>
 		</li>
@@ -48,7 +48,7 @@
 				class="expand-btn flex flex-row items-center gap-2"
 				(click)="toggleFiltersExpand()">
 				@if (isFiltersExpanded()) {
-				<span i18n="@@portfolio_page.filter.collapse">Minimize</span>
+				<span i18n="@@portfolio.filter.collapse">Minimize</span>
 
 				<app-svg-icon
 					icon="arrow"
@@ -58,7 +58,7 @@
 				}
 				<!--  -->
 				@else {
-				<span i18n="@@portfolio_page.filter.expand">Expand</span>
+				<span i18n="@@portfolio.filter.expand">Expand</span>
 
 				<app-svg-icon
 					icon="arrow"
