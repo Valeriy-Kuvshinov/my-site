@@ -7,6 +7,13 @@ interface SocialLink {
 	ariaLabel: string
 }
 
+export const WHATSAPP: SocialLink = {
+	name: "WhatsApp",
+	url: "https://wa.me/972524744605",
+	icon: "whatsapp",
+	ariaLabel: $localize`:@@socials.whatsapp.aria:Chat on WhatsApp (opens in a new tab)`,
+}
+
 export const SOCIAL_LINKS: SocialLink[] = [
 	{
 		name: "Fiverr",
@@ -38,4 +45,5 @@ export const SOCIAL_LINKS: SocialLink[] = [
 		icon: "mail",
 		ariaLabel: $localize`:@@socials.email.aria:Send an email directly`,
 	},
+	WHATSAPP,
 ]

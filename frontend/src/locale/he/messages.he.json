@@ -219,7 +219,6 @@
 		"home.hero.p1": " אני מהנדס אפליקציות Full Stack מהירות ומאובטחות, הנבנות לפי תקן הנגישות WCAG 2.1 AA, כך שהמוצר שלכם עובד עבור כולם והסיכון המשפטי שלכם קטן יותר. ",
 		"home.hero.p2": " בין אם אתם זקוקים לדף נחיתה בעל ביצועים גבוהים או ל-Backend מבוזר ומורכב, אני בונה מערכות ענן עצמאיות שמקטינות את עלויות האחסון החודשיות שלכם. אתם הבעלים של הקוד, השרתים והנתונים. ",
 		"home.hero.btn_contact": "צור קשר",
-		"home.hero.btn_services": "צפה בשירותים",
 		"home.hero.btn_resume.aria": "הורד את קורות החיים של ולרי קובשינוב כקובץ PDF",
 		"home.hero.btn_resume.text": "קורות חיים",
 		"home.highlight.experience": "שנות ניסיון",
@@ -401,6 +400,7 @@
 		"socials.github.aria": "פרופיל גיטהאב (נפתח בכרטיסייה חדשה)",
 		"socials.facebook.aria": "פרופיל פייסבוק (נפתח בכרטיסייה חדשה)",
 		"socials.email.aria": "שלח דוא\"ל ישירות",
+		"socials.whatsapp.aria": "צ'אט ב-WhatsApp (נפתח בכרטיסייה חדשה)",
 		"lang.english": "אנגלית",
 		"lang.russian": "רוסית",
 		"lang.hebrew": "עברית"

@@ -47,11 +47,14 @@
 					height="24" />
 			</a>
 			<a
-				routerLink="/services/"
+				[href]="WHATSAPP.url"
+				target="_blank"
+				rel="noopener noreferrer"
+				[attr.aria-label]="WHATSAPP.ariaLabel"
 				class="flex flex-row full-center gap-2">
-				<span i18n="@@home.hero.btn_services">View Services</span>
+				<span>WhatsApp</span>
 				<app-svg-icon
-					icon="briefcase"
+					icon="whatsapp"
 					width="24"
 					height="24" />
 			</a>

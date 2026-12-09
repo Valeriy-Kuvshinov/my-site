@@ -1,6 +1,8 @@
 import { Component, computed, inject } from "@angular/core"
 import { RouterLink } from "@angular/router"
 
+import { WHATSAPP } from "@/shared/constants/socials"
+
 import { SystemStore } from "@/core/stores/system.store"
 
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
@@ -18,6 +20,8 @@ import { ImageContainerComponent } from "@/shared/components/general/image-conta
 })
 export class HeroComponent {
 	protected readonly store = inject(SystemStore)
+
+	protected readonly WHATSAPP = WHATSAPP
 
 	protected readonly resumeUrl = computed(() =>
 		this.store.currentLanguage() === "he"
