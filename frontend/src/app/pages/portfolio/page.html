@@ -55,8 +55,9 @@
 					[alt]="media.alt"
 					[style.aspect-ratio]="imgRatio"
 					class="cursor-pointer fast-trans"
-					tabindex="0"
 					role="button"
+					zoomable
+					tabIndex="0"
 					[attr.aria-label]="getImageAriaLabel(item)"
 					(clicked)="openImage(imgSrc)" />
 

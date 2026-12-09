@@ -42,6 +42,7 @@
 					[style.aspect-ratio]="imgRatio"
 					class="cursor-pointer"
 					role="button"
+					zoomable
 					[tabIndex]="isActive ? 0 : -1"
 					[attr.aria-label]="getImageAriaLabel(slide)"
 					(clicked)="openImage(imgSrc)" />

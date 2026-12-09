@@ -165,6 +165,7 @@
 
 		.about-link {
 			position: absolute;
+			inset-inline-end: 5vw;
 			top: 30vh;
 			width: 18vw;
 			max-width: 30rem;
@@ -177,35 +178,8 @@
 
 	@media (min-width: 1401px) {
 		.about-link {
+			inset-inline-end: 10vw;
 			top: 20vh;
-		}
-	}
-}
-
-:host-context([dir="ltr"]) {
-	@media (min-width: 901px) {
-		.about-link {
-			right: 5vw;
-		}
-	}
-
-	@media (min-width: 1401px) {
-		.about-link {
-			right: 10vw;
-		}
-	}
-}
-
-:host-context([dir="rtl"]) {
-	@media (min-width: 901px) {
-		.about-link {
-			left: 5vw;
-		}
-	}
-
-	@media (min-width: 1401px) {
-		.about-link {
-			left: 10vw;
 		}
 	}
 }

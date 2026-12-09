@@ -1,5 +1,7 @@
 import { ImageLoaderConfig, IMAGE_LOADER, CommonModule, NgOptimizedImage } from "@angular/common"
-import { Provider, Component, OnInit, Input, output, signal } from "@angular/core"
+import { Provider, Component, OnInit, Input, output, signal, booleanAttribute } from "@angular/core"
+
+import { SvgIconComponent } from "../icon/icon.component"
 
 function cloudinaryLoader(config: ImageLoaderConfig): string {
 	const { src, width } = config
@@ -12,7 +14,6 @@ function cloudinaryLoader(config: ImageLoaderConfig): string {
 		params.push(`c_limit`)
 		params.push(`w_${width}`)
 	}
-
 	const splitPoint = "/upload/"
 	const parts = src.split(splitPoint)
 
@@ -29,7 +30,7 @@ const CustomImageLoaderProvider: Provider = {
 @Component({
 	selector: "app-image-container",
 	standalone: true,
-	imports: [CommonModule, NgOptimizedImage],
+	imports: [CommonModule, NgOptimizedImage, SvgIconComponent],
 	providers: [CustomImageLoaderProvider],
 	template: `
 		@if (useFill) {
@@ -59,6 +60,17 @@ const CustomImageLoaderProvider: Provider = {
 				[class.hide]="!isLoaded()"
 				(load)="onLoad()" />
 		}
+		<!--  -->
+		@if (zoomable) {
+			<span
+				class="flex absolute"
+				aria-hidden="true">
+				<app-svg-icon
+					icon="zoom"
+					width="24"
+					height="24" />
+			</span>
+		}
 	`,
 	host: {
 		"[class]": "hostClasses",
@@ -72,6 +84,16 @@ const CustomImageLoaderProvider: Provider = {
 		"(keydown.enter)": "clicked.emit()",
 		"(keydown.space)": "$event.preventDefault(); clicked.emit()",
 	},
+	styles: `
+		span {
+			inset-block-end: 0.5rem;
+			inset-inline-end: 0.5rem;
+			padding: 0.25rem;
+			background: color-mix(in srgb, var(--scdclr9) 80%, transparent);
+			fill: var(--scdclr1);
+			border-radius: 0.25rem;
+		}
+	`,
 })
 export class ImageContainerComponent implements OnInit {
 	@Input({ required: true }) src!: string
@@ -84,6 +106,7 @@ export class ImageContainerComponent implements OnInit {
 	@Input() disableFade = false
 	@Input() sizes = "100vw"
 	@Input() objectFit: "cover" | "contain" = "cover"
+	@Input({ transform: booleanAttribute }) zoomable = false
 
 	clicked = output<void>()
 
@@ -102,7 +125,7 @@ export class ImageContainerComponent implements OnInit {
 	}
 
 	get hostClasses(): string {
-		const positionClass = this.useFill ? "relative" : ""
+		const positionClass = this.useFill || this.zoomable ? "relative" : ""
 		return `flex ${positionClass} ${this.className}`.trim()
 	}
 

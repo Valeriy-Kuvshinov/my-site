@@ -86,7 +86,7 @@ export const CLIENT_REVIEWS: Review[] = [
 	styleUrl: "./reviews.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
-		class: "flex flex-col items-center w-full min-h-screen gap-8",
+		class: "flex flex-col items-center w-full gap-8",
 	},
 })
 export class ReviewsComponent {

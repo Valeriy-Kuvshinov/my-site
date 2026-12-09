@@ -18,6 +18,7 @@
 }
 
 .back-to-top {
+	inset-inline-end: 1rem;
 	bottom: 1rem;
 	padding: 0.5rem;
 	background: var(--scdclr1);
@@ -33,17 +34,5 @@
 		fill: var(--mnrclr4);
 		border-color: var(--mnrclr4);
 		transform: rotate(-92deg) scale(1.2);
-	}
-}
-
-:host-context([dir="ltr"]) {
-	.back-to-top {
-		right: 1rem;
-	}
-}
-
-:host-context([dir="rtl"]) {
-	.back-to-top {
-		left: 1rem;
 	}
 }
