@@ -63,6 +63,10 @@
 		}
 	}
 
+	.desktop-view app-language-select {
+		width: 9rem;
+	}
+
 	.mobile-view {
 		padding: 1rem 1rem;
 
@@ -86,11 +90,9 @@
 		padding: 1rem 2rem;
 		font-size: 1.5rem;
 
-		a.logo {
-			app-image-container {
-				width: 68px;
-				height: 50px;
-			}
+		a.logo app-image-container {
+			width: 68px;
+			height: 50px;
 		}
 	}
 

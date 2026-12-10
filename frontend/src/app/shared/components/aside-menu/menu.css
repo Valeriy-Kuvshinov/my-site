@@ -3,10 +3,10 @@
 	background: var(--prmclr1);
 	outline: none;
 	border-inline-end: 1px solid var(--scdclr4);
-	transform: translateX(calc(-100% * var(--dir)));
+	translate: calc(-100% * var(--dir));
 
 	&.show {
-		transform: translateX(0);
+		translate: none;
 	}
 
 	.menu-header {
@@ -74,9 +74,5 @@
 	.menu-footer {
 		padding: 1rem 1rem;
 		background: var(--scdclr8);
-
-		app-language-select {
-			width: 100%;
-		}
 	}
 }
