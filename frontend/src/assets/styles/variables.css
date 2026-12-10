@@ -24,4 +24,14 @@
 	--mnrclr8: #107435; /* Dark Emerald Green */
 	--mnrclr9: #02608f; /* Ocean Blue */
 	--mnrclr10: #1a0404; /* Dark Bordeaux */
+
+	--dir: 1;
+}
+
+[dir="ltr"] {
+	--dir: 1;
+}
+
+[dir="rtl"] {
+	--dir: -1;
 }

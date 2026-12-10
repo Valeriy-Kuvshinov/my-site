@@ -129,6 +129,14 @@
 			border-radius: 0.75rem;
 			outline: none;
 
+			app-svg-icon {
+				transform: rotate(-30deg);
+
+				&:dir(rtl) {
+					transform: rotate(210deg);
+				}
+			}
+
 			&:hover,
 			&:focus-visible {
 				background: var(--scdclr7);
@@ -271,6 +279,7 @@
 					top: 20vh;
 					width: 20vw;
 					max-width: 30rem;
+					inset-inline-end: 5vw;
 				}
 			}
 		}
@@ -312,42 +321,7 @@
 		.intro .content app-image-container {
 			max-width: 18rem;
 			top: 20vh;
-		}
-	}
-}
-
-:host-context([dir="ltr"]) {
-	.availability .content a app-svg-icon {
-		transform: rotate(-30deg);
-	}
-
-	@media (min-width: 901px) {
-		.intro .content app-image-container {
-			right: 5vw;
-		}
-	}
-
-	@media (min-width: 1401px) {
-		.intro .content app-image-container {
-			right: 10vw;
-		}
-	}
-}
-
-:host-context([dir="rtl"]) {
-	.availability .content a app-svg-icon {
-		transform: rotate(-150deg);
-	}
-
-	@media (min-width: 901px) {
-		.intro .content app-image-container {
-			left: 5vw;
-		}
-	}
-
-	@media (min-width: 1401px) {
-		.intro .content app-image-container {
-			left: 10vw;
+			inset-inline-end: 10vw;
 		}
 	}
 }

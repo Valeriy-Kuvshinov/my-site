@@ -57,6 +57,10 @@
 				fill: var(--mnrclr8);
 			}
 
+			app-svg-icon:dir(ltr) {
+				transform: rotateY(180deg);
+			}
+
 			&:hover {
 				border-color: var(--scdclr3);
 				transform: translateY(-0.25rem);
@@ -165,7 +169,13 @@
 			grid-template-columns: repeat(3, 1fr);
 
 			app-svg-icon {
+				inset-inline-end: -2rem;
 				top: 50%;
+				transform: translate(50%, -50%);
+
+				&:dir(rtl) {
+					transform: translate(-50%, -50%) rotate(180deg);
+				}
 			}
 		}
 	}
@@ -173,28 +183,6 @@
 	@media (min-width: 1401px) {
 		.menu .services {
 			grid-template-columns: repeat(3, 1fr);
-		}
-	}
-}
-
-:host-context([dir="ltr"]) {
-	.menu .services .card app-svg-icon {
-		transform: rotateY(180deg);
-	}
-
-	@media (min-width: 901px) {
-		.process ul app-svg-icon {
-			right: -2rem;
-			transform: translate(50%, -50%) rotate(0deg);
-		}
-	}
-}
-
-:host-context([dir="rtl"]) {
-	@media (min-width: 901px) {
-		.process ul app-svg-icon {
-			left: -2rem;
-			transform: translate(-50%, -50%) rotate(180deg);
 		}
 	}
 }

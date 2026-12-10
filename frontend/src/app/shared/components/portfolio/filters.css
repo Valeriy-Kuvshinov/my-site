@@ -4,10 +4,13 @@
 
 		app-svg-icon {
 			top: 0.5rem;
+			inset-inline-start: 0.5rem;
 			fill: var(--scdclr2);
 		}
 
 		input {
+			padding-block: 0.25rem;
+			padding-inline: 2.5rem 0.5rem;
 			color: var(--scdclr2);
 			border: 2px solid var(--scdclr5);
 			border-radius: 1rem;
@@ -70,30 +73,6 @@
 					fill: var(--scdclr1);
 				}
 			}
-		}
-	}
-}
-
-:host-context([dir="ltr"]) {
-	form {
-		app-svg-icon {
-			left: 0.5rem;
-		}
-
-		input {
-			padding: 0.25rem 0.5rem 0.25rem 2.5rem;
-		}
-	}
-}
-
-:host-context([dir="rtl"]) {
-	form {
-		app-svg-icon {
-			right: 0.5rem;
-		}
-
-		input {
-			padding: 0.25rem 2.5rem 0.25rem 0.5rem;
 		}
 	}
 }

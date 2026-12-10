@@ -49,16 +49,7 @@
 					color: var(--scdclr2);
 					font-size: 1.1rem;
 					font-style: italic;
-
-					&.left-dir {
-						direction: ltr;
-						text-align: left;
-					}
-
-					&.right-dir {
-						direction: rtl;
-						text-align: right;
-					}
+					text-align: start;
 				}
 			}
 

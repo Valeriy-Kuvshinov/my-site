@@ -50,18 +50,11 @@ html {
 	&.reading-mask-active::before {
 		content: "";
 		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100vw;
+		inset-inline: 0;
 		height: 10rem;
-
 		transform: translateY(calc(var(--mask-y, 50vh) - 5rem));
-
 		box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.75);
-
-		border-top: 3px solid var(--mnrclr1);
-		border-bottom: 3px solid var(--mnrclr1);
-
+		border-block: 3px solid var(--mnrclr1);
 		z-index: 100;
 		pointer-events: none;
 	}

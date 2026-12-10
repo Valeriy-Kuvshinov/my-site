@@ -22,7 +22,7 @@
 	<!--  -->
 	@let isOriginal = isShowingOriginal(review.id);
 	<!--  -->
-	@let reviewDirClass = getTextDirClass(review);
+	@let reviewLang = getReviewLang(review);
 	<!--  -->
 	@let reviewText = getReviewText(review);
 
@@ -46,7 +46,11 @@
 					[height]="64" />
 			</div>
 
-			<blockquote class="{{ reviewDirClass }}">"{{ reviewText }}"</blockquote>
+			<blockquote
+				dir="auto"
+				[lang]="reviewLang">
+				"{{ reviewText }}"
+			</blockquote>
 		</div>
 
 		@if (currentLang() !== review.originalLang) {

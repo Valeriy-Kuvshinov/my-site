@@ -122,12 +122,8 @@ export class ReviewsComponent {
 		return review.text[langToUse] || review.text.en
 	}
 
-	getTextDirClass(review: Review): string {
-		const langToUse = this.isShowingOriginal(review.id)
-			? review.originalLang
-			: this.currentLang()
-
-		return langToUse === "he" ? "right-dir" : "left-dir"
+	getReviewLang(review: Review): SupportedLanguage {
+		return this.isShowingOriginal(review.id) ? review.originalLang : this.currentLang()
 	}
 
 	getServiceName(service: LocalizedString): string {

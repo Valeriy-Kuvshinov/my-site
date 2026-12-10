@@ -56,6 +56,10 @@
 			app-svg-icon {
 				grid-row: 1;
 				grid-column: 2;
+
+				&:dir(rtl) {
+					transform: rotateY(180deg);
+				}
 			}
 
 			.icon-run {
@@ -109,11 +113,5 @@
 				font-size: 0.8rem;
 			}
 		}
-	}
-}
-
-:host-context([dir="rtl"]) {
-	.form-actions button app-svg-icon {
-		transform: rotateY(180deg);
 	}
 }

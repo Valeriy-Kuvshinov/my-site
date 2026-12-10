@@ -79,7 +79,7 @@
 		border: 1px solid var(--scdclr6);
 
 		.panel {
-			padding: 1.5rem;
+			padding: 1rem;
 		}
 	}
 
@@ -98,12 +98,14 @@
 
 				.marker {
 					top: 0;
+					inset-inline-start: -4rem;
 				}
 
 				&::after {
 					width: 2px;
 					top: 1.5rem;
 					height: 100%;
+					inset-inline-start: calc(-4rem + 1.5rem - 1px);
 				}
 			}
 		}
@@ -121,6 +123,7 @@
 				.marker {
 					transform: translateX(-50%);
 					top: -4rem;
+					left: 50%;
 				}
 
 				&:first-of-type {
@@ -135,59 +138,8 @@
 					height: 2px;
 					top: calc(-4rem + 1.5rem - 1px);
 					width: 100%;
+					inset-inline-start: 50%;
 				}
-			}
-		}
-	}
-}
-
-:host-context([dir="ltr"]) {
-	@media (max-width: 900px) {
-		.track button {
-			.marker {
-				left: -4rem;
-			}
-
-			&::after {
-				left: calc(-4rem + 1.5rem - 1px);
-			}
-		}
-	}
-
-	@media (min-width: 901px) {
-		.track button {
-			.marker {
-				left: 50%;
-			}
-
-			&::after {
-				left: 50%;
-			}
-		}
-	}
-}
-
-:host-context([dir="rtl"]) {
-	@media (max-width: 900px) {
-		.track button {
-			.marker {
-				right: -4rem;
-			}
-
-			&::after {
-				right: calc(-4rem + 1.5rem - 1px);
-			}
-		}
-	}
-
-	@media (min-width: 901px) {
-		.track button {
-			.marker {
-				left: 50%;
-			}
-
-			&::after {
-				right: 50%;
 			}
 		}
 	}

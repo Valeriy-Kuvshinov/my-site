@@ -1,7 +1,6 @@
 :host {
 	top: 0;
-	left: 0;
-	right: 0;
+	inset-inline: 0;
 
 	a {
 		color: var(--scdclr1);
@@ -31,11 +30,11 @@
 			content: "";
 			position: absolute;
 			bottom: -0.25rem;
-			left: 0;
+			inset-inline-start: 0;
 			width: 0;
 			height: 2px;
 			background-color: var(--mnrclr2);
-			transition: width 0.3s ease-in-out;
+			transition: all 0.3s ease-in-out;
 		}
 
 		&:hover,

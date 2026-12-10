@@ -1,18 +1,9 @@
-@keyframes infinite-scroll-ltr {
-	0% {
+@keyframes infinite-scroll {
+	from {
 		transform: translateX(0);
 	}
-	100% {
-		transform: translateX(calc(-50% - 1rem));
-	}
-}
-
-@keyframes infinite-scroll-rtl {
-	0% {
-		transform: translateX(0);
-	}
-	100% {
-		transform: translateX(calc(50% + 1rem));
+	to {
+		transform: translateX(calc((-50% - 1rem) * var(--dir)));
 	}
 }
 
@@ -30,17 +21,10 @@
 
 	.track {
 		width: max-content;
+		animation: infinite-scroll 75s linear infinite;
 
 		&:hover {
 			animation-play-state: paused !important;
 		}
 	}
-}
-
-:host-context([dir="ltr"]) .track {
-	animation: infinite-scroll-ltr 75s linear infinite;
-}
-
-:host-context([dir="rtl"]) .track {
-	animation: infinite-scroll-rtl 75s linear infinite;
 }
