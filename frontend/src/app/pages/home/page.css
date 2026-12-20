@@ -20,6 +20,7 @@
 		background: var(--scdclr9);
 
 		ul {
+			max-width: 100rem;
 			padding: 2rem 0;
 
 			li {

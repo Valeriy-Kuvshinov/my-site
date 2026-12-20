@@ -35,7 +35,7 @@
 
 	<app-input-area
 		i18n-label="@@contact.form.title.label"
-		label="Title"
+		label="Subject"
 		name="title"
 		[required]="true"
 		type="text"
@@ -48,35 +48,30 @@
 
 	<app-select-area
 		i18n-label="@@contact.form.subject.label"
-		label="Subject"
+		label="Topic"
 		name="requestType"
 		icon="info"
 		[control]="getInputControl('requestType')"
 		[error]="getErrorMessage('requestType')">
 		<option
-			value="Q&A"
-			i18n="@@contact.form.subject.opt_qa">
-			Q&A
+			value="Project inquiry"
+			i18n="@@contact.form.subject.opt_project">
+			Project inquiry
 		</option>
 		<option
-			value="Suggestion"
-			i18n="@@contact.form.subject.opt_suggestion">
-			Suggestion
+			value="Job opportunity"
+			i18n="@@contact.form.subject.opt_job">
+			Job opportunity
 		</option>
 		<option
-			value="Bug Report"
-			i18n="@@contact.form.subject.opt_bug">
-			Bug Report
+			value="Accessibility audit"
+			i18n="@@contact.form.subject.opt_audit">
+			Accessibility audit
 		</option>
 		<option
-			value="Work"
-			i18n="@@contact.form.subject.opt_work">
-			Work
-		</option>
-		<option
-			value="Accessibility"
-			i18n="@@contact.form.subject.opt_a11y">
-			Accessibility
+			value="Screen reader tutoring"
+			i18n="@@contact.form.subject.opt_tutoring">
+			Screen reader tutoring
 		</option>
 		<option
 			value="Other"
@@ -104,7 +99,7 @@
 			<input
 				type="checkbox"
 				formControlName="consent"
-				class="w-h-fit cursor-pointer"
+				class="cursor-pointer"
 				[attr.aria-invalid]="consentInvalid ? 'true' : null"
 				[attr.aria-describedby]="consentInvalid ? 'consent-error' : null" />
 			<span i18n="@@contact.form.consent.text">
@@ -153,11 +148,12 @@
 	</p>
 	}
 
-	<section class="form-actions flex flex-row items-center justify-between">
+	<section class="form-actions flex flex-row items-center justify-between gap-2">
 		<button
 			class="btn-primary grid items-center gap-2 fast-trans"
 			type="submit"
-			[disabled]="isSendDisabled">
+			[attr.aria-disabled]="isSendDisabled"
+			[attr.aria-describedby]="isSendDisabled ? 'send-hint' : null">
 			<span i18n="@@contact.form.btn.send">Send</span>
 
 			<app-svg-icon
@@ -171,6 +167,15 @@
 				width="32"
 				height="32" />
 		</button>
+
+		@if (isSendDisabled && !isFormBusy()) {
+		<p
+			id="send-hint"
+			class="send-hint"
+			i18n="@@contact.form.send_hint">
+			Fill in all fields and tick the agreement box to send.
+		</p>
+		}
 	</section>
 	}
 

@@ -13,7 +13,7 @@
 
 	select {
 		padding: 0.25rem 0.5rem;
-		border: 2px solid transparent;
+		border: 2px solid var(--scdclr4);
 		border-radius: 0.5rem;
 
 		&:focus {

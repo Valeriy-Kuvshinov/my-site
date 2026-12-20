@@ -4,6 +4,7 @@
 	<h1 class="text-family-bold">Login</h1>
 
 	<form
+		appFocusInvalid
 		[formGroup]="form"
 		(submit)="onSubmit($event)"
 		class="flex flex-col w-full gap-6">
@@ -42,7 +43,7 @@
 		<button
 			type="submit"
 			class="flex flex-row full-center w-fit"
-			[disabled]="isSendDisabled">
+			[attr.aria-disabled]="isSendDisabled">
 			<span>Login</span>
 		</button>
 		}

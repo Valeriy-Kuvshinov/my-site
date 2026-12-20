@@ -19,6 +19,9 @@
 			color: var(--scdclr3);
 
 			input {
+				width: 1.25rem;
+				height: 1.25rem;
+				flex-shrink: 0;
 				accent-color: var(--mnrclr2);
 
 				&:focus-visible {
@@ -64,6 +67,13 @@
 				filter: blur(4px);
 			}
 
+			&[aria-disabled="true"] {
+				background: var(--scdclr6);
+				color: var(--scdclr1);
+				fill: var(--scdclr1);
+				border-color: transparent;
+			}
+
 			&:hover,
 			&:focus-visible {
 				app-svg-icon {
@@ -76,6 +86,11 @@
 					filter: blur(0);
 				}
 			}
+		}
+
+		.send-hint {
+			color: var(--scdclr2);
+			font-size: 0.9rem;
 		}
 	}
 

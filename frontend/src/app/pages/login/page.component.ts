@@ -10,13 +10,21 @@ import { environment } from "@environments/environment"
 
 import { AuthService } from "@/core/services/auth/auth.service"
 
+import { FocusInvalidDirective } from "@/shared/directives/focus-invalid.directive"
+
 import { InputAreaComponent } from "@/shared/components/form/input-area/input-area.component"
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
 
 @Component({
 	selector: "main[app-login-page]",
 	standalone: true,
-	imports: [ReactiveFormsModule, InputAreaComponent, NgxTurnstileComponent, LoadingComponent],
+	imports: [
+		ReactiveFormsModule,
+		InputAreaComponent,
+		NgxTurnstileComponent,
+		LoadingComponent,
+		FocusInvalidDirective,
+	],
 	templateUrl: "./page.html",
 	styleUrl: "./page.css",
 	host: {
@@ -84,9 +92,11 @@ export default class PageComponent {
 	async onSubmit(event?: Event) {
 		event?.preventDefault()
 
+		if (this.isFormBusy()) return
+
 		const token = this.turnstileToken()
 
-		if (this.isSendDisabled || !token) {
+		if (this.form.invalid || !token) {
 			this.form.markAllAsTouched()
 			return
 		}

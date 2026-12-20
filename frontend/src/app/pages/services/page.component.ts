@@ -27,7 +27,7 @@ const SERVICES: ServiceCard[] = [
 	{
 		icon: "monitor",
 		title: $localize`:@@services.card1.title:Custom Software Development`,
-		description: $localize`:@@services.card1.desc:From highly optimized static landing pages to secure full-stack applications. By deploying your system on independent cloud infrastructure, I can often eliminate your monthly hosting subscriptions entirely.`,
+		description: $localize`:@@services.card1.desc:From fast static landing pages to secure full-stack applications, with clean code you can maintain and extend later.`,
 		skills: [
 			{ text: $localize`:@@services.card1.skill1:Web, Desktop & Backend Systems` },
 			{ text: $localize`:@@services.card1.skill2:Secure Backend, WCAG AA Frontend` },
@@ -37,10 +37,10 @@ const SERVICES: ServiceCard[] = [
 	},
 	{
 		icon: "wheelchair",
-		title: $localize`:@@services.card2.title:A11y Audits & ARIA Fixes`,
-		description: $localize`:@@services.card2.desc:Automated accessibility widgets alone do not make a site compliant or protect you from lawsuits. Real accessibility means fixing the underlying code so keyboards and screen readers can actually navigate it.`,
+		title: $localize`:@@services.card2.title:Accessibility Audits & Fixes`,
+		description: $localize`:@@services.card2.desc:I audit your site against WCAG 2.1 AA and the Israeli standard IS 5568, then fix the code itself so keyboard and screen reader users can actually use it.`,
 		skills: [
-			{ text: $localize`:@@services.card2.skill1:Manual Page Elements Rewrites` },
+			{ text: $localize`:@@services.card2.skill1:Semantic HTML Rewrites` },
 			{ text: $localize`:@@services.card2.skill2:WCAG AA Violation Reports` },
 			{ text: $localize`:@@services.card2.skill3:Color Contrast Optimization` },
 			{ text: $localize`:@@services.card2.skill4:Screen Reader Support` },
@@ -60,7 +60,7 @@ const SERVICES: ServiceCard[] = [
 	{
 		icon: "support",
 		title: $localize`:@@services.card4.title:Screen Reader Navigation Tutoring`,
-		description: $localize`:@@services.card4.desc:Patient, live one-on-one tutoring for people who rely on screen readers or keyboard navigation. I describe what is on screen, coach you through unlabeled or broken elements, and map the site so you can repeat the steps on your own. Verbal guidance only: you stay in full control. For regular clients: 17$ per hour (instead of 20).`,
+		description: $localize`:@@services.card4.desc:Patient, live one-on-one tutoring for people who rely on screen readers or keyboard navigation. I describe what is on screen, coach you through unlabeled or broken elements, and map the site so you can repeat the steps on your own. Verbal guidance only: you stay in full control. $20/hour, or $17/hour for regular clients.`,
 		skills: [
 			{ text: $localize`:@@services.card4.skill1:Live Description of On-Screen Layouts` },
 			{ text: $localize`:@@services.card4.skill2:Screen Reader & Keyboard Coaching` },
@@ -76,7 +76,7 @@ const PROCESS_STEPS: ProcessStep[] = [
 	},
 	{
 		title: $localize`:@@services.step2.title:Custom System Engineering`,
-		description: $localize`:@@services.step2.desc:Your system is engineered from scratch. By skipping bloated templates and expensive CMS platforms, I aim for a final product that is fast, secure, and built to WCAG 2.1 AA from the start.`,
+		description: $localize`:@@services.step2.desc:I engineer your system from scratch. By skipping bloated templates and expensive CMS platforms, I aim for a final product that is fast, secure, and built to WCAG 2.1 AA from the start.`,
 	},
 	{
 		title: $localize`:@@services.step3.title:Deployment & Lifecycle Support`,

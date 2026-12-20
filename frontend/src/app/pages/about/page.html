@@ -87,6 +87,36 @@
 					</p>
 				</li>
 			</ul>
+
+			<figure class="axe-proof flex flex-col gap-4 w-full">
+				<button
+					type="button"
+					class="zoomable flex relative w-full overflow-hidden cursor-pointer"
+					i18n-aria-label="@@about.reason.axe.btn_aria"
+					aria-label="View full size axe DevTools scan results"
+					(click)="openImage('/images/axe-devtools.avif')">
+					<img
+						ngSrc="/images/axe-devtools.avif"
+						i18n-alt="@@about.reason.axe.img_alt"
+						alt="axe DevTools scan of the home page: 0 issues, WCAG 2.1 AA"
+						width="1920"
+						height="413"
+						class="w-full" />
+					<app-svg-icon
+						icon="zoom"
+						[width]="iconSize()"
+						[height]="iconSize()"
+						class="absolute" />
+				</button>
+
+				<figcaption
+					i18n="@@about.reason.axe.caption"
+					class="text-center">
+					Homepage scan: 0 automated issues (axe-core 4.10.3, WCAG 2.1 AA, December 2026).
+					Automated tools catch only part of what WCAG covers, so I also test manually
+					with NVDA and keyboard-only navigation.
+				</figcaption>
+			</figure>
 		</div>
 	</section>
 

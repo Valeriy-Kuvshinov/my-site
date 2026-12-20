@@ -30,6 +30,18 @@
 			border: 1px solid var(--scdclr6);
 			border-radius: 0.75rem;
 		}
+
+		.axe-proof {
+			button {
+				border: 1px solid var(--scdclr6);
+				border-radius: 0.75rem;
+			}
+
+			figcaption {
+				color: var(--scdclr2);
+				font-size: 0.9rem;
+			}
+		}
 	}
 
 	.experience .content ul {
@@ -115,7 +127,7 @@
 	@media (max-width: 900px) {
 		.intro {
 			gap: 2rem;
-			padding: 7rem 1rem 3rem 1rem;
+			padding: 7rem 1rem 1rem 1rem;
 
 			.content {
 				flex-direction: column;
@@ -235,7 +247,7 @@
 
 	@media (min-width: 901px) {
 		.intro {
-			padding: 8rem 2rem 4rem 2rem;
+			padding: 5rem 2rem 2rem 2rem;
 
 			.content {
 				flex-direction: row;

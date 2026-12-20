@@ -53,7 +53,7 @@ export default class PageComponent implements OnInit {
 		name: "",
 		email: "",
 		title: "",
-		requestType: "Q&A",
+		requestType: "Project inquiry",
 		message: "",
 		consent: false,
 		turnstileToken: "",

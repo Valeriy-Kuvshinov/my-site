@@ -208,7 +208,8 @@ html {
 			word-spacing: 0.1ch;
 			outline: none;
 
-			&:disabled {
+			&:disabled,
+			&[aria-disabled="true"] {
 				pointer-events: none;
 				opacity: 0.5;
 			}
@@ -233,6 +234,10 @@ html {
 			transition: all 0.3s ease-in-out;
 			letter-spacing: 0.1ch;
 			word-spacing: 0.1ch;
+
+			&::placeholder {
+				color: var(--scdclr3);
+			}
 		}
 
 		ul,

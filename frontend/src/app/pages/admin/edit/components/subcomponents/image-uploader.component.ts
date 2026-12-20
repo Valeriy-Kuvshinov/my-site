@@ -28,10 +28,10 @@ const ACCEPT_MIME = IMAGE_RULES.allowedTypes.join(", ")
 	template: `
 		<label
 			[for]="inputId()"
-			class="flex flex-col full-center w-full cursor-pointer overflow-hidden fast-trans"
+			class="flex flex-col full-center w-full cursor-pointer overflow-hidden relative fast-trans"
 			[appFileDropDisabled]="isUploading()"
 			(appFileDrop)="upload($event)">
-			<span class="text-family-bold text-center w-full fast-trans">{{ statusLabel() }}</span>
+			<span class="text-family-bold text-center w-full absolute fast-trans">{{ statusLabel() }}</span>
 
 			@if (control().value) {
 				@let size = previewSize();

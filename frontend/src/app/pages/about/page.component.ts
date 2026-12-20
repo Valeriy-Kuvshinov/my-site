@@ -44,6 +44,8 @@ export default class PageComponent implements OnInit {
 			: "Valeriy-Kuvshinov-Full-Stack-Engineer.pdf"
 	)
 
+	protected readonly iconSize = computed(() => (this.store.deviceType() === "desktop" ? 32 : 24))
+
 	ngOnInit() {
 		this.title.setTitle(PAGE_TITLE)
 		this.meta.updateTag({ name: "description", content: PAGE_DESC })
@@ -65,5 +67,9 @@ export default class PageComponent implements OnInit {
 			this.document.head.appendChild(link)
 		}
 		link.setAttribute("href", url)
+	}
+
+	protected openImage(src: string) {
+		this.store.openModal("image-modal", { src })
 	}
 }

@@ -10,6 +10,7 @@ import {
 	afterRenderEffect,
 	output,
 	viewChild,
+	Injector,
 } from "@angular/core"
 import { FormBuilder, Validators, ReactiveFormsModule, FormControl } from "@angular/forms"
 import { NgxTurnstileModule, NgxTurnstileComponent } from "ngx-turnstile"
@@ -20,6 +21,8 @@ import { ContactFormData } from "@/shared/interfaces/form"
 import { environment } from "@environments/environment"
 
 import { MailService } from "@/core/services/api/mail/mail.service"
+
+import { FocusInvalidDirective } from "@/shared/directives/focus-invalid.directive"
 
 import { InputAreaComponent } from "@/shared/components/form/input-area/input-area.component"
 import { SelectAreaComponent } from "@/shared/components/form/select-area/select-area.component"
@@ -42,6 +45,7 @@ const MESSAGE_PATTERN = /^[\p{L}\p{M}\p{N}\s.\-!?@#$',*;:]+$/u
 		SvgIconComponent,
 		LoadingComponent,
 	],
+	hostDirectives: [FocusInvalidDirective],
 	templateUrl: "./form.html",
 	styleUrl: "./form.css",
 	host: {
@@ -52,6 +56,8 @@ const MESSAGE_PATTERN = /^[\p{L}\p{M}\p{N}\s.\-!?@#$',*;:]+$/u
 export class ContactFormComponent implements OnInit {
 	private readonly fb = inject(FormBuilder)
 	private readonly mailService = inject(MailService)
+	private readonly host = inject<ElementRef<HTMLFormElement>>(ElementRef)
+	private readonly injector = inject(Injector)
 
 	@Input({ required: true }) formValues!: ContactFormData
 
@@ -160,9 +166,11 @@ export class ContactFormComponent implements OnInit {
 	async onSubmit(event?: Event) {
 		event?.preventDefault()
 
+		if (this.isFormBusy()) return
+
 		const token = this.turnstileToken()
 
-		if (this.isSendDisabled || !token) {
+		if (this.form.invalid || !token) {
 			this.form.markAllAsTouched()
 			return
 		}

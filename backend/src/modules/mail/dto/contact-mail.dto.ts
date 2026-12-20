@@ -9,7 +9,13 @@ import {
 	IsIn,
 } from "class-validator"
 
-const REQUEST_TYPES = ["Q&A", "Suggestion", "Bug Report", "Work", "Accessibility", "Other"]
+const REQUEST_TYPES = [
+	"Project inquiry",
+	"Job opportunity",
+	"Accessibility audit",
+	"Screen reader tutoring",
+	"Other",
+]
 
 const NAME_PATTERN = /^[\p{L}\p{M}\s'.-]+$/u
 const TITLE_PATTERN = /^[\p{L}\p{M}\p{N}\s.\-!?']+$/u

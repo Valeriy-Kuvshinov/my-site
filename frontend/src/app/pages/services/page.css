@@ -166,10 +166,4 @@
 			}
 		}
 	}
-
-	@media (min-width: 1401px) {
-		.menu .services {
-			grid-template-columns: repeat(3, 1fr);
-		}
-	}
 }

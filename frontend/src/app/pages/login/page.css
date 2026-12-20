@@ -29,7 +29,7 @@
 				color: var(--scdclr7);
 			}
 
-			&:disabled {
+			&[aria-disabled="true"] {
 				background: var(--mnrclr10);
 				color: var(--scdclr6);
 			}
