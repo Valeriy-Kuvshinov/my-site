@@ -47,7 +47,7 @@ const PAGE_DESC = $localize`:@@portfolio.meta.desc:Browse through the projects, 
 	styleUrl: "./page.css",
 	host: {
 		id: "main-content",
-		class: "min-h-screen w-h-full block",
+		class: "min-h-svh w-h-full block",
 	},
 })
 export default class PageComponent implements OnInit {
@@ -61,6 +61,8 @@ export default class PageComponent implements OnInit {
 	protected readonly filters = injectPortfolioQuery()
 
 	protected readonly isMobile = computed(() => this.store.deviceType() === "mobile")
+
+	protected readonly iconSize = computed(() => (this.store.deviceType() === "desktop" ? 32 : 24))
 
 	protected readonly projectCount = computed(() => this.portfolioService.portfolioItems().length)
 
@@ -104,6 +106,6 @@ export default class PageComponent implements OnInit {
 	}
 
 	openImage(src: string) {
-		this.store.openModal("image-modal", { src, isMobile: this.isMobile() })
+		this.store.openModal("image-modal", { src })
 	}
 }

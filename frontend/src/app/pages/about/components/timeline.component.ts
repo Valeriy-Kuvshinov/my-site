@@ -16,22 +16,22 @@ const TIMELINE_STEPS: TimelineStep[] = [
 	{
 		id: "idf",
 		years: "2020 - 2023",
-		title: $localize`:@@about.timeline.step1.title:Tech Advisor & Risk Analyst (IDF)`,
-		description: $localize`:@@about.timeline.step1.desc:Served in IDF Military Intelligence as a tech advisor and risk analyst: network traffic and telemetry audits, endpoint hardening, and OPSEC and network-isolation reviews. This high-stakes environment shaped my risk-aware approach to system security and data integrity.`,
+		title: $localize`:@@about.timeline.step1.title:Tech Advisor & Risk Analyst, IDF Military Intelligence`,
+		description: $localize`:@@about.timeline.step1.desc:Audited network traffic and telemetry, hardened endpoints, and reviewed OPSEC and network isolation. That work shaped how I approach system security and data integrity.`,
 		icon: "shield",
 	},
 	{
 		id: "bootcamp",
 		years: "2023",
 		title: $localize`:@@about.timeline.step2.title:MisterBit Coding Academy`,
-		description: $localize`:@@about.timeline.step2.desc:Completed an intensive full-stack development bootcamp, applying my analytical background to modern web technologies, including React, Angular, Node.js, and REST API design.`,
+		description: $localize`:@@about.timeline.step2.desc:Completed an intensive full-stack bootcamp covering React, Angular, Node.js and REST API design.`,
 		icon: "education",
 	},
 	{
 		id: "work",
 		years: "2024 - Present",
-		title: $localize`:@@about.timeline.step3.title:Full Stack Engineer (Kuvshinov Software)`,
-		description: $localize`:@@about.timeline.step3.desc:Building web, desktop, and backend systems for clients, deploying cost-efficient cloud infrastructure, and engineering interfaces built to WCAG 2.1 AA accessibility standards.`,
+		title: $localize`:@@about.timeline.step3.title:Freelance Full Stack Engineer, Kuvshinov Software`,
+		description: $localize`:@@about.timeline.step3.desc:I build web, desktop and backend systems for clients, deploy cost-efficient cloud infrastructure, and ship interfaces built to WCAG 2.1 AA.`,
 		icon: "monitor",
 	},
 ]

@@ -16,7 +16,7 @@
 		<!--  -->
 		@let isActive = currentIdx() === i;
 		<!--  -->
-		@let size = iconSize();
+		@let size = arrowSize();
 
 		<li
 			class="slide grid w-full"
@@ -51,9 +51,8 @@
 						placeholder />
 					<app-svg-icon
 						icon="zoom"
-						width="24"
-						height="24"
-						aria-hidden="true"
+						[width]="zoomSize()"
+						[height]="zoomSize()"
 						class="absolute" />
 				</button>
 

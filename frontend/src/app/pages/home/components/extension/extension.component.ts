@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core"
+import { Component, computed, inject } from "@angular/core"
 import { NgOptimizedImage } from "@angular/common"
 
 import { SystemStore } from "@/core/stores/system.store"
@@ -18,10 +18,9 @@ import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 export class ExtensionComponent {
 	private readonly store = inject(SystemStore)
 
+	protected readonly iconSize = computed(() => (this.store.deviceType() === "desktop" ? 32 : 24))
+
 	openImage(src: string) {
-		this.store.openModal("image-modal", {
-			src,
-			isMobile: false,
-		})
+		this.store.openModal("image-modal", { src, focusX: 0.85 })
 	}
 }

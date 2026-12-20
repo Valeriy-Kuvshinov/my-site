@@ -21,7 +21,7 @@ import { LoadingComponent } from "@/shared/components/loading/loading.component"
 	styleUrl: "./page.css",
 	host: {
 		id: "main-content",
-		class: "min-h-screen w-h-full block",
+		class: "min-h-svh w-h-full block",
 	},
 })
 export default class PageComponent {

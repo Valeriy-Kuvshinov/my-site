@@ -96,7 +96,8 @@ export class PortfolioCarouselComponent {
 
 	protected readonly isMobile = computed(() => this.store.deviceType() === "mobile")
 
-	protected readonly iconSize = computed(() => (!this.isMobile() ? 48 : 32))
+	protected readonly arrowSize = computed(() => (!this.isMobile() ? 48 : 32))
+	protected readonly zoomSize = computed(() => (this.store.deviceType() === "desktop" ? 32 : 24))
 
 	protected readonly slides = PORTFOLIO_SLIDES
 
@@ -126,9 +127,6 @@ export class PortfolioCarouselComponent {
 	}
 
 	openImage(src: string) {
-		this.store.openModal("image-modal", {
-			src,
-			isMobile: this.isMobile(),
-		})
+		this.store.openModal("image-modal", { src })
 	}
 }

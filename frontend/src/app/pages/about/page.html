@@ -1,5 +1,5 @@
 <div class="page-contents flex flex-col items-center w-full">
-	<section class="intro flex flex-col full-center min-h-screen w-full">
+	<section class="intro flex flex-col full-center min-h-svh w-full">
 		<div class="content flex items-center w-full layout-row gap-8">
 			<div class="text flex flex-col gap-6">
 				<h1
@@ -11,12 +11,11 @@
 				<h2 i18n="@@about.intro.subtitle">Full Stack Engineer | Valeriy Kuvshinov</h2>
 
 				<p i18n="@@about.intro.p1">
-					I am a Full Stack Engineer specializing in distributed systems, real-time
-					backends, and scalable web applications. With over
-					<strong>3,000 commits</strong> across projects and multiple live production
-					systems deployed, my engineering philosophy is built on three pillars:
+					I'm a full stack engineer who builds distributed systems, real-time backends and
+					scalable web applications. Since 2024 I've shipped multiple production systems
+					for clients. I build around three principles:
 					<strong>
-						cost-efficient infrastructure, strict data security, and accessibility by
+						cost-efficient infrastructure, strict data security and accessibility by
 						design.
 					</strong>
 				</p>
@@ -62,29 +61,29 @@
 					<h3 i18n="@@about.reason.p1.title">Security by Discipline</h3>
 
 					<p i18n="@@about.reason.p1.desc">
-						Trained in technical intelligence and OSINT, I design backends with a
-						zero-trust mindset. I enforce strong authentication to protect your API
-						endpoints and safeguard sensitive business data.
+						Military intelligence taught me to assume every system will be probed. I
+						design backends with a zero-trust mindset and follow the OWASP Top 10: every
+						request is validated, APIs are rate-limited and sessions are kept in secure
+						HTTP-only cookies. My servers sit behind Cloudflare, a firewall and
+						fail2ban.
 					</p>
 				</li>
 				<li class="flex flex-col gap-2">
 					<h3 i18n="@@about.reason.p2.title">Accessibility by Design</h3>
 
 					<p i18n="@@about.reason.p2.desc">
-						Overlay widgets alone do not make a site compliant or protect you from
-						lawsuits. I write clean, native code built to WCAG 2.1 AA and test it with
-						screen readers and keyboards, so your site is usable by everyone and your
-						legal risk is lower. The reader overlay on this site is an optional comfort
-						tool, not a substitute for accessible code.
+						I write native, semantic code to WCAG 2.1 AA and test it the way people use
+						it: with the NVDA screen reader and keyboard-only walkthroughs.
+						Accessibility is part of the build, not a patch at the end.
 					</p>
 				</li>
 				<li class="flex flex-col gap-2">
 					<h3 i18n="@@about.reason.p3.title">Infrastructure Independence</h3>
 
 					<p i18n="@@about.reason.p3.desc">
-						I build systems from the ground up to reduce vendor lock-in. You own your
-						servers, system, and data, and avoid expensive managed-platform
-						subscriptions, keeping your monthly operating costs low.
+						I build systems you fully own: your servers, your code and your data. That
+						avoids vendor lock-in and expensive managed-platform subscriptions, and
+						keeps monthly costs predictable.
 					</p>
 				</li>
 			</ul>
@@ -100,17 +99,17 @@
 			</h2>
 
 			<p i18n="@@about.experience.p1">
-				With a background in technical intelligence and commercial web deployments, I
-				approach software engineering as precision risk management.
+				My background in technical intelligence shapes how I build software: I treat every
+				system as something to protect, not just something to ship.
 			</p>
 
 			<ul class="flex flex-col gap-4">
 				<li i18n="@@about.experience.li1">
-					B.Sc. in Computer Science, Open University of Israel (in progress).
+					Computer Science studies, Open University of Israel.
 				</li>
 				<li i18n="@@about.experience.li2">
-					Native proficiency in English, Hebrew, and Russian, enabling clear technical
-					documentation and project localization in all three languages.
+					I'm a native speaker of English, Hebrew and Russian, so I can write technical
+					documentation and localize projects in all three.
 				</li>
 			</ul>
 
@@ -155,10 +154,11 @@
 
 					<div class="tags flex flex-wrap gap-2">
 						<span class="tag">Angular</span>
-						<span class="tag">Next.js</span>
 						<span class="tag">React</span>
+						<span class="tag">Next.js</span>
+						<span class="tag">Svelte</span>
 						<span class="tag">Electron</span>
-						<span class="tag">TailwindCSS</span>
+						<span class="tag">Tailwind CSS</span>
 						<span class="tag">JavaFX</span>
 					</div>
 				</li>
@@ -171,8 +171,8 @@
 					</h3>
 
 					<div class="tags flex flex-wrap gap-2">
-						<span class="tag">NestJS</span>
 						<span class="tag">Node.js</span>
+						<span class="tag">NestJS</span>
 						<span class="tag">Express</span>
 						<span class="tag">Spring Boot</span>
 					</div>
@@ -186,8 +186,8 @@
 					</h3>
 
 					<div class="tags flex flex-wrap gap-2">
-						<span class="tag">MongoDB (NoSQL)</span>
 						<span class="tag">PostgreSQL</span>
+						<span class="tag">MongoDB</span>
 						<span class="tag">Supabase</span>
 					</div>
 				</li>
@@ -196,15 +196,30 @@
 					<h3
 						class="text-family-bold"
 						i18n="@@about.stack.cat5">
-						Infrastructure & DevOps
+						DevOps
 					</h3>
 
 					<div class="tags flex flex-wrap gap-2">
 						<span class="tag">AWS</span>
-						<span class="tag">Oracle Cloud Infrastructure (OCI)</span>
+						<span class="tag">Oracle Cloud (OCI)</span>
+						<span class="tag">Cloudflare</span>
 						<span class="tag">Docker</span>
-						<span class="tag">CI/CD (GitHub Actions)</span>
+						<span class="tag">GitHub Actions</span>
 						<span class="tag">Linux</span>
+					</div>
+				</li>
+
+				<li class="flex flex-col gap-4">
+					<h3
+						class="text-family-bold"
+						i18n="@@about.stack.cat6">
+						AI Tools
+					</h3>
+
+					<div class="tags flex flex-wrap gap-2">
+						<span class="tag">Gemini</span>
+						<span class="tag">Claude Code</span>
+						<span class="tag">ChatGPT</span>
 					</div>
 				</li>
 			</ul>
@@ -286,9 +301,9 @@
 					</h3>
 
 					<p i18n="@@about.availability.desc1">
-						Partnering with businesses to build custom software from the ground up,
-						reduce monthly cloud hosting costs, and lower the risk of accessibility
-						lawsuits with WCAG 2.1 AA or higher.
+						I work with businesses to build custom software, cut monthly cloud hosting
+						costs, and meet WCAG 2.1 AA or higher to lower their accessibility legal
+						risk.
 					</p>
 				</li>
 
@@ -302,22 +317,21 @@
 					</h3>
 
 					<p i18n="@@about.availability.desc2">
-						Seeking positions as a Full Stack or Backend Engineer. I look for teams that
-						prioritize strict data security, highly accessible user interfaces, and
-						cost-efficient cloud infrastructure.
+						I'm looking for Full Stack or Backend Engineer roles on teams that care
+						about data security, accessible interfaces and cost-efficient
+						infrastructure.
 					</p>
 				</li>
 			</ul>
 			<p
 				i18n="@@about.availability.p"
 				class="text-center">
-				Available for global remote work, as well as hybrid or on-site positions within
-				Israel.
+				Available for remote work worldwide, and for hybrid or on-site roles in Israel.
 			</p>
 			<a
 				routerLink="/contact"
 				class="flex flex-row full-center gap-2 w-fit">
-				<span i18n="@@about.availability.link">Reach out!</span>
+				<span i18n="@@about.availability.link">Get in Touch</span>
 				<app-svg-icon
 					icon="arrow"
 					width="24"

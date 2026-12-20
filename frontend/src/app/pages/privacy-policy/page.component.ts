@@ -16,7 +16,7 @@ const PAGE_DESC = $localize`:@@privacy.meta.desc:How kuvware.com and the Did Not
 	styleUrl: "../../../assets/pages/policy-page.css",
 	host: {
 		id: "main-content",
-		class: "min-h-screen w-h-full block",
+		class: "min-h-svh w-h-full block",
 	},
 })
 export default class PageComponent implements OnInit {

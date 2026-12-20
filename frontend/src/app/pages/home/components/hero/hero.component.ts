@@ -15,7 +15,7 @@ import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 	templateUrl: "./hero.html",
 	styleUrl: "./hero.css",
 	host: {
-		class: "flex flex-col justify-center min-h-screen w-full relative",
+		class: "flex flex-col justify-center min-h-svh w-full relative",
 	},
 })
 export class HeroComponent {

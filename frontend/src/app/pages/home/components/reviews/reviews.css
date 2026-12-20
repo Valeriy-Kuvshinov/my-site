@@ -44,10 +44,11 @@
 
 				blockquote {
 					margin: 0;
+					padding-inline-start: 1rem;
 					color: var(--scdclr2);
 					font-size: 1.1rem;
-					font-style: italic;
 					text-align: start;
+					border-inline-start: 3px solid var(--mnrclr2);
 				}
 			}
 

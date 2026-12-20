@@ -46,20 +46,20 @@ const HIGHLIGHTS: Highlight[] = [
 
 const SPECIALTIES: Specialty[] = [
 	{
-		title: $localize`:@@home.specialty1.title:Native Full-Stack Engineering`,
-		description: $localize`:@@home.specialty1.desc:Escaping the limitations of templated platforms. I build custom, semantic web applications with automated cloud deployments using modern stacks.`,
+		title: $localize`:@@home.specialty1.title:Full-Stack Engineering`,
+		description: $localize`:@@home.specialty1.desc:I build custom web applications from scratch, with semantic markup, typed code and automated cloud deployments. No page-builder limits, and nothing you can't change later.`,
 	},
 	{
-		title: $localize`:@@home.specialty2.title:Accessibility Compliance & Risk Reduction`,
-		description: $localize`:@@home.specialty2.desc:Auditing and refactoring digital infrastructure to natively meet WCAG 2.1 AA/AAA and Israeli standards, reducing legal risk in a way accessibility overlays alone cannot.`,
+		title: $localize`:@@home.specialty2.title:Accessibility Audits & Fixes`,
+		description: $localize`:@@home.specialty2.desc:I audit existing sites and fix the code itself to meet WCAG 2.1 AA and the Israeli standard IS 5568, going further toward AAA where it's practical. Real fixes, not an overlay.`,
 	},
 	{
 		title: $localize`:@@home.specialty3.title:System Architecture & Optimization`,
-		description: $localize`:@@home.specialty3.desc:Serving as a technical consultant to resolve critical bottlenecks, secure legacy e-commerce platforms, and orchestrate highly scalable, independent digital assets.`,
+		description: $localize`:@@home.specialty3.desc:I find and fix performance bottlenecks, secure legacy e-commerce platforms, and move systems onto infrastructure you own, so they can grow without a growing monthly bill.`,
 	},
 	{
-		title: $localize`:@@home.specialty4.title:Screen Reader Navigation Tutoring`,
-		description: $localize`:@@home.specialty4.desc:Patient one-on-one tutoring for people facing digital barriers: live descriptions of on-screen layouts and coaching through inaccessible sites, forms, and checkout flows, with you in full control.`,
+		title: $localize`:@@home.specialty4.title:Screen Reader Tutoring`,
+		description: $localize`:@@home.specialty4.desc:I tutor people one-on-one through sites that block them. I describe what's on screen and coach them through forms and checkouts, while they stay in full control.`,
 	},
 ]
 
@@ -84,7 +84,7 @@ const PAGE_DESC = $localize`:@@home.meta.desc:Kuvshinov Software: custom website
 	styleUrl: "./page.css",
 	host: {
 		id: "main-content",
-		class: "min-h-screen w-h-full block",
+		class: "min-h-svh w-h-full block",
 	},
 })
 export default class PageComponent implements OnInit {

@@ -96,7 +96,7 @@ const PAGE_DESC = $localize`:@@services.meta.desc:Browse my transparent services
 	styleUrl: "./page.css",
 	host: {
 		id: "main-content",
-		class: "min-h-screen w-h-full block",
+		class: "min-h-svh w-h-full block",
 	},
 })
 export default class PageComponent implements OnInit {
