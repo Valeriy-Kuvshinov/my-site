@@ -101,7 +101,7 @@
 			flex-direction: column;
 
 			.text-block {
-				order: 1;
+				order: 2;
 
 				h3,
 				a {
@@ -110,7 +110,7 @@
 			}
 
 			img {
-				order: 2;
+				order: 1;
 				width: 100%;
 			}
 		}
