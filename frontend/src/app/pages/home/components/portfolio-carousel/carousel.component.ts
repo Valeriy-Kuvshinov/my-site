@@ -1,11 +1,11 @@
 import { Component, ChangeDetectionStrategy, signal, computed, inject } from "@angular/core"
+import { NgOptimizedImage } from "@angular/common"
 
 import { PortfolioItem } from "@/shared/interfaces/portfolio"
 import { getPortfolioImageSrc, getPortfolioImageRatio } from "@/shared/utilities/portfolio.utils"
 
 import { SystemStore } from "@/core/stores/system.store"
 
-import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 
 const PORTFOLIO_SLIDES: PortfolioItem[] = [
@@ -81,7 +81,7 @@ const PORTFOLIO_SLIDES: PortfolioItem[] = [
 @Component({
 	selector: "app-portfolio-carousel",
 	standalone: true,
-	imports: [SvgIconComponent, ImageContainerComponent],
+	imports: [SvgIconComponent, NgOptimizedImage],
 	templateUrl: "./carousel.html",
 	styleUrl: "./carousel.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,

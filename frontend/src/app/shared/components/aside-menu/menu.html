@@ -20,12 +20,12 @@
 				[routerLinkActiveOptions]="{ exact: true }"
 				ariaCurrentWhenActive="page"
 				(click)="closeAsideMenu()">
-				<app-image-container
-					[src]="LOGO_IMG"
+				<img
+					[ngSrc]="LOGO_IMG"
 					alt="Kuvware logo"
-					[width]="50"
-					[height]="40"
-					[priority]="true" />
+					width="50"
+					height="40"
+					priority />
 			</a>
 			<button
 				(click)="closeAsideMenu()"

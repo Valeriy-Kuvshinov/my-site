@@ -39,12 +39,13 @@
 				</a>
 			</div>
 
-			<app-image-container
-				src="/images/about.avif"
+			<img
+				ngSrc="/images/about.avif"
 				i18n-alt="@@about.intro.img_alt"
 				alt="Valeriy Kuvshinov sitting in a conference"
-				[width]="240"
-				[height]="240" />
+				width="240"
+				height="240"
+				priority />
 		</div>
 	</section>
 
@@ -245,7 +246,7 @@
 				</a>
 			</div>
 
-			<div class="video-wrapper w-full">
+			<div class="video-wrapper w-full overflow-hidden">
 				<iframe
 					class="w-full h-full"
 					src="https://www.youtube-nocookie.com/embed/BhYwwk-Yv9A"

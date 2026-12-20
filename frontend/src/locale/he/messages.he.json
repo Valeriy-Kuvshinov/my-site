@@ -387,6 +387,7 @@
 		"nav.mobile.open.aria": "פתח תפריט ניווט",
 		"nav.desktop.aria": "ראשי",
 		"image_modal.dialog.aria": "חלון מודאלי להצגת התמונה שנבחרה",
+		"image_modal.scroll.aria": "תמונה, גללו הצידה כדי לראות את כולה",
 		"image_modal.close.aria": "סגור חלון מודאלי של תמונה",
 		"lang_select.label": " בחר שפה\n",
 		"loading.phrase1": "חוזרים אליך...",

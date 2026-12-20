@@ -5,26 +5,30 @@ import {
 	ViewChild,
 	ElementRef,
 	effect,
-	HostListener,
 	computed,
-	OnDestroy,
 	signal,
+	DOCUMENT,
 } from "@angular/core"
+
+import { cloudinaryLoader } from "@/core/providers/cloudinary-loader"
 
 import { SystemStore } from "@/core/stores/system.store"
 
-import { ClickOutsideDirective } from "@/shared/directives/click-outside.directive"
 import { FocusTrapDirective } from "@/shared/directives/focus-trap.directive"
 
-import { ImageContainerComponent } from "../general/image-container.component"
 import { SvgIconComponent } from "../icon/icon.component"
 
 const MODAL_ID = "image-modal"
 
+export interface ImageModalPayload {
+	src: string
+	focusX?: number
+}
+
 @Component({
 	selector: "app-image-modal",
 	standalone: true,
-	imports: [SvgIconComponent, ImageContainerComponent, ClickOutsideDirective, FocusTrapDirective],
+	imports: [SvgIconComponent, FocusTrapDirective],
 	templateUrl: "./modal.html",
 	styleUrl: "./modal.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,71 +36,85 @@ const MODAL_ID = "image-modal"
 		"[style.display]": 'isOpen() ? "contents" : "none"',
 	},
 })
-export class ImageModalComponent implements OnDestroy {
+export class ImageModalComponent {
 	private readonly store = inject(SystemStore)
+	private readonly document = inject(DOCUMENT)
 
-	@ViewChild("modalRef") modalRef?: ElementRef<HTMLDivElement>
 	@ViewChild("closeBtn") closeBtnRef?: ElementRef<HTMLButtonElement>
+	@ViewChild("scrollerRef") scrollerRef?: ElementRef<HTMLDivElement>
 
-	private readonly isOpen = computed(() => this.store.activeModals().includes(MODAL_ID))
+	protected readonly isOpen = computed(() => this.store.activeModals().includes(MODAL_ID))
 
 	private readonly payload = computed(
-		() => this.store.getModalValue<{ src: string; isMobile: boolean }>(MODAL_ID) ?? null
+		() => this.store.getModalValue<ImageModalPayload>(MODAL_ID) ?? null
 	)
 
-	protected readonly imageSrc = computed(() => this.payload()?.src || null)
+	protected readonly imageSrc = computed(() => {
+		const src = this.payload()?.src
 
-	protected readonly aspectRatio = computed(() =>
-		this.payload()?.isMobile ? "9 / 16" : "16 / 9"
-	)
+		return src ? cloudinaryLoader({ src, width: 2000 }) : null
+	})
 
-	protected readonly objectFit = computed(() => (this.payload()?.isMobile ? "contain" : "cover"))
+	protected readonly isWide = signal(false)
+	protected readonly canPan = signal(false)
+	protected readonly isLoaded = signal(false)
 
-	readonly hasScrollbar = signal(false)
+	protected readonly panLabel = $localize`:@@image_modal.scroll.aria:Image, scroll sideways to see all of it`
 
 	private resizeObserver?: ResizeObserver
 
 	constructor() {
 		effect((onCleanup) => {
-			if (this.isOpen()) {
-				setTimeout(() => {
-					this.closeBtnRef?.nativeElement?.focus()
-					this.checkScrollbar()
+			if (!this.isOpen()) return
 
-					if (this.modalRef?.nativeElement) {
-						this.resizeObserver = new ResizeObserver(() => this.checkScrollbar())
-						this.resizeObserver.observe(this.modalRef.nativeElement)
-					}
-				}, 10)
-			}
-			onCleanup(() => this.cleanupObserver())
+			const opener = this.document.activeElement as HTMLElement | null
+
+			const timer = setTimeout(() => {
+				this.closeBtnRef?.nativeElement.focus()
+
+				const scroller = this.scrollerRef?.nativeElement
+
+				if (scroller) {
+					this.resizeObserver = new ResizeObserver(() => this.updatePan())
+					this.resizeObserver.observe(scroller)
+				}
+			}, 10)
+
+			onCleanup(() => {
+				clearTimeout(timer)
+				this.cleanup()
+				opener?.focus()
+			})
 		})
 	}
 
-	private checkScrollbar() {
-		const el = this.modalRef?.nativeElement
-		if (el) {
-			this.hasScrollbar.set(el.scrollHeight > el.clientHeight)
-		}
+	protected onImageLoad(img: HTMLImageElement) {
+		this.isWide.set(img.naturalWidth > img.naturalHeight)
+		this.isLoaded.set(true)
 	}
 
-	private cleanupObserver() {
-		if (this.resizeObserver) {
-			this.resizeObserver.disconnect()
-			this.resizeObserver = undefined
-		}
+	private updatePan() {
+		const el = this.scrollerRef?.nativeElement
+
+		if (!el) return
+
+		const overflow = el.scrollWidth - el.clientWidth
+		const pannable = overflow > 1
+
+		if (pannable && !this.canPan()) el.scrollLeft = overflow * (this.payload()?.focusX ?? 0.5)
+
+		this.canPan.set(pannable)
+	}
+
+	private cleanup() {
+		this.resizeObserver?.disconnect()
+		this.resizeObserver = undefined
+		this.isWide.set(false)
+		this.canPan.set(false)
+		this.isLoaded.set(false)
 	}
 
 	closeImageModal() {
 		this.store.closeModal(MODAL_ID)
-	}
-
-	@HostListener("window:keydown.escape")
-	onEscape() {
-		if (this.isOpen()) this.closeImageModal()
-	}
-
-	ngOnDestroy() {
-		this.cleanupObserver()
 	}
 }

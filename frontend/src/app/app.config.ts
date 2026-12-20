@@ -8,11 +8,13 @@ import {
 import { provideRouter, UrlSerializer, withInMemoryScrolling } from "@angular/router"
 import { provideClientHydration } from "@angular/platform-browser"
 import { provideHttpClient, withFetch, withInterceptors } from "@angular/common/http"
+import { IMAGE_LOADER } from "@angular/common"
 
 import { httpInterceptor } from "./core/interceptor/http.interceptor"
 
 import { TrailingSlashSerializer } from "./core/providers/trailing-slash-serializer"
 import { GlobalErrorHandler } from "./core/errors/global-error-handler"
+import { cloudinaryLoader } from "./core/providers/cloudinary-loader"
 
 import { A11yService } from "./core/services/a11y.service"
 
@@ -25,6 +27,8 @@ export const appConfig: ApplicationConfig = {
 		{ provide: UrlSerializer, useClass: TrailingSlashSerializer },
 
 		{ provide: ErrorHandler, useClass: GlobalErrorHandler },
+
+		{ provide: IMAGE_LOADER, useValue: cloudinaryLoader },
 
 		provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: "enabled" })),
 

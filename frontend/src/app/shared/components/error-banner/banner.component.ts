@@ -1,15 +1,15 @@
 import { Component, ChangeDetectionStrategy, Input, computed } from "@angular/core"
 import { RouterLink } from "@angular/router"
+import { NgOptimizedImage } from "@angular/common"
 
 import { SvgIconComponent } from "../icon/icon.component"
-import { ImageContainerComponent } from "../general/image-container.component"
 
 type ErrorBannerType = "general" | "search"
 
 @Component({
 	selector: "app-error-banner",
 	standalone: true,
-	imports: [ImageContainerComponent, RouterLink, SvgIconComponent],
+	imports: [NgOptimizedImage, RouterLink, SvgIconComponent],
 	templateUrl: "./banner.html",
 	styleUrl: "./banner.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,

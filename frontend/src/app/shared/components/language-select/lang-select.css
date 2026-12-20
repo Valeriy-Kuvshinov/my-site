@@ -26,7 +26,6 @@
 		z-index: 5;
 		background: var(--scdclr9);
 		border: 1px solid var(--scdclr4);
-		overflow: hidden;
 
 		.option a {
 			padding: 0.5rem;

@@ -1,11 +1,11 @@
 import { Component, ChangeDetectionStrategy, inject, signal } from "@angular/core"
+import { NgOptimizedImage } from "@angular/common"
 
 import { LocalizedString, SupportedLanguage } from "@/shared/interfaces/locale"
 
 import { SystemStore } from "@/core/stores/system.store"
 
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
-import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 
 export interface Review {
 	id: string
@@ -81,7 +81,7 @@ export const CLIENT_REVIEWS: Review[] = [
 @Component({
 	selector: "app-reviews",
 	standalone: true,
-	imports: [SvgIconComponent, ImageContainerComponent],
+	imports: [SvgIconComponent, NgOptimizedImage],
 	templateUrl: "./reviews.html",
 	styleUrl: "./reviews.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,

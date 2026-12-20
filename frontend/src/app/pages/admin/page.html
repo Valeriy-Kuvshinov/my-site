@@ -39,13 +39,15 @@
 			<!--  -->
 			@let imgRatio = getPortfolioImageRatio(media, mobileView);
 
-			<li class="project grid items-center">
-				<div class="wrapper relative">
+			<li class="project grid items-center overflow-hidden">
+				<div
+					class="wrapper relative"
+					[style.aspect-ratio]="imgRatio">
 					@if (media) {
-					<app-image-container
-						[src]="imgSrc"
+					<img
+						[ngSrc]="imgSrc"
 						[alt]="media.alt"
-						[style.aspect-ratio]="imgRatio" />
+						fill />
 					}
 					<h2 class="absolute text-family-bold">{{ item.title }}</h2>
 				</div>

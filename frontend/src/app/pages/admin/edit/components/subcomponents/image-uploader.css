@@ -5,7 +5,6 @@
 		fill: var(--scdclr3);
 		border: 2px dashed var(--scdclr5);
 		border-radius: 0.75rem;
-		overflow: hidden;
 
 		span {
 			background: var(--scdclr1);
@@ -23,17 +22,16 @@
 			}
 		}
 
-		&.drag-over app-image-container {
+		&.drag-over img {
 			opacity: 0.25;
 		}
 	}
 
-	app-image-container {
+	img {
 		inline-size: 100%;
 		block-size: 15rem;
 		background-color: var(--scdclr8);
 		border-radius: 0.5rem;
-		overflow: hidden;
 	}
 }
 

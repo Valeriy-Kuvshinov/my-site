@@ -13,7 +13,7 @@
 		padding: 1rem 1rem;
 		background: var(--scdclr8);
 
-		a app-image-container {
+		a img {
 			width: 54px;
 			height: 40px;
 		}

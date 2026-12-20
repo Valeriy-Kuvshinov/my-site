@@ -8,7 +8,7 @@ import {
 	PLATFORM_ID,
 	signal,
 } from "@angular/core"
-import { isPlatformBrowser } from "@angular/common"
+import { isPlatformBrowser, NgOptimizedImage } from "@angular/common"
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from "@angular/router"
 import { filter, map } from "rxjs"
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop"
@@ -17,7 +17,6 @@ import { SystemStore } from "@/core/stores/system.store"
 
 import { AuthService } from "@/core/services/auth/auth.service"
 
-import { ImageContainerComponent } from "../general/image-container.component"
 import { SvgIconComponent } from "../icon/icon.component"
 import { LanguageSelectComponent } from "../language-select/lang-select-component"
 
@@ -29,7 +28,7 @@ const EDIT_PAGE_PATH = "/admin/edit"
 	selector: "header[app-header]",
 	standalone: true,
 	imports: [
-		ImageContainerComponent,
+		NgOptimizedImage,
 		SvgIconComponent,
 		RouterLink,
 		RouterLinkActive,

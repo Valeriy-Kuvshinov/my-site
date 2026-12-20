@@ -21,7 +21,6 @@
 			background: var(--scdclr8);
 			border: 1px solid var(--scdclr5);
 			border-radius: 1rem;
-			overflow: hidden;
 			margin-bottom: 2rem;
 
 			.content {
@@ -37,9 +36,8 @@
 						font-size: 0.75rem;
 					}
 
-					app-image-container {
+					img {
 						border-radius: 1rem;
-						overflow: hidden;
 						aspect-ratio: 1;
 					}
 				}

@@ -1,5 +1,5 @@
 <div
-	class="viewport relative layout-row w-full"
+	class="viewport relative layout-row w-full overflow-hidden"
 	aria-roledescription="carousel">
 	<ul
 		class="track flex flex-row fast-trans relative"
@@ -36,16 +36,26 @@
 						[height]="size" />
 				</button>
 
-				<app-image-container
-					[src]="imgSrc"
-					[alt]="media.alt"
+				<button
+					type="button"
+					class="zoomable flex relative w-full overflow-hidden cursor-pointer"
 					[style.aspect-ratio]="imgRatio"
-					class="cursor-pointer"
-					role="button"
-					zoomable
 					[tabIndex]="isActive ? 0 : -1"
 					[attr.aria-label]="getImageAriaLabel(slide)"
-					(clicked)="openImage(imgSrc)" />
+					(click)="openImage(imgSrc)">
+					<img
+						[ngSrc]="imgSrc"
+						[alt]="media.alt"
+						fill
+						sizes="(min-width: 901px) 75vw, 100vw"
+						placeholder />
+					<app-svg-icon
+						icon="zoom"
+						width="24"
+						height="24"
+						aria-hidden="true"
+						class="absolute" />
+				</button>
 
 				<button
 					class="flex full-center fast-trans absolute z-1"

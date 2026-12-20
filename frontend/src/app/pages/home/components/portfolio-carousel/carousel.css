@@ -1,12 +1,11 @@
 :host {
 	.viewport {
-		overflow: hidden;
 		max-width: 100rem;
 
 		.track .slide {
 			flex: 0 0 100%;
 
-			.visual button {
+			.visual button:not(.zoomable) {
 				padding: 0.5rem;
 				top: 50%;
 				background: var(--scdclr1);

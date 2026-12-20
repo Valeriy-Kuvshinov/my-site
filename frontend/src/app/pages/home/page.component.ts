@@ -1,12 +1,12 @@
 import { Component, DOCUMENT, inject, LOCALE_ID, OnInit } from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
 import { RouterLink } from "@angular/router"
+import { NgOptimizedImage } from "@angular/common"
 
 import { IconName } from "@/shared/components/icon/icon.map"
 import { localizeUrl } from "@/shared/utilities/locale.utils"
 
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
-import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 import { TechCarouselComponent } from "./components/tech-carousel/carousel.component"
 import { PortfolioCarouselComponent } from "./components/portfolio-carousel/carousel.component"
 import { ExtensionComponent } from "./components/extension/extension.component"
@@ -72,7 +72,7 @@ const PAGE_DESC = $localize`:@@home.meta.desc:Kuvshinov Software: custom website
 	standalone: true,
 	imports: [
 		SvgIconComponent,
-		ImageContainerComponent,
+		NgOptimizedImage,
 		RouterLink,
 		TechCarouselComponent,
 		PortfolioCarouselComponent,

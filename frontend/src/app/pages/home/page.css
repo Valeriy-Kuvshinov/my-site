@@ -97,11 +97,10 @@
 				}
 			}
 
-			app-image-container {
+			img {
 				border-radius: 0.75rem;
 				box-shadow: 0 4px 20px rgba(92, 92, 92, 0.5);
 				aspect-ratio: 16 / 9;
-				overflow: hidden;
 			}
 		}
 	}
@@ -139,7 +138,7 @@
 				}
 			}
 
-			app-image-container {
+			img {
 				order: 2;
 				width: 100%;
 			}
@@ -191,7 +190,7 @@
 			flex-direction: row;
 
 			.text-block,
-			app-image-container {
+			img {
 				flex: 1;
 			}
 

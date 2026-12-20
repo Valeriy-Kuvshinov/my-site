@@ -1,6 +1,5 @@
 import { Component, OnInit, signal } from "@angular/core"
-
-import { ImageContainerComponent } from "../general/image-container.component"
+import { NgOptimizedImage } from "@angular/common"
 
 const LOADING_PHRASES = [
 	$localize`:@@loading.phrase1:Getting back to you...`,
@@ -13,7 +12,7 @@ const LOADING_PHRASES = [
 @Component({
 	selector: "app-loading",
 	standalone: true,
-	imports: [ImageContainerComponent],
+	imports: [NgOptimizedImage],
 	template: `
 		<span
 			class="text-center"
@@ -21,13 +20,12 @@ const LOADING_PHRASES = [
 			{{ currentPhrase() }}
 		</span>
 
-		<app-image-container
-			[src]="LOADING_IMG_SRC"
+		<img
+			[ngSrc]="LOADING_IMG_SRC"
 			alt=""
-			[width]="192"
-			[height]="192"
-			[priority]="true"
-			[disableFade]="true" />
+			width="192"
+			height="192"
+			priority />
 	`,
 	styleUrl: "./loading.css",
 	host: {

@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, signal } from "@angular/core"
 import { FormControl } from "@angular/forms"
+import { NgOptimizedImage } from "@angular/common"
 
 import { ImageVariant } from "@/shared/interfaces/portfolio"
 import { FileRules, validateFile } from "@/shared/utilities/file.utils"
@@ -10,7 +11,6 @@ import { SystemStore } from "@/core/stores/system.store"
 import { PortfolioService } from "@/core/services/api/portfolio/portfolio.service"
 
 import { FileDropDirective } from "@/shared/directives/file-drop.directive"
-import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 
 const IMAGE_RULES: FileRules = {
@@ -24,11 +24,11 @@ const ACCEPT_MIME = IMAGE_RULES.allowedTypes.join(", ")
 @Component({
 	selector: "app-image-uploader",
 	standalone: true,
-	imports: [FileDropDirective, ImageContainerComponent, SvgIconComponent],
+	imports: [FileDropDirective, NgOptimizedImage, SvgIconComponent],
 	template: `
 		<label
 			[for]="inputId()"
-			class="flex flex-col full-center w-full cursor-pointer fast-trans"
+			class="flex flex-col full-center w-full cursor-pointer overflow-hidden fast-trans"
 			[appFileDropDisabled]="isUploading()"
 			(appFileDrop)="upload($event)">
 			<span class="text-family-bold text-center w-full fast-trans">{{ statusLabel() }}</span>
@@ -36,12 +36,11 @@ const ACCEPT_MIME = IMAGE_RULES.allowedTypes.join(", ")
 			@if (control().value) {
 				@let size = previewSize();
 
-				<app-image-container
-					[src]="control().value"
+				<img
+					[ngSrc]="control().value"
 					[alt]="label() + ' preview'"
 					[width]="size.width"
-					[height]="size.height"
-					objectFit="contain" />
+					[height]="size.height" />
 			}
 			<!--  -->
 			@else {

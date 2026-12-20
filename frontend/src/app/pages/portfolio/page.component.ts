@@ -10,6 +10,7 @@ import {
 } from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
 import { RouterLink } from "@angular/router"
+import { NgOptimizedImage } from "@angular/common"
 
 import { PortfolioItem } from "@/shared/interfaces/portfolio"
 import { getPortfolioImageRatio, getPortfolioImageSrc } from "@/shared/utilities/portfolio.utils"
@@ -19,7 +20,6 @@ import { SystemStore } from "@/core/stores/system.store"
 
 import { PortfolioService } from "@/core/services/api/portfolio/portfolio.service"
 
-import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
 import { ErrorBannerComponent } from "@/shared/components/error-banner/banner.component"
@@ -36,7 +36,7 @@ const PAGE_DESC = $localize`:@@portfolio.meta.desc:Browse through the projects, 
 	selector: "main[app-portfolio-page]",
 	standalone: true,
 	imports: [
-		ImageContainerComponent,
+		NgOptimizedImage,
 		SvgIconComponent,
 		RouterLink,
 		LoadingComponent,

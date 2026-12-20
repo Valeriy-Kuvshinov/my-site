@@ -1,14 +1,14 @@
 <a
 	routerLink="/about/"
-	class="about-link flex flex-row full-center gap-2">
-	<app-image-container
-		src="/images/about.avif"
+	class="about-link flex flex-row full-center gap-2 overflow-hidden">
+	<img
+		ngSrc="/images/about.avif"
 		i18n-alt="@@home.hero.img_alt"
 		alt="Valeriy Kuvshinov sitting in a conference"
-		[width]="240"
-		[height]="240"
-		[priority]="true"
-		class="fast-trans z-1" />
+		width="240"
+		height="240"
+		priority
+		class="z-1 w-full" />
 </a>
 
 <div class="w-full layout-row">
@@ -55,7 +55,7 @@
 				class="flex flex-row full-center gap-2">
 				<span>WhatsApp</span>
 				<app-svg-icon
-					icon="whatsapp"
+					icon="whatsappCTA"
 					width="24"
 					height="24" />
 			</a>

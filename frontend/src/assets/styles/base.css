@@ -60,7 +60,7 @@ html {
 	}
 
 	&.hide-media {
-		app-image-container {
+		img {
 			background: var(--scdclr2) !important;
 		}
 
@@ -257,14 +257,13 @@ html {
 			transition: all 0.3s ease-in-out;
 		}
 
-		app-image-container,
-		picture,
-		video {
-			background: var(--scdclr2);
-
-			&.ready {
-				background: none;
-			}
+		.zoomable > app-svg-icon {
+			inset-block-end: 0.5rem;
+			inset-inline-end: 0.5rem;
+			padding: 0.25rem;
+			background: color-mix(in srgb, var(--scdclr9) 80%, transparent);
+			fill: var(--scdclr1);
+			border-radius: 0.25rem;
 		}
 	}
 }

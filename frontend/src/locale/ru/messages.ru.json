@@ -387,6 +387,7 @@
 		"nav.mobile.open.aria": "Открыть меню навигации",
 		"nav.desktop.aria": "Главная",
 		"image_modal.dialog.aria": "модальное окно выбранного изображения",
+		"image_modal.scroll.aria": "Изображение, прокрутите вбок, чтобы увидеть его целиком",
 		"image_modal.close.aria": "Закрыть модальное окно изображения",
 		"lang_select.label": " Выбрать язык\n",
 		"loading.phrase1": "Возвращаемся к вам...",

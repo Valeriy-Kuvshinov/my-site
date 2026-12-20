@@ -13,10 +13,9 @@
 		column-gap: 2rem;
 
 		.project {
+			margin-bottom: 2rem;
 			border: 1px solid var(--scdclr6);
 			border-radius: 0.75rem;
-			overflow: hidden;
-			margin-bottom: 2rem;
 
 			.content {
 				padding: 1rem;
@@ -76,7 +75,7 @@
 			&:focus-visible {
 				transform: translateY(-0.5rem);
 
-				app-image-container {
+				.zoomable img {
 					scale: 1.05;
 				}
 			}
@@ -110,7 +109,7 @@
 		}
 
 		.portfolio {
-			padding: 1rem;
+			padding: 1rem 0;
 
 			.counter {
 				margin-block-end: 1rem;

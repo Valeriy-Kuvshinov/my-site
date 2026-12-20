@@ -1,7 +1,7 @@
 import { Meta } from "@angular/platform-browser"
 import { Component, computed, effect, inject, PLATFORM_ID, untracked } from "@angular/core"
 import { RouterLink } from "@angular/router"
-import { isPlatformBrowser } from "@angular/common"
+import { isPlatformBrowser, NgOptimizedImage } from "@angular/common"
 
 import { PortfolioItem } from "@/shared/interfaces/portfolio"
 
@@ -13,7 +13,6 @@ import { PortfolioService } from "@/core/services/api/portfolio/portfolio.servic
 
 import { ConfirmationModalComponent } from "@/shared/components/confirmation-modal/modal.component"
 import { ErrorBannerComponent } from "@/shared/components/error-banner/banner.component"
-import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
 import {
 	PortfolioFiltersComponent,
@@ -26,7 +25,7 @@ import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 	standalone: true,
 	imports: [
 		RouterLink,
-		ImageContainerComponent,
+		NgOptimizedImage,
 		LoadingComponent,
 		ErrorBannerComponent,
 		ConfirmationModalComponent,

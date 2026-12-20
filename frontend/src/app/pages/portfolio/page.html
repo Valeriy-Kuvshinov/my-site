@@ -49,17 +49,26 @@
 			<!--  -->
 			@let imgRatio = getPortfolioImageRatio(media, mobileView);
 
-			<li class="project flex flex-col h-fit fast-trans">
-				<app-image-container
-					[src]="imgSrc"
-					[alt]="media.alt"
+			<li class="project flex flex-col h-fit fast-trans overflow-hidden">
+				<button
+					type="button"
+					class="zoomable flex relative w-full overflow-hidden cursor-pointer"
 					[style.aspect-ratio]="imgRatio"
-					class="cursor-pointer fast-trans"
-					role="button"
-					zoomable
-					tabIndex="0"
 					[attr.aria-label]="getImageAriaLabel(item)"
-					(clicked)="openImage(imgSrc)" />
+					(click)="openImage(imgSrc)">
+					<img
+						[ngSrc]="imgSrc"
+						[alt]="media.alt"
+						fill
+						sizes="(min-width: 901px) 50vw, 100vw"
+						placeholder />
+					<app-svg-icon
+						icon="zoom"
+						width="24"
+						height="24"
+						aria-hidden="true"
+						class="absolute" />
+				</button>
 
 				<div class="content flex flex-col justify-between h-full gap-6">
 					<div class="text flex flex-col gap-4">

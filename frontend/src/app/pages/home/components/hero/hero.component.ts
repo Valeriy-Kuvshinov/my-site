@@ -1,17 +1,17 @@
 import { Component, computed, inject } from "@angular/core"
 import { RouterLink } from "@angular/router"
+import { NgOptimizedImage } from "@angular/common"
 
 import { WHATSAPP } from "@/shared/constants/socials"
 
 import { SystemStore } from "@/core/stores/system.store"
 
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
-import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 
 @Component({
 	selector: "app-hero",
 	standalone: true,
-	imports: [RouterLink, ImageContainerComponent, SvgIconComponent],
+	imports: [RouterLink, NgOptimizedImage, SvgIconComponent],
 	templateUrl: "./hero.html",
 	styleUrl: "./hero.css",
 	host: {

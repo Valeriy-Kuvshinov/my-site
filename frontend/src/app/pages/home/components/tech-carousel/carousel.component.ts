@@ -14,7 +14,7 @@ import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 	styleUrl: "./carousel.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
-		class: "flex flex-col w-full",
+		class: "flex flex-col w-full overflow-hidden",
 		role: "region",
 		"[attr.aria-label]": "ariaLabel",
 	},

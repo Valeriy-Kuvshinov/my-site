@@ -78,9 +78,8 @@
 
 	.about-link {
 		border-radius: 100%;
-		overflow: hidden;
 
-		app-image-container {
+		img {
 			aspect-ratio: 1;
 		}
 

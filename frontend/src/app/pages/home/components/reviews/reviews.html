@@ -26,7 +26,7 @@
 	<!--  -->
 	@let reviewText = getReviewText(review);
 
-	<li class="flex flex-col h-fit gap-6 fast-trans">
+	<li class="flex flex-col h-fit gap-6 fast-trans overflow-hidden">
 		<div class="content flex flex-col gap-4">
 			<div class="review-header grid w-full gap-4">
 				<div class="flex flex-col justify-center gap-2">
@@ -39,11 +39,11 @@
 					</div>
 				</div>
 
-				<app-image-container
-					[src]="review.logoSrc"
+				<img
+					[ngSrc]="review.logoSrc"
 					[alt]="review.clientName + ' logo'"
-					[width]="64"
-					[height]="64" />
+					width="64"
+					height="64" />
 			</div>
 
 			<blockquote

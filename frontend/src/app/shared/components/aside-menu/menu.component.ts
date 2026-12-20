@@ -9,6 +9,7 @@ import {
 	HostListener,
 } from "@angular/core"
 import { Router, RouterLink, RouterLinkActive } from "@angular/router"
+import { NgOptimizedImage } from "@angular/common"
 
 import { SystemStore } from "@/core/stores/system.store"
 
@@ -18,7 +19,6 @@ import { ClickOutsideDirective } from "@/shared/directives/click-outside.directi
 import { FocusTrapDirective } from "@/shared/directives/focus-trap.directive"
 
 import { SvgIconComponent } from "../icon/icon.component"
-import { ImageContainerComponent } from "../general/image-container.component"
 import { LanguageSelectComponent } from "../language-select/lang-select-component"
 
 const MODAL_ID = "aside-menu"
@@ -32,7 +32,7 @@ const MODAL_ID = "aside-menu"
 		SvgIconComponent,
 		ClickOutsideDirective,
 		FocusTrapDirective,
-		ImageContainerComponent,
+		NgOptimizedImage,
 		LanguageSelectComponent,
 	],
 	templateUrl: "./menu.html",

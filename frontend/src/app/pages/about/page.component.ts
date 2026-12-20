@@ -1,12 +1,12 @@
 import { Component, computed, DOCUMENT, inject, LOCALE_ID, OnInit } from "@angular/core"
 import { Title, Meta } from "@angular/platform-browser"
 import { RouterLink } from "@angular/router"
+import { NgOptimizedImage } from "@angular/common"
 
 import { localizeUrl } from "@/shared/utilities/locale.utils"
 
 import { SystemStore } from "@/core/stores/system.store"
 
-import { ImageContainerComponent } from "@/shared/components/general/image-container.component"
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { TimelineComponent } from "./components/timeline.component"
 
@@ -17,7 +17,7 @@ const PAGE_DESC = $localize`:@@about.meta.desc:Find out more about the man behin
 @Component({
 	selector: "main[app-about-page]",
 	standalone: true,
-	imports: [RouterLink, ImageContainerComponent, TimelineComponent, SvgIconComponent],
+	imports: [RouterLink, NgOptimizedImage, TimelineComponent, SvgIconComponent],
 	templateUrl: "./page.html",
 	styleUrl: "./page.css",
 	host: {

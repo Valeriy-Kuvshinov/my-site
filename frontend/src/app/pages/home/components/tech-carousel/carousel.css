@@ -17,7 +17,6 @@
 		var(--scdclr9)
 	);
 	mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-	overflow: hidden;
 
 	.track {
 		width: max-content;
