@@ -92,6 +92,43 @@
 	transition: all 1s ease-in-out;
 }
 
+/* ============================== BUTTON STUFF ============================== */
+.btn-primary,
+.btn-secondary {
+	padding: 0.75rem 1rem;
+	border: 1px solid transparent;
+	border-radius: 0.75rem;
+	outline: none;
+}
+
+.btn-primary {
+	background: var(--mnrclr2);
+	color: var(--scdclr9);
+	fill: var(--scdclr9);
+
+	&:hover,
+	&:focus-visible {
+		background: var(--prmclr3);
+		color: var(--mnrclr2);
+		fill: var(--mnrclr2);
+		border-color: var(--mnrclr2);
+	}
+}
+
+.btn-secondary {
+	background: var(--prmclr3);
+	color: var(--scdclr2);
+	fill: var(--scdclr2);
+	border-color: var(--scdclr2);
+
+	&:hover,
+	&:focus-visible {
+		background: var(--scdclr2);
+		color: var(--scdclr9);
+		fill: var(--scdclr9);
+	}
+}
+
 /* ============================== OTHER STUFF ============================== */
 .modal-wrapper {
 	padding: 0;

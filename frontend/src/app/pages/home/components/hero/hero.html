@@ -40,7 +40,7 @@
 		<div class="cta grid items-center">
 			<a
 				routerLink="/contact/"
-				class="flex flex-row full-center gap-2">
+				class="btn-primary flex flex-row full-center gap-2">
 				<span i18n="@@home.hero.btn_contact">Contact Me</span>
 				<app-svg-icon
 					icon="mail"
@@ -52,7 +52,7 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				[attr.aria-label]="WHATSAPP.ariaLabel"
-				class="flex flex-row full-center gap-2">
+				class="btn-secondary flex flex-row full-center gap-2">
 				<span>WhatsApp</span>
 				<app-svg-icon
 					icon="whatsappCTA"
@@ -62,7 +62,7 @@
 			<a
 				[href]="resumeUrl()"
 				[download]="resumeName()"
-				class="flex flex-row full-center gap-2"
+				class="btn-secondary flex flex-row full-center gap-2"
 				i18n-aria-label="@@home.hero.btn_resume.aria"
 				aria-label="Download Valeriy Kuvshinov's resume as a PDF">
 				<span i18n="@@home.hero.btn_resume.text">Resume</span>

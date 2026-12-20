@@ -9,7 +9,7 @@
 	outline: none;
 
 	a {
-		color: var(--mnrclr4);
+		color: var(--mnrclr2);
 	}
 
 	.actions {
@@ -35,30 +35,6 @@
 			align-items: self-start;
 			font-size: 0.8rem;
 		}
-
-		.actions button {
-			&:first-child {
-				background: var(--prmclr2);
-				color: var(--scdclr8);
-
-				&:hover,
-				&:focus-visible {
-					background: var(--scdclr8);
-					color: var(--prmclr2);
-				}
-			}
-
-			&:last-child {
-				background: var(--scdclr8);
-				color: var(--prmclr2);
-
-				&:hover,
-				&:focus-visible {
-					background: var(--prmclr2);
-					color: var(--scdclr8);
-				}
-			}
-		}
 	}
 
 	@media (min-width: 901px) {
@@ -71,28 +47,6 @@
 
 		.actions button {
 			font-size: 1.1rem;
-
-			&:first-child {
-				background: var(--scdclr8);
-				color: var(--prmclr2);
-
-				&:hover,
-				&:focus-visible {
-					background: var(--prmclr2);
-					color: var(--scdclr8);
-				}
-			}
-
-			&:last-child {
-				background: var(--prmclr2);
-				color: var(--scdclr8);
-
-				&:hover,
-				&:focus-visible {
-					background: var(--scdclr8);
-					color: var(--prmclr2);
-				}
-			}
 		}
 	}
 }

@@ -56,20 +56,6 @@
 
 		a {
 			margin-block-start: 1rem;
-			padding: 0.75rem 1rem;
-			border-radius: 0.75rem;
-			background: var(--prmclr3);
-			color: var(--scdclr2);
-			fill: var(--scdclr2);
-			border: 1px solid var(--scdclr2);
-
-			&:hover,
-			&:focus-visible {
-				background: var(--scdclr2);
-				color: var(--scdclr9);
-				fill: var(--scdclr9);
-				border-color: transparent;
-			}
 		}
 	}
 
@@ -83,25 +69,10 @@
 			var(--prmclr1)
 		);
 
-		.zig-zag-row {
-			a {
-				padding: 0.75rem 1.25rem;
-				border-radius: 0.75rem;
-				background: var(--scdclr2);
-				color: var(--scdclr9);
-
-				&:hover,
-				&:focus-visible {
-					background: var(--scdclr7);
-					color: var(--scdclr1);
-				}
-			}
-
-			img {
-				border-radius: 0.75rem;
-				box-shadow: 0 4px 20px rgba(92, 92, 92, 0.5);
-				aspect-ratio: 16 / 9;
-			}
+		.zig-zag-row img {
+			border-radius: 0.75rem;
+			box-shadow: 0 4px 20px rgba(92, 92, 92, 0.5);
+			aspect-ratio: 16 / 9;
 		}
 	}
 

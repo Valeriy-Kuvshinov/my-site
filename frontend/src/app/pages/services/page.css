@@ -54,7 +54,7 @@
 			}
 
 			&:last-child app-svg-icon {
-				fill: var(--mnrclr8);
+				fill: var(--mnrclr5);
 			}
 
 			app-svg-icon:dir(ltr) {
@@ -90,20 +90,7 @@
 		background: linear-gradient(180deg, var(--scdclr9), var(--prmclr3));
 
 		.content a {
-			padding: 0.75rem 1rem;
-			background: var(--scdclr2);
-			color: var(--scdclr9);
-			fill: var(--scdclr9);
-			border-radius: 0.75rem;
 			align-self: center;
-			outline: none;
-
-			&:hover,
-			&:focus-visible {
-				background: var(--scdclr7);
-				color: var(--scdclr1);
-				fill: var(--scdclr1);
-			}
 		}
 	}
 

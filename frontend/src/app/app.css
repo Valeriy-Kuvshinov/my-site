@@ -30,8 +30,8 @@
 	&:hover,
 	&:focus-visible {
 		background: var(--prmclr3);
-		fill: var(--mnrclr4);
-		border-color: var(--mnrclr4);
+		fill: var(--mnrclr2);
+		border-color: var(--mnrclr2);
 		transform: rotate(-92deg) scale(1.2);
 	}
 }

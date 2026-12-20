@@ -29,51 +29,6 @@
 		p {
 			color: var(--scdclr2);
 		}
-
-		.cta a {
-			padding: 0.75rem 1rem;
-			border-radius: 0.75rem;
-
-			&:nth-of-type(1) {
-				background: var(--mnrclr8);
-				fill: var(--prmclr2);
-
-				&:hover,
-				&:focus-visible {
-					background: var(--mnrclr2);
-					color: var(--scdclr8);
-					fill: var(--scdclr8);
-					scale: 1.05;
-				}
-			}
-
-			&:nth-of-type(2) {
-				background: var(--mnrclr1);
-				color: var(--scdclr9);
-				fill: var(--scdclr9);
-
-				&:hover,
-				&:focus-visible {
-					background: var(--mnrclr9);
-					color: var(--prmclr2);
-					fill: var(--prmclr2);
-				}
-			}
-
-			&:nth-of-type(3) {
-				background: rgb(from var(--scdclr6) r g b / 0.2);
-				border: 1px solid var(--scdclr2);
-				color: var(--scdclr1);
-				fill: var(--scdclr1);
-
-				&:hover,
-				&:focus-visible {
-					background: var(--scdclr1);
-					color: var(--scdclr9);
-					fill: var(--scdclr9);
-				}
-			}
-		}
 	}
 
 	.about-link {

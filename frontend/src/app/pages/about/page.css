@@ -12,22 +12,6 @@
 		.content {
 			.text {
 				max-width: 60rem;
-
-				a {
-					padding: 0.75rem 2rem;
-					background: rgb(from var(--scdclr6) r g b / 0.2);
-					border: 1px solid var(--scdclr2);
-					color: var(--scdclr1);
-					fill: var(--scdclr1);
-					border-radius: 0.75rem;
-
-					&:hover,
-					&:focus-visible {
-						background: var(--scdclr1);
-						color: var(--scdclr9);
-						fill: var(--scdclr9);
-					}
-				}
 			}
 
 			img {
@@ -119,27 +103,11 @@
 			}
 		}
 
-		a {
-			padding: 0.75rem 1.5rem;
-			background: var(--scdclr2);
-			color: var(--scdclr9);
-			fill: var(--scdclr9);
-			border-radius: 0.75rem;
-			outline: none;
+		a app-svg-icon {
+			transform: rotate(-30deg);
 
-			app-svg-icon {
-				transform: rotate(-30deg);
-
-				&:dir(rtl) {
-					transform: rotate(210deg);
-				}
-			}
-
-			&:hover,
-			&:focus-visible {
-				background: var(--scdclr7);
-				color: var(--scdclr1);
-				fill: var(--scdclr1);
+			&:dir(rtl) {
+				transform: rotate(210deg);
 			}
 		}
 	}

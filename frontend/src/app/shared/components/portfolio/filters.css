@@ -29,7 +29,7 @@
 			.filter-btn {
 				padding: 0.25rem 0.75rem;
 				background: var(--scdclr8);
-				color: var(--mnrclr1);
+				color: var(--scdclr2);
 				border: 1px solid var(--scdclr5);
 				border-radius: 2rem;
 				font-size: 0.75rem;
@@ -42,9 +42,9 @@
 				}
 
 				&.active {
-					background: var(--scdclr8);
-					border-color: var(--scdclr7);
-					color: var(--mnrclr5);
+					background: var(--mnrclr2);
+					color: var(--scdclr9);
+					border-color: transparent;
 				}
 			}
 

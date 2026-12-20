@@ -28,7 +28,7 @@
 			}
 
 			a {
-				color: var(--mnrclr4);
+				color: var(--mnrclr2);
 			}
 
 			&:hover {
@@ -47,9 +47,6 @@
 
 		button {
 			padding: 0.5rem 0.75rem;
-			background: var(--scdclr8);
-			color: var(--scdclr3);
-			fill: var(--scdclr3);
 			border-radius: 0.5rem;
 			font-size: 1.5rem;
 
@@ -69,10 +66,6 @@
 
 			&:hover,
 			&:focus-visible {
-				background: var(--mnrclr5);
-				color: var(--scdclr9);
-				fill: var(--scdclr9);
-
 				app-svg-icon {
 					opacity: 0;
 					filter: blur(4px);

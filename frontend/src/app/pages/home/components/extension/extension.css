@@ -18,24 +18,6 @@
 				max-width: 75rem;
 				margin-block-end: 0.5rem;
 			}
-
-			.links a {
-				padding: 0.5rem 1rem;
-				background: var(--prmclr3);
-				color: var(--scdclr2);
-				fill: var(--scdclr2);
-				border: 1px solid var(--scdclr2);
-				border-radius: 0.75rem;
-				outline: none;
-
-				&:hover,
-				&:focus-visible {
-					background: var(--scdclr2);
-					color: var(--scdclr9);
-					fill: var(--scdclr9);
-					border-color: transparent;
-				}
-			}
 		}
 
 		figure {

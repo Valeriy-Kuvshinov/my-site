@@ -48,7 +48,7 @@
 					color: var(--scdclr2);
 					font-size: 1.1rem;
 					text-align: start;
-					border-inline-start: 3px solid var(--mnrclr2);
+					border-inline-start: 3px solid var(--mnrclr5);
 				}
 			}
 
@@ -58,13 +58,13 @@
 
 				button {
 					padding: 0.25rem 0.75rem;
-					color: var(--mnrclr2);
-					fill: var(--mnrclr2);
+					color: var(--scdclr2);
+					fill: var(--scdclr2);
 
 					&:hover,
 					&:focus-visible {
-						color: var(--mnrclr4);
-						fill: var(--mnrclr4);
+						color: var(--mnrclr2);
+						fill: var(--mnrclr2);
 					}
 				}
 			}
