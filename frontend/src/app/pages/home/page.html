@@ -4,13 +4,21 @@
 	<section class="highlights w-full">
 		<ul class="grid layout-row gap-8">
 			@for (item of highlights; track item.label) {
-			<li class="flex flex-col items-center gap-2">
+			<li
+				appReveal
+				class="flex flex-col items-center gap-2">
 				<app-svg-icon
 					[icon]="item.icon"
 					width="48"
 					height="48" />
 
-				<span class="text-family-bold">{{ item.value }}</span>
+				<span class="text-family-bold">
+					<span
+						aria-hidden="true"
+						[appCountUp]="item.value">
+					</span>
+					<span class="sr-only">{{ item.value }}</span>
+				</span>
 				<span class="text-center">{{ item.label }}</span>
 			</li>
 			}
@@ -28,7 +36,9 @@
 
 		<ul class="grid layout-row gap-8">
 			@for (specialty of specialties; track specialty.title) {
-			<li class="flex flex-col gap-2 fast-trans">
+			<li
+				appReveal
+				class="flex flex-col gap-2 fast-trans">
 				<h3 class="text-center">{{ specialty.title }}</h3>
 
 				<p>{{ specialty.description }}</p>
@@ -44,7 +54,7 @@
 			Selected Work
 		</h2>
 
-		<app-portfolio-carousel />
+		<app-portfolio-carousel appReveal />
 
 		<a
 			routerLink="/portfolio"
@@ -69,7 +79,9 @@
 		</h2>
 
 		<ul class="layout-row flex flex-col gap-12 w-full">
-			<li class="flex zig-zag-row w-full items-center gap-8">
+			<li
+				appReveal
+				class="flex zig-zag-row w-full items-center gap-8">
 				<div class="text-block flex flex-col gap-4 w-full">
 					<h3
 						i18n="@@home.a11y.legal.title"
@@ -107,7 +119,9 @@
 					height="600" />
 			</li>
 
-			<li class="flex zig-zag-row w-full items-center gap-8">
+			<li
+				appReveal
+				class="flex zig-zag-row w-full items-center gap-8">
 				<div class="text-block flex flex-col gap-4 w-full">
 					<h3
 						i18n="@@home.a11y.support.title"

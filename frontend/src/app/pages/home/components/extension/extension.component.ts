@@ -3,12 +3,14 @@ import { NgOptimizedImage } from "@angular/common"
 
 import { SystemStore } from "@/core/stores/system.store"
 
+import { RevealDirective } from "@/shared/directives/reveal.directive"
+
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 
 @Component({
 	selector: "app-extension",
 	standalone: true,
-	imports: [NgOptimizedImage, SvgIconComponent],
+	imports: [NgOptimizedImage, SvgIconComponent, RevealDirective],
 	templateUrl: "./extension.html",
 	styleUrl: "./extension.css",
 	host: {

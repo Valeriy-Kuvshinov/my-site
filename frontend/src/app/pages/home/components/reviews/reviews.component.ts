@@ -5,6 +5,8 @@ import { LocalizedString, SupportedLanguage } from "@/shared/interfaces/locale"
 
 import { SystemStore } from "@/core/stores/system.store"
 
+import { RevealDirective } from "@/shared/directives/reveal.directive"
+
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 
 export interface Review {
@@ -81,7 +83,7 @@ export const CLIENT_REVIEWS: Review[] = [
 @Component({
 	selector: "app-reviews",
 	standalone: true,
-	imports: [SvgIconComponent, NgOptimizedImage],
+	imports: [SvgIconComponent, NgOptimizedImage, RevealDirective],
 	templateUrl: "./reviews.html",
 	styleUrl: "./reviews.css",
 	changeDetection: ChangeDetectionStrategy.OnPush,

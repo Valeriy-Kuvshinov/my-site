@@ -5,6 +5,8 @@ import { RouterLink } from "@angular/router"
 import { IconName } from "@/shared/components/icon/icon.map"
 import { localizeUrl } from "@/shared/utilities/locale.utils"
 
+import { RevealDirective } from "@/shared/directives/reveal.directive"
+
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 
 interface ServiceSkill {
@@ -91,7 +93,7 @@ const PAGE_DESC = $localize`:@@services.meta.desc:Browse my transparent services
 @Component({
 	selector: "main[app-services-page]",
 	standalone: true,
-	imports: [SvgIconComponent, RouterLink],
+	imports: [SvgIconComponent, RouterLink, RevealDirective],
 	templateUrl: "./page.html",
 	styleUrl: "./page.css",
 	host: {

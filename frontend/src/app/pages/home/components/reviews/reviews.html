@@ -17,7 +17,9 @@
 	</div>
 </div>
 
-<ul class="layout-row w-full">
+<ul
+	appReveal
+	class="layout-row w-full">
 	@for (review of reviews; track review.id) {
 	<!--  -->
 	@let isOriginal = isShowingOriginal(review.id);

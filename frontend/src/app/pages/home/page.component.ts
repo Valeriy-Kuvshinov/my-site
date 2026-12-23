@@ -6,6 +6,9 @@ import { NgOptimizedImage } from "@angular/common"
 import { IconName } from "@/shared/components/icon/icon.map"
 import { localizeUrl } from "@/shared/utilities/locale.utils"
 
+import { CountUpDirective } from "@/shared/directives/count-up.directive"
+import { RevealDirective } from "@/shared/directives/reveal.directive"
+
 import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 import { TechCarouselComponent } from "./components/tech-carousel/carousel.component"
 import { PortfolioCarouselComponent } from "./components/portfolio-carousel/carousel.component"
@@ -79,6 +82,8 @@ const PAGE_DESC = $localize`:@@home.meta.desc:Kuvshinov Software: custom website
 		ExtensionComponent,
 		HeroComponent,
 		ReviewsComponent,
+		CountUpDirective,
+		RevealDirective,
 	],
 	templateUrl: "./page.html",
 	styleUrl: "./page.css",

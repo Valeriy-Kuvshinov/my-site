@@ -135,3 +135,33 @@
 	background: rgba(0, 0, 0, 0.75);
 	border: 0;
 }
+
+/* ============================== SCROLL REVEAL STUFF ============================== */
+.reveal-pending {
+	opacity: 0;
+
+	&:focus-within {
+		opacity: 1;
+	}
+}
+
+.reveal-in {
+	animation: reveal-in 0.6s ease-out backwards;
+}
+
+@keyframes reveal-in {
+	from {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}
+
+html.force-motion-paused .reveal-pending {
+	opacity: 1;
+}
+
+@media print {
+	.reveal-pending {
+		opacity: 1;
+	}
+}
