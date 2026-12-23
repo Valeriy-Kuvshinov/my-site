@@ -13,7 +13,7 @@ import { NgOptimizedImage } from "@angular/common"
 
 import { SystemStore } from "@/core/stores/system.store"
 
-import { AuthService } from "@/core/services/auth/auth.service"
+import { AuthService } from "@/core/services/api/auth/auth.service"
 
 import { ClickOutsideDirective } from "@/shared/directives/click-outside.directive"
 import { FocusTrapDirective } from "@/shared/directives/focus-trap.directive"

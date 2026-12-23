@@ -15,7 +15,7 @@ import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop"
 
 import { SystemStore } from "@/core/stores/system.store"
 
-import { AuthService } from "@/core/services/auth/auth.service"
+import { AuthService } from "@/core/services/api/auth/auth.service"
 
 import { SvgIconComponent } from "../icon/icon.component"
 import { LanguageSelectComponent } from "../language-select/lang-select-component"

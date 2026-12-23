@@ -4,7 +4,7 @@ import { toObservable } from "@angular/core/rxjs-interop"
 import { isPlatformBrowser } from "@angular/common"
 import { filter, map, take } from "rxjs"
 
-import { AuthService } from "../services/auth/auth.service"
+import { AuthService } from "../services/api/auth/auth.service"
 
 export const adminGuard: CanActivateFn = () => {
 	const router = inject(Router)

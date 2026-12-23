@@ -6,7 +6,7 @@ import { toErrorMessage } from "@/shared/utilities/error.utils"
 
 import { SystemStore } from "@/core/stores/system.store"
 
-import { HttpService } from "../api/http.service"
+import { HttpService } from "../http.service"
 
 const AUTH_ENDPOINT = "auth"
 

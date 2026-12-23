@@ -8,7 +8,7 @@ import { LoginCredentials } from "@/shared/interfaces/user"
 
 import { environment } from "@environments/environment"
 
-import { AuthService } from "@/core/services/auth/auth.service"
+import { AuthService } from "@/core/services/api/auth/auth.service"
 
 import { FocusInvalidDirective } from "@/shared/directives/focus-invalid.directive"
 
