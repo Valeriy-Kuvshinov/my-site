@@ -7,6 +7,7 @@ import {
 	IsEmail,
 	IsNotEmpty,
 	validateSync,
+	IsUUID,
 } from "class-validator"
 
 enum Environment {
@@ -77,6 +78,9 @@ class EnvironmentVariables {
 	@IsString()
 	@IsNotEmpty({ message: "SUPABASE_SECRET_KEY is missing" })
 	SUPABASE_SECRET_KEY: string
+
+	@IsUUID("all", { message: "ADMIN_USER_ID must be your Supabase user id" })
+	ADMIN_USER_ID: string
 }
 
 export function validateEnv(config: Record<string, unknown>) {

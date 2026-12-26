@@ -1,8 +1,9 @@
-import { Component, computed, inject, signal, ViewChild } from "@angular/core"
+import { afterNextRender, Component, computed, inject, signal, ViewChild } from "@angular/core"
 import { FormControl, Validators, FormBuilder, ReactiveFormsModule } from "@angular/forms"
-import { Router } from "@angular/router"
+import { ActivatedRoute, Router } from "@angular/router"
 import { Meta } from "@angular/platform-browser"
 import { NgxTurnstileComponent } from "ngx-turnstile"
+import { Location } from "@angular/common"
 
 import { LoginCredentials } from "@/shared/interfaces/user"
 
@@ -14,6 +15,7 @@ import { FocusInvalidDirective } from "@/shared/directives/focus-invalid.directi
 
 import { InputAreaComponent } from "@/shared/components/form/input-area/input-area.component"
 import { LoadingComponent } from "@/shared/components/loading/loading.component"
+import { SvgIconComponent } from "@/shared/components/icon/icon.component"
 
 @Component({
 	selector: "main[app-login-page]",
@@ -24,6 +26,7 @@ import { LoadingComponent } from "@/shared/components/loading/loading.component"
 		NgxTurnstileComponent,
 		LoadingComponent,
 		FocusInvalidDirective,
+		SvgIconComponent,
 	],
 	templateUrl: "./page.html",
 	styleUrl: "./page.css",
@@ -41,6 +44,7 @@ export default class PageComponent {
 	@ViewChild(NgxTurnstileComponent) turnstileRef!: NgxTurnstileComponent
 
 	protected readonly TURNSTILE_KEY = environment.turnstilePublicKey
+	protected readonly googleLoginUrl = `${environment.apiUrl}auth/google`
 
 	readonly isProcessing = signal(false)
 	readonly turnstileToken = signal<string | null>(null)
@@ -56,6 +60,13 @@ export default class PageComponent {
 
 	constructor() {
 		this.meta.updateTag({ name: "robots", content: "noindex" })
+
+		if (inject(ActivatedRoute).snapshot.queryParamMap.get("error") === "google") {
+			this.loginError.set("Google sign-in failed")
+
+			const location = inject(Location)
+			afterNextRender(() => location.replaceState("/login/"))
+		}
 	}
 
 	getInputControl(name: keyof typeof this.form.controls): FormControl {

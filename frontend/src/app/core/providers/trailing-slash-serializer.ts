@@ -1,6 +1,10 @@
 import { DefaultUrlSerializer, UrlTree } from "@angular/router"
 
 export class TrailingSlashSerializer extends DefaultUrlSerializer {
+	override parse(url: string): UrlTree {
+		return super.parse(url.replace(/\/+(?=[?#]|$)/, ""))
+	}
+
 	override serialize(tree: UrlTree): string {
 		const url = super.serialize(tree)
 

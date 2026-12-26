@@ -8,19 +8,23 @@
 		var(--prmclr3)
 	);
 
-	form {
+	.form-wrapper {
 		margin: 2rem 0;
 		padding: 1rem;
 		background: var(--prmclr3);
 		border-radius: 1rem;
 
-		button {
+		form button,
+		a {
 			align-self: center;
-			margin-block-start: 1rem;
 			padding: 0.5rem 0.75rem;
+			border-radius: 0.5rem;
+		}
+
+		form button {
+			margin-block-start: 1rem;
 			background: var(--mnrclr6);
 			color: var(--scdclr9);
-			border-radius: 0.5rem;
 			font-size: 1.25rem;
 
 			&:hover,
@@ -34,6 +38,23 @@
 				color: var(--scdclr6);
 			}
 		}
+
+		.separator {
+			color: var(--scdclr3);
+			font-size: 0.875rem;
+
+			&::before,
+			&::after {
+				content: "";
+				flex: 1;
+				height: 1px;
+				background: var(--scdclr5);
+			}
+		}
+
+		a {
+			font-size: 1.1rem;
+		}
 	}
 
 	@media (max-width: 900px) {
@@ -41,13 +62,13 @@
 	}
 
 	@media (max-width: 600px) {
-		form {
+		.form-wrapper {
 			max-width: 25rem;
 		}
 	}
 
 	@media (min-width: 601px) {
-		form {
+		.form-wrapper {
 			padding: 1rem;
 			max-width: 30rem;
 		}
