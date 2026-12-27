@@ -1,18 +1,28 @@
-import { Injectable, Inject, UnauthorizedException } from "@nestjs/common"
+import { Inject, Injectable, UnauthorizedException } from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
-import { SupabaseClient } from "@supabase/supabase-js"
+import { SupabaseClient, User } from "@supabase/supabase-js"
 
 import { LoginDto } from "./dto/auth.dto.js"
 
 import { OAUTH_CALLBACK_URL } from "../../common/constants/config.js"
+import { GoogleOAuthConfig } from "../../common/interfaces/user.js"
+
+import { createGoogleAuthRequest, exchangeGoogleCode } from "./google-oauth.js"
 
 import { TurnstileService } from "../../infrastructure/cloudflare/turnstile.service.js"
 import {
-	createOAuthClient,
 	createServerClient,
-	OAUTH_VERIFIER_KEY,
 	SUPABASE_CLIENT,
 } from "../../infrastructure/supabase/supabase.provider.js"
+
+interface MfaChallengeResponse {
+	id: string
+}
+
+interface MfaVerifyResponse {
+	access_token: string
+	user: User
+}
 
 @Injectable()
 export class AuthService {
@@ -35,54 +45,85 @@ export class AuthService {
 		if (error || !data.session) throw new UnauthorizedException("Invalid credentials")
 
 		return {
-			user: {
-				id: data.session.user.id,
-				email: data.session.user.email,
-			},
+			user: this.toAuthUser(data.session.user, false),
 			accessToken: data.session.access_token,
 		}
 	}
 
-	async startGoogleLogin() {
-		const store = new Map<string, string>()
-		const client = createOAuthClient(this.configService, store)
-
-		const { data, error } = await client.auth.signInWithOAuth({
-			provider: "google",
-			options: { redirectTo: OAUTH_CALLBACK_URL, skipBrowserRedirect: true },
-		})
-		const verifier = store.get(OAUTH_VERIFIER_KEY)
-
-		if (error || !data.url || !verifier) {
-			throw new UnauthorizedException("Could not start Google sign-in")
-		}
-		return { url: data.url, verifier }
+	startGoogleLogin() {
+		return createGoogleAuthRequest(this.googleConfig)
 	}
 
 	async finishGoogleLogin(code: string, verifier: string) {
-		const client = createOAuthClient(
-			this.configService,
-			new Map([[OAUTH_VERIFIER_KEY, verifier]])
-		)
+		const idToken = await exchangeGoogleCode(this.googleConfig, code, verifier)
 
-		const { data, error } = await client.auth.exchangeCodeForSession(code)
+		const client = createServerClient(this.configService)
+
+		const { data, error } = await client.auth.signInWithIdToken({
+			provider: "google",
+			token: idToken,
+		})
 
 		if (error || !data.session) throw new UnauthorizedException("Google sign-in failed")
 
-		if (data.session.user.id !== this.configService.getOrThrow<string>("ADMIN_USER_ID")) {
-			throw new UnauthorizedException("Not the admin account")
-		}
 		return data.session.access_token
 	}
 
 	async validateSession(token: string) {
 		const { data, error } = await this.supabase.auth.getUser(token)
 
-		if (error || !data?.user) return null
+		if (error || !data.user) return null
 
+		const { data: jwt } = await this.supabase.auth.getClaims(token)
+
+		return this.toAuthUser(data.user, jwt?.claims.aal === "aal2")
+	}
+
+	async verifyMfa(token: string, code: string) {
+		const { data } = await this.supabase.auth.getUser(token)
+
+		const factor = data.user?.factors?.find((f) => f.status === "verified")
+
+		if (!factor) throw new UnauthorizedException("No authenticator set up")
+
+		const challenge = await this.gotrue<MfaChallengeResponse>(
+			token,
+			`factors/${factor.id}/challenge`
+		)
+		const session = await this.gotrue<MfaVerifyResponse>(token, `factors/${factor.id}/verify`, {
+			challenge_id: challenge.id,
+			code,
+		})
+		return { user: this.toAuthUser(session.user, true), accessToken: session.access_token }
+	}
+
+	private get googleConfig(): GoogleOAuthConfig {
 		return {
-			id: data.user.id,
-			email: data.user.email,
+			clientId: this.configService.getOrThrow<string>("GOOGLE_CLIENT_ID"),
+			clientSecret: this.configService.getOrThrow<string>("GOOGLE_CLIENT_SECRET"),
+			redirectUri: OAUTH_CALLBACK_URL,
 		}
+	}
+
+	private toAuthUser(user: User, verified: boolean) {
+		return { id: user.id, email: user.email, verified }
+	}
+
+	private async gotrue<T>(token: string, path: string, body: object = {}): Promise<T> {
+		const url = `${this.configService.getOrThrow<string>("SUPABASE_URL")}/auth/v1/${path}`
+
+		const res = await fetch(url, {
+			method: "POST",
+			headers: {
+				apikey: this.configService.getOrThrow<string>("SUPABASE_SECRET_KEY"),
+				Authorization: `Bearer ${token}`,
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify(body),
+		})
+
+		if (!res.ok) throw new UnauthorizedException("Verification failed")
+
+		return (await res.json()) as T
 	}
 }

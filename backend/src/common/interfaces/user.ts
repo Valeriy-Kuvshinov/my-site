@@ -9,3 +9,15 @@ export interface AuthUser {
 	email?: string
 	role?: string
 }
+
+export interface GoogleOAuthConfig {
+	clientId: string
+	clientSecret: string
+	redirectUri: string
+}
+
+export interface GoogleAuthRequest {
+	url: string
+	state: string
+	verifier: string
+}

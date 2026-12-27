@@ -36,7 +36,7 @@ export class JwtAuthGuard implements CanActivate {
 
 		const adminId = this.configService.getOrThrow<string>("ADMIN_USER_ID")
 
-		if (error || !data || data.claims.sub !== adminId) {
+		if (error || !data || data.claims.sub !== adminId || data.claims.aal !== "aal2") {
 			this.logger.warn({ err: error }, "Unauthorized attempt blocked: invalid token")
 			throw new UnauthorizedException(UNAUTHORIZED_MESSAGE)
 		}

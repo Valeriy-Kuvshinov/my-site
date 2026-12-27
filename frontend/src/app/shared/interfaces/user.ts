@@ -7,5 +7,5 @@ export interface LoginCredentials {
 export interface AuthUser {
 	id: string
 	email?: string
-	role?: string
+	verified: boolean
 }

@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, IsString } from "class-validator"
+import { IsEmail, IsNotEmpty, IsString, Matches } from "class-validator"
 
 export class LoginDto {
 	@IsEmail()
@@ -12,4 +12,9 @@ export class LoginDto {
 	@IsString()
 	@IsNotEmpty()
 	turnstileToken: string
+}
+
+export class MfaCodeDto {
+	@Matches(/^\d{6}$/)
+	code: string
 }

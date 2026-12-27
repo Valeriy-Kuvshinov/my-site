@@ -4,6 +4,8 @@ import { ActivatedRoute, Router } from "@angular/router"
 import { Meta } from "@angular/platform-browser"
 import { NgxTurnstileComponent } from "ngx-turnstile"
 import { Location } from "@angular/common"
+import { filter } from "rxjs"
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop"
 
 import { LoginCredentials } from "@/shared/interfaces/user"
 
@@ -51,11 +53,18 @@ export default class PageComponent {
 
 	protected readonly loginError = signal<string | null>(null)
 
+	protected readonly isAuthInitializing = this.authService.isAuthInitializing
+	protected readonly needsCode = this.authService.needsCode
+
 	readonly isFormBusy = computed(() => this.isProcessing() || this.authService.isLoggingIn())
 
 	protected readonly form = this.fb.nonNullable.group({
 		email: ["", [Validators.required, Validators.email]],
 		password: ["", [Validators.required, Validators.minLength(6)]],
+	})
+
+	protected readonly codeForm = this.fb.nonNullable.group({
+		code: ["", [Validators.required, Validators.pattern(/^\d{6}$/)]],
 	})
 
 	constructor() {
@@ -67,6 +76,13 @@ export default class PageComponent {
 			const location = inject(Location)
 			afterNextRender(() => location.replaceState("/login/"))
 		}
+		// auto-submit once MFA code inserted
+		this.codeForm.valueChanges
+			.pipe(
+				filter(() => this.codeForm.valid),
+				takeUntilDestroyed()
+			)
+			.subscribe(() => void this.onVerify())
 	}
 
 	getInputControl(name: keyof typeof this.form.controls): FormControl {
@@ -87,8 +103,20 @@ export default class PageComponent {
 		return "Invalid input"
 	}
 
+	get codeError(): string | null {
+		const control = this.codeForm.controls.code
+
+		if (!control.touched || !control.errors) return null
+
+		return control.errors["required"] ? "Required field" : "Must be 6 digits"
+	}
+
 	get isSendDisabled(): boolean {
 		return this.form.invalid || this.isFormBusy() || !this.turnstileToken()
+	}
+
+	get isVerifyDisabled(): boolean {
+		return this.codeForm.invalid || this.isProcessing()
 	}
 
 	onTurnstileResolved(token: string | null) {
@@ -120,14 +148,35 @@ export default class PageComponent {
 		}
 		try {
 			await this.authService.login(formData)
-
-			this.router.navigate(["/admin/"])
 		} catch (err) {
 			this.loginError.set(err instanceof Error ? err.message : "")
 		} finally {
 			this.isProcessing.set(false)
 			this.turnstileToken.set(null)
 			this.turnstileRef?.reset()
+		}
+	}
+
+	async onVerify(event?: Event) {
+		event?.preventDefault()
+
+		if (this.isProcessing()) return
+
+		if (this.codeForm.invalid) {
+			this.codeForm.markAllAsTouched()
+			return
+		}
+		this.isProcessing.set(true)
+		this.loginError.set(null)
+
+		try {
+			await this.authService.verifyMfa(this.codeForm.getRawValue().code)
+			await this.router.navigate(["/admin/"])
+		} catch (err) {
+			this.loginError.set(err instanceof Error ? err.message : "")
+			this.codeForm.reset()
+		} finally {
+			this.isProcessing.set(false)
 		}
 	}
 }

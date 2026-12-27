@@ -81,6 +81,14 @@ class EnvironmentVariables {
 
 	@IsUUID("all", { message: "ADMIN_USER_ID must be your Supabase user id" })
 	ADMIN_USER_ID: string
+
+	@IsString()
+	@IsNotEmpty({ message: "GOOGLE_CLIENT_ID is missing" })
+	GOOGLE_CLIENT_ID: string
+
+	@IsString()
+	@IsNotEmpty({ message: "GOOGLE_CLIENT_SECRET is missing" })
+	GOOGLE_CLIENT_SECRET: string
 }
 
 export function validateEnv(config: Record<string, unknown>) {
