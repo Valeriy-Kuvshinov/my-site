@@ -5,7 +5,7 @@ import type { CookieOptions, Request, Response } from "express"
 
 import { LoginDto, MfaCodeDto } from "./dto/auth.dto.js"
 
-import { FRONTEND_URL, IS_PRODUCTION } from "../../common/constants/config.js"
+import { IS_PRODUCTION } from "../../common/constants/config.js"
 
 import { AuthService } from "./auth.service.js"
 
@@ -29,6 +29,8 @@ const OAUTH_COOKIE_OPTIONS: CookieOptions = {
 	maxAge: OAUTH_COOKIE_TTL_MILLIS,
 	path: "/api/auth/google",
 }
+
+const FRONTEND_URL = IS_PRODUCTION ? "https://kuvware.com" : "http://localhost:4200"
 
 const LOGIN_URL = `${FRONTEND_URL}/login/`
 const LOGIN_ERROR_URL = `${LOGIN_URL}?error=google`

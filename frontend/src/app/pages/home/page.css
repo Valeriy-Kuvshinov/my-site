@@ -3,7 +3,7 @@
 		background: var(--scdclr9);
 
 		ul {
-			grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
 
 			li {
 				fill: var(--mnrclr5);

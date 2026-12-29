@@ -40,11 +40,6 @@ const HIGHLIGHTS: Highlight[] = [
 	},
 	{ icon: "source", value: "4+", label: $localize`:@@home.highlight.oss:Open Source Projects` },
 	{ icon: "github", value: "20+", label: $localize`:@@home.highlight.repos:GitHub Repositories` },
-	{
-		icon: "commits",
-		value: "3000+",
-		label: $localize`:@@home.highlight.commits:GitHub Commits`,
-	},
 ]
 
 const SPECIALTIES: Specialty[] = [

@@ -229,7 +229,6 @@
 		"home.highlight.production": "Систем в продакшене",
 		"home.highlight.oss": "Open Source проектов",
 		"home.highlight.repos": "Репозиториев на GitHub",
-		"home.highlight.commits": "Коммиты на GitHub",
 		"home.tech_carousel.region.aria": "Используемые технологии",
 		"home.specialty1.title": "Full-Stack разработка",
 		"home.specialty1.desc": "Я создаю веб-приложения с нуля: семантическая разметка, типизированный код и автоматическое развертывание в облаке. Никаких ограничений конструкторов сайтов — и ничего, что нельзя изменить потом.",

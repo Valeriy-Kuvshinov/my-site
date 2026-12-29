@@ -4,7 +4,7 @@ import { SupabaseClient, User } from "@supabase/supabase-js"
 
 import { LoginDto } from "./dto/auth.dto.js"
 
-import { OAUTH_CALLBACK_URL } from "../../common/constants/config.js"
+import { IS_PRODUCTION } from "../../common/constants/config.js"
 import { GoogleOAuthConfig } from "../../common/interfaces/user.js"
 
 import { createGoogleAuthRequest, exchangeGoogleCode } from "./google-oauth.js"
@@ -23,6 +23,10 @@ interface MfaVerifyResponse {
 	access_token: string
 	user: User
 }
+
+const OAUTH_CALLBACK_URL = IS_PRODUCTION
+	? "https://kuvware.com/api/auth/google/callback"
+	: "http://localhost:3030/api/auth/google/callback"
 
 @Injectable()
 export class AuthService {
