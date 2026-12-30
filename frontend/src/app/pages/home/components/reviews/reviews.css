@@ -37,8 +37,7 @@
 					}
 
 					img {
-						border-radius: 1rem;
-						aspect-ratio: 1;
+						border-radius: 0.5rem;
 					}
 				}
 
